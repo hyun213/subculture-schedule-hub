@@ -2,8 +2,8 @@ name: Auto Update & Deploy Game Schedules
 
 on:
   schedule:
-    # Run every 3 hours at off-peak minute :23 (UTC) for reliable GitHub Actions cron triggers
-    - cron: "23 */3 * * *"
+    # Twice daily at off-peak minute :23 -> 05:23 KST (20:23 UTC) and 17:23 KST (08:23 UTC)
+    - cron: "23 8,20 * * *"
   workflow_dispatch:
   push:
     branches:
