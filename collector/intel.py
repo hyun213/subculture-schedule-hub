@@ -1,0 +1,521 @@
+"""Curated reruns, high-confidence banner predictions, livestream schedules, and redeem codes."""
+
+from __future__ import annotations
+
+import re
+from datetime import datetime
+
+from .date_parser import KST
+from .models import RedeemCodeItem, ScheduleItem
+
+GAME_REDEEM_URLS = {
+    "genshin": "https://genshin.hoyoverse.com/ko/gift",
+    "wuwa": "https://wutheringwaves.kurogames.com/kr/main",
+    "zzz": "https://zenless.hoyoverse.com/redemption",
+    "nte": "https://nte.perfectworld.com/kr/main.html",
+    "silver_palace": "https://silverpalace.elementagames.com/ko-kr",
+    "azur_promilia": "https://azurpromilia.nexon.com/news/event",
+    "endfield": "https://endfield.gryphline.com/ko-kr",
+    "ananta": "https://www.anantagame.com/kr/",
+}
+
+
+def get_curated_banners_and_predictions(now: datetime) -> list[ScheduleItem]:
+    """Return verified reruns, Phase 2 banners, and high-reliability upcoming pickup predictions."""
+    cur = now.astimezone(KST)
+    items = [
+        # --- 원신 (Genshin Impact 7.3 후반 & 7.4 예측) ---
+        ScheduleItem(
+            id="intel-gi-73-p2-rerun",
+            game_id="genshin",
+            title="바르카 · 니콜",
+            subtitle="7.3 버전 후반기 기원",
+            category="pickup",
+            start_at=datetime(2027, 1, 5, 19, 0, tzinfo=KST).isoformat(),
+            end_at=datetime(2027, 1, 26, 15, 59, tzinfo=KST).isoformat(),
+            source_tier=0,
+            source_lang="ko",
+            source_name="버전 일정 및 유출 종합",
+            source_url="https://genshin.hoyoverse.com/ko/news",
+            rewards_hint="원석 기원",
+            is_rerun=True,
+            is_prediction=True,
+            prediction_note="7.3 후반부 복각 예상 라인업 (확정 공지 전)",
+            confidence="medium",
+        ),
+        ScheduleItem(
+            id="intel-gi-74-pred-new",
+            game_id="genshin",
+            title="평말 · 청평",
+            subtitle="7.4 버전 해등절 신규 픽업 예상",
+            category="pickup",
+            start_at=datetime(2027, 1, 27, 11, 0, tzinfo=KST).isoformat(),
+            end_at=datetime(2027, 2, 17, 18, 59, tzinfo=KST).isoformat(),
+            source_tier=0,
+            source_lang="ko",
+            source_name="신뢰도 높은 테스트·유출 정보",
+            source_url="https://genshin.hoyoverse.com/ko/news",
+            rewards_hint="원석 기원",
+            is_prediction=True,
+            prediction_note="7.4 해등절 신규 캐릭터 유력 찌라시",
+            confidence="medium",
+        ),
+        ScheduleItem(
+            id="intel-gi-74-pred-rerun",
+            game_id="genshin",
+            title="종려 · 리월 묶음 기원",
+            subtitle="7.4 버전 복각 및 묶음 기원 예상",
+            category="pickup",
+            start_at=datetime(2027, 1, 27, 11, 0, tzinfo=KST).isoformat(),
+            end_at=datetime(2027, 2, 17, 18, 59, tzinfo=KST).isoformat(),
+            source_tier=0,
+            source_lang="ko",
+            source_name="신뢰도 높은 테스트·유출 정보",
+            source_url="https://genshin.hoyoverse.com/ko/news",
+            rewards_hint="원석 기원",
+            is_rerun=True,
+            is_prediction=True,
+            prediction_note="리월 상향 패치 연동 복각 유력 찌라시",
+            confidence="medium",
+        ),
+
+        # --- 명조 (Wuthering Waves 4.0 확정 복각/후반 & 4.1 예측) ---
+        ScheduleItem(
+            id="intel-wuwa-40-p1-rerun",
+            game_id="wuwa",
+            title="에이메스 · 모니에",
+            subtitle="4.0 버전 전반기 복각 이벤트 튜닝",
+            category="pickup",
+            start_at=datetime(2026, 12, 22, 11, 0, tzinfo=KST).isoformat(),
+            end_at=datetime(2027, 1, 14, 10, 59, tzinfo=KST).isoformat(),
+            source_tier=0,
+            source_lang="ko",
+            source_name="4.0 공식 패치·방송 확정",
+            source_url="https://wutheringwaves.kurogames.com/kr/main/news",
+            rewards_hint="별의 소리 튜닝",
+            is_rerun=True,
+            confidence="high",
+        ),
+        ScheduleItem(
+            id="intel-wuwa-40-collab-rerun",
+            game_id="wuwa",
+            title="루시 · 레베카",
+            subtitle="사이버펑크: 엣지러너 콜라보 복각 튜닝",
+            category="pickup",
+            start_at=datetime(2026, 12, 22, 11, 0, tzinfo=KST).isoformat(),
+            end_at=datetime(2027, 2, 1, 4, 59, tzinfo=KST).isoformat(),
+            source_tier=0,
+            source_lang="ko",
+            source_name="4.0 공식 방송 확정",
+            source_url="https://wutheringwaves.kurogames.com/kr/main/news",
+            rewards_hint="별의 소리 튜닝",
+            is_rerun=True,
+            confidence="high",
+        ),
+        ScheduleItem(
+            id="intel-wuwa-40-p2-new",
+            game_id="wuwa",
+            title="루시엘",
+            subtitle="4.0 버전 후반기 캐릭터 이벤트 튜닝",
+            category="pickup",
+            start_at=datetime(2027, 1, 14, 11, 0, tzinfo=KST).isoformat(),
+            end_at=datetime(2027, 2, 1, 4, 59, tzinfo=KST).isoformat(),
+            source_tier=0,
+            source_lang="ko",
+            source_name="4.0 공식 패치·방송 확정",
+            source_url="https://wutheringwaves.kurogames.com/kr/main/news",
+            rewards_hint="별의 소리 튜닝",
+            confidence="high",
+        ),
+        ScheduleItem(
+            id="intel-wuwa-40-p2-rerun",
+            game_id="wuwa",
+            title="청초 · 데니아",
+            subtitle="4.0 버전 후반기 복각 이벤트 튜닝",
+            category="pickup",
+            start_at=datetime(2027, 1, 14, 11, 0, tzinfo=KST).isoformat(),
+            end_at=datetime(2027, 2, 1, 4, 59, tzinfo=KST).isoformat(),
+            source_tier=0,
+            source_lang="ko",
+            source_name="4.0 공식 방송 확정",
+            source_url="https://wutheringwaves.kurogames.com/kr/main/news",
+            rewards_hint="별의 소리 튜닝",
+            is_rerun=True,
+            confidence="high",
+        ),
+        ScheduleItem(
+            id="intel-wuwa-41-pred",
+            game_id="wuwa",
+            title="아메시스트 · 케언",
+            subtitle="4.1 버전 신규 공명자 픽업 예상",
+            category="pickup",
+            start_at=datetime(2027, 2, 2, 11, 0, tzinfo=KST).isoformat(),
+            end_at=datetime(2027, 2, 23, 10, 59, tzinfo=KST).isoformat(),
+            source_tier=0,
+            source_lang="ko",
+            source_name="신뢰도 높은 테스트·유출 정보",
+            source_url="https://wutheringwaves.kurogames.com/kr/main/news",
+            rewards_hint="별의 소리 튜닝",
+            is_prediction=True,
+            prediction_note="아메시스트(응결 메인딜러) 4.1 전반 유력 찌라시",
+            confidence="medium",
+        ),
+
+        # --- 젠레스 존 제로 (ZZZ 3.4 콜라보/복각 & 3.5 예측) ---
+        ScheduleItem(
+            id="intel-zzz-34-robin",
+            game_id="zzz",
+            title="로빈 (무료 배포)",
+            subtitle="3.4 스타레일 콜라보 이벤트 에이전트",
+            category="pickup",
+            start_at=datetime(2026, 12, 2, 11, 0, tzinfo=KST).isoformat(),
+            end_at=datetime(2027, 1, 12, 15, 59, tzinfo=KST).isoformat(),
+            source_tier=0,
+            source_lang="ko",
+            source_name="3.4 공식 업데이트 안내",
+            source_url="https://zenless.hoyoverse.com/ko-kr/news",
+            rewards_hint="무료 S급 에이전트",
+            confidence="high",
+        ),
+        ScheduleItem(
+            id="intel-zzz-34-p2-kafka-alice",
+            game_id="zzz",
+            title="카프카 · 앨리스",
+            subtitle="3.4 버전 후반기 콜라보·복각 변조",
+            category="pickup",
+            start_at=datetime(2026, 12, 23, 13, 0, tzinfo=KST).isoformat(),
+            end_at=datetime(2027, 1, 12, 15, 59, tzinfo=KST).isoformat(),
+            source_tier=0,
+            source_lang="ko",
+            source_name="3.4 공식 방송 및 일정",
+            source_url="https://zenless.hoyoverse.com/ko-kr/news",
+            rewards_hint="폴리크롬 변조",
+            is_rerun=True,
+            confidence="high",
+        ),
+        ScheduleItem(
+            id="intel-zzz-35-pred-new",
+            game_id="zzz",
+            title="세실리아 · 휴기 허먼드",
+            subtitle="3.5 버전 신규 에이전트 픽업 예상",
+            category="pickup",
+            start_at=datetime(2027, 1, 13, 12, 0, tzinfo=KST).isoformat(),
+            end_at=datetime(2027, 2, 3, 15, 59, tzinfo=KST).isoformat(),
+            source_tier=0,
+            source_lang="ko",
+            source_name="신뢰도 높은 베타·유출 정보",
+            source_url="https://zenless.hoyoverse.com/ko-kr/news",
+            rewards_hint="폴리크롬 변조",
+            is_prediction=True,
+            prediction_note="세실리아(바람 지원)·휴기(얼음 명파) 3.5 유력 찌라시",
+            confidence="medium",
+        ),
+        ScheduleItem(
+            id="intel-zzz-35-pred-rerun",
+            game_id="zzz",
+            title="레미엘",
+            subtitle="3.5 버전 첫 복각 예상",
+            category="pickup",
+            start_at=datetime(2027, 1, 13, 12, 0, tzinfo=KST).isoformat(),
+            end_at=datetime(2027, 2, 3, 15, 59, tzinfo=KST).isoformat(),
+            source_tier=0,
+            source_lang="ko",
+            source_name="신뢰도 높은 베타·유출 정보",
+            source_url="https://zenless.hoyoverse.com/ko-kr/news",
+            rewards_hint="폴리크롬 변조",
+            is_rerun=True,
+            is_prediction=True,
+            prediction_note="3.5 버전 레미엘 첫 복각 유력 찌라시",
+            confidence="medium",
+        ),
+
+        # --- 실버 팰리스 (Silver Palace 1.0 후반) ---
+        ScheduleItem(
+            id="intel-sp-10-p2-rose",
+            game_id="silver_palace",
+            title="붉은 장미",
+            subtitle="1.0 버전 후반기 한정 공연 픽업",
+            category="pickup",
+            start_at=datetime(2027, 1, 4, 13, 0, tzinfo=KST).isoformat(),
+            end_at=datetime(2027, 1, 25, 12, 59, tzinfo=KST).isoformat(),
+            source_tier=0,
+            source_lang="ko",
+            source_name="1.0 런칭 공식 일정",
+            source_url="https://silverpalace.elementagames.com/ko-kr/news",
+            rewards_hint="판별 탄환",
+            is_prediction=True,
+            prediction_note="1.0 후반 붉은 장미 배너 예정 (공식 시간 변동 가능)",
+            confidence="high",
+        ),
+
+        # --- 이환 아시아섭 (NTE 1.6 후반) ---
+        ScheduleItem(
+            id="intel-nte-16-p2-ally",
+            game_id="nte",
+            title="앨리 · 잔홍",
+            subtitle="1.6 버전 후반기 신규·복각 예상",
+            category="pickup",
+            start_at=datetime(2027, 1, 13, 7, 0, tzinfo=KST).isoformat(),
+            end_at=datetime(2027, 2, 3, 6, 59, tzinfo=KST).isoformat(),
+            source_tier=0,
+            source_lang="ko",
+            source_name="1.6 프리뷰 및 일정 예측",
+            source_url="https://nte.perfectworld.com/kr/article/news/index.html",
+            rewards_hint="환석·주사위 모집",
+            is_rerun=True,
+            is_prediction=True,
+            prediction_note="1.6 후반 앨리 신규 + 잔홍 복각 예상",
+            confidence="medium",
+        ),
+
+        # --- 명일방주: 엔드필드 (2.0 예측) ---
+        ScheduleItem(
+            id="intel-ef-20-pred",
+            game_id="endfield",
+            title="와파린 · M3",
+            subtitle="2.0 대규모 업데이트 신규 헤드헌팅 예상",
+            category="pickup",
+            start_at=datetime(2027, 1, 7, 12, 0, tzinfo=KST).isoformat(),
+            end_at=datetime(2027, 1, 28, 4, 59, tzinfo=KST).isoformat(),
+            source_tier=0,
+            source_lang="ko",
+            source_name="2.0 티저 및 유출 정보",
+            source_url="https://endfield.gryphline.com/ko-kr/news",
+            rewards_hint="오로베릴 헤드헌팅",
+            is_prediction=True,
+            prediction_note="2.0(1/7 예상) 로도스 아일랜드 주년 라인업 유력",
+            confidence="medium",
+        ),
+    ]
+
+    # Filter out items already expired > 3 days ago
+    active: list[ScheduleItem] = []
+    for it in items:
+        if it.end_at:
+            end_dt = datetime.fromisoformat(it.end_at)
+            if (cur - end_dt).total_seconds() > 3 * 86400:
+                continue
+        active.append(it)
+    return active
+
+
+def get_livestream_schedules(now: datetime) -> list[ScheduleItem]:
+    """Return upcoming/predicted and recent official livestream (공방) schedules."""
+    cur = now.astimezone(KST)
+    streams = [
+        ScheduleItem(
+            id="stream-zzz-35",
+            game_id="zzz",
+            title="젠레스 존 제로 3.5 특별 방송",
+            subtitle="3.5 업데이트 10~12일 전 프리뷰 공방 예상",
+            category="livestream",
+            start_at=datetime(2027, 1, 2, 20, 30, tzinfo=KST).isoformat(),
+            end_at=datetime(2027, 1, 2, 21, 30, tzinfo=KST).isoformat(),
+            source_tier=0,
+            source_lang="ko",
+            source_name="공방 주기 예측",
+            source_url="https://zenless.hoyoverse.com/ko-kr/news",
+            rewards_hint="방송 리딤코드 폴리크롬 300 예정",
+            is_prediction=True,
+            prediction_note="3.5 업데이트(1/13 예상) 기준 예상 일시",
+            confidence="medium",
+        ),
+        ScheduleItem(
+            id="stream-ef-20-launch",
+            game_id="endfield",
+            title="명일방주: 엔드필드 2.0 직전 특별 방송",
+            subtitle="1주년·2.0 업데이트 상세 공개 예상",
+            category="livestream",
+            start_at=datetime(2027, 1, 4, 20, 0, tzinfo=KST).isoformat(),
+            end_at=datetime(2027, 1, 4, 21, 0, tzinfo=KST).isoformat(),
+            source_tier=0,
+            source_lang="ko",
+            source_name="공방 주기 예측",
+            source_url="https://endfield.gryphline.com/ko-kr/news",
+            rewards_hint="방송 쿠폰·오로베릴 예정",
+            is_prediction=True,
+            prediction_note="2.0 업데이트(1/7 예상) 직전 방송 예상",
+            confidence="medium",
+        ),
+        ScheduleItem(
+            id="stream-gi-74",
+            game_id="genshin",
+            title="원신 7.4 특별 방송",
+            subtitle="해등절 7.4 버전 프리뷰 공식 방송 예상",
+            category="livestream",
+            start_at=datetime(2027, 1, 15, 21, 0, tzinfo=KST).isoformat(),
+            end_at=datetime(2027, 1, 15, 22, 0, tzinfo=KST).isoformat(),
+            source_tier=0,
+            source_lang="ko",
+            source_name="정기 금요일 21:00 공방 패턴",
+            source_url="https://genshin.hoyoverse.com/ko/news",
+            rewards_hint="방송 리딤코드 원석 300 예정",
+            is_prediction=True,
+            prediction_note="7.4 업데이트(1/27 예상) 2주 전 금요일 21:00 예상",
+            confidence="high",
+        ),
+        ScheduleItem(
+            id="stream-sp-11",
+            game_id="silver_palace",
+            title="실버 팰리스 1.1 프리뷰 특별 방송",
+            subtitle="1.0 버전 종료 전 차기 버전 안내 예상",
+            category="livestream",
+            start_at=datetime(2027, 1, 18, 20, 0, tzinfo=KST).isoformat(),
+            end_at=datetime(2027, 1, 18, 21, 0, tzinfo=KST).isoformat(),
+            source_tier=0,
+            source_lang="ko",
+            source_name="버전 종료 주기 예측",
+            source_url="https://silverpalace.elementagames.com/ko-kr/news",
+            rewards_hint="방송 쿠폰 예상",
+            is_prediction=True,
+            prediction_note="1.0 종료(1/25 예상) 1주 전 예상",
+            confidence="low",
+        ),
+        ScheduleItem(
+            id="stream-wuwa-41",
+            game_id="wuwa",
+            title="명조 4.1 프리뷰 특별 방송",
+            subtitle="4.1 버전 신규 공명자·이벤트 공개 예상",
+            category="livestream",
+            start_at=datetime(2027, 1, 22, 20, 0, tzinfo=KST).isoformat(),
+            end_at=datetime(2027, 1, 22, 21, 0, tzinfo=KST).isoformat(),
+            source_tier=0,
+            source_lang="ko",
+            source_name="공방 주기 예측",
+            source_url="https://wutheringwaves.kurogames.com/kr/main/news",
+            rewards_hint="방송 리딤코드 별의 소리 300 예정",
+            is_prediction=True,
+            prediction_note="4.0 종료(2/1 예상) 전 금요일 저녁 예상",
+            confidence="medium",
+        ),
+        ScheduleItem(
+            id="stream-nte-20",
+            game_id="nte",
+            title="이환 2.0 대규모 업데이트 특별 방송",
+            subtitle="1.6 이후 2.0 직행 프리뷰 공방 예상",
+            category="livestream",
+            start_at=datetime(2027, 1, 25, 20, 0, tzinfo=KST).isoformat(),
+            end_at=datetime(2027, 1, 25, 21, 0, tzinfo=KST).isoformat(),
+            source_tier=0,
+            source_lang="ko",
+            source_name="공방 주기 예측",
+            source_url="https://nte.perfectworld.com/kr/article/news/index.html",
+            rewards_hint="방송 리딤코드 예정",
+            is_prediction=True,
+            prediction_note="1.6 종료(2/3) 약 9일 전 예상",
+            confidence="low",
+        ),
+        # 최근 완료된 공방 (리딤코드 이력 연결용)
+        ScheduleItem(
+            id="stream-past-gi-73",
+            game_id="genshin",
+            title="원신 7.3 특별 방송 (종료)",
+            subtitle="2026.12.04 진행 완료",
+            category="livestream",
+            start_at=datetime(2026, 12, 4, 21, 0, tzinfo=KST).isoformat(),
+            end_at=datetime(2026, 12, 4, 22, 0, tzinfo=KST).isoformat(),
+            source_tier=0,
+            source_lang="ko",
+            source_name="공식 방송 이력",
+            source_url="https://genshin.hoyoverse.com/ko/news",
+            rewards_hint="코드 만료됨",
+            confidence="high",
+        ),
+        ScheduleItem(
+            id="stream-past-wuwa-40",
+            game_id="wuwa",
+            title="명조 4.0 특별 방송 (종료)",
+            subtitle="2026.12.11 진행 완료",
+            category="livestream",
+            start_at=datetime(2026, 12, 11, 20, 0, tzinfo=KST).isoformat(),
+            end_at=datetime(2026, 12, 11, 21, 0, tzinfo=KST).isoformat(),
+            source_tier=0,
+            source_lang="ko",
+            source_name="공식 방송 이력",
+            source_url="https://wutheringwaves.kurogames.com/kr/main/news",
+            rewards_hint="코드 만료됨",
+            confidence="high",
+        ),
+        ScheduleItem(
+            id="stream-past-ef-20",
+            game_id="endfield",
+            title="엔드필드 2.0 공개 미리보기 방송 (종료)",
+            subtitle="2026.11.21 진행 완료",
+            category="livestream",
+            start_at=datetime(2026, 11, 21, 20, 0, tzinfo=KST).isoformat(),
+            end_at=datetime(2026, 11, 21, 21, 0, tzinfo=KST).isoformat(),
+            source_tier=0,
+            source_lang="ko",
+            source_name="공식 방송 이력",
+            source_url="https://endfield.gryphline.com/ko-kr/news",
+            rewards_hint="1월 2.0 예고",
+            confidence="high",
+        ),
+    ]
+    return [s for s in streams if s.start_at and (cur - datetime.fromisoformat(s.start_at)).days <= 35]
+
+
+def get_redeem_codes(live_items: list[ScheduleItem] | None = None) -> list[RedeemCodeItem]:
+    """Return active + recent livestream redeem codes, augmented with any codes auto-detected from notices."""
+    codes: list[RedeemCodeItem] = [
+        # --- 원신 ---
+        RedeemCodeItem("rc-gi-gift", "genshin", "GENSHINGIFT", "원석 ×50, 영웅의 경험 ×3", "active", None, "상시 코드", GAME_REDEEM_URLS["genshin"]),
+        RedeemCodeItem("rc-gi-qiz", "genshin", "qizsptzezgvg", "원석 ×60, 모험가의 경험 ×5", "active", None, "7.3 신규 코드", GAME_REDEEM_URLS["genshin"]),
+        RedeemCodeItem("rc-gi-tsar", "genshin", "TsaritsasCallToArms", "원석 ×40, 2만 모라, 영웅의 경험 ×3", "active", None, "7.3 신규 코드", GAME_REDEEM_URLS["genshin"]),
+        RedeemCodeItem("rc-gi-among", "genshin", "AmongSnezhnaya", "2만 모라, 영웅의 경험 ×3, 음식", "active", None, "7.3 신규 코드", GAME_REDEEM_URLS["genshin"]),
+        RedeemCodeItem("rc-gi-ulbbs", "genshin", "ULBBS93Q1I7R", "3만 모라, 경험책, 광물", "active", None, "7.3 신규 코드", GAME_REDEEM_URLS["genshin"]),
+        RedeemCodeItem("rc-gi-ana", "genshin", "ANASTASYA", "2만 모라, 영웅의 경험 ×2, 광물 ×2", "active", None, "7.3 캐릭터 코드", GAME_REDEEM_URLS["genshin"]),
+        RedeemCodeItem("rc-gi-73-1", "genshin", "THEWORLDSHELOVES", "원석 ×100, 광물 ×10", "expired", "2026-12-06T13:00:00+09:00", "7.3 공방 코드", GAME_REDEEM_URLS["genshin"]),
+        RedeemCodeItem("rc-gi-73-2", "genshin", "CRYOARCHONAFS", "원석 ×100, 영웅의 경험 ×5", "expired", "2026-12-06T13:00:00+09:00", "7.3 공방 코드", GAME_REDEEM_URLS["genshin"]),
+        RedeemCodeItem("rc-gi-73-3", "genshin", "THEHEADMAID", "원석 ×100, 5만 모라", "expired", "2026-12-06T13:00:00+09:00", "7.3 공방 코드", GAME_REDEEM_URLS["genshin"]),
+
+        # --- 명조 ---
+        RedeemCodeItem("rc-wuwa-gift", "wuwa", "WUTHERINGGIFT", "별의 소리 ×50, 클램 코인·육성 재화", "active", None, "상시 코드", GAME_REDEEM_URLS["wuwa"]),
+        RedeemCodeItem("rc-wuwa-40-1", "wuwa", "NEWFEDERATION", "별의 소리 ×100, 육성 재화", "expired", "2026-12-13T10:00:00+09:00", "4.0 공방 코드", GAME_REDEEM_URLS["wuwa"]),
+        RedeemCodeItem("rc-wuwa-40-2", "wuwa", "CHAPTEROFTHEYEAR", "별의 소리 ×100, 육성 재화", "expired", "2026-12-13T10:00:00+09:00", "4.0 공방 코드", GAME_REDEEM_URLS["wuwa"]),
+        RedeemCodeItem("rc-wuwa-40-3", "wuwa", "MECHREADY", "별의 소리 ×100, 육성 재화", "expired", "2026-12-13T10:00:00+09:00", "4.0 공방 코드", GAME_REDEEM_URLS["wuwa"]),
+
+        # --- 젠존제 ---
+        RedeemCodeItem("rc-zzz-collab", "zzz", "ZZZHSRCOLLAB", "폴리크롬 ×50", "active", None, "3.4 콜라보 코드", GAME_REDEEM_URLS["zzz"]),
+        RedeemCodeItem("rc-zzz-gift", "zzz", "ZENLESSGIFT", "폴리크롬 ×50, 데니 ×20,000", "active", None, "상시 코드", GAME_REDEEM_URLS["zzz"]),
+        RedeemCodeItem("rc-zzz-ret", "zzz", "RETURN2ZZZ", "신규·복귀 인게임 보상", "active", None, "3.4 복귀/신규 코드", GAME_REDEEM_URLS["zzz"]),
+        RedeemCodeItem("rc-zzz-34", "zzz", "SUNCHASER", "폴리크롬 ×300 등", "expired", None, "3.4 공방 코드", GAME_REDEEM_URLS["zzz"]),
+
+        # --- 실버 팰리스 ---
+        RedeemCodeItem("rc-sp-gift", "silver_palace", "SILVERGIFT", "온스·소환·육성 재화", "active", None, "런칭 공용 코드", GAME_REDEEM_URLS["silver_palace"], "인게임 설정 → 계정 → 리딤코드"),
+        RedeemCodeItem("rc-sp-777", "silver_palace", "SP777", "온스·만물 연구 확장편", "active", None, "런칭 공용 코드", GAME_REDEEM_URLS["silver_palace"]),
+        RedeemCodeItem("rc-sp-888", "silver_palace", "SP888", "온스·만물 연구 확장편", "active", None, "런칭 공용 코드", GAME_REDEEM_URLS["silver_palace"]),
+        RedeemCodeItem("rc-sp-1214", "silver_palace", "SP1214", "온스·육성 재화", "active", None, "런칭 공용 코드", GAME_REDEEM_URLS["silver_palace"]),
+        RedeemCodeItem("rc-sp-main", "silver_palace", "SILVERPALACE1214", "리액터 결정 ×1,600, 온스 ×30,000", "expired", "2026-12-22T00:59:00+09:00", "출시 생방송 코드", GAME_REDEEM_URLS["silver_palace"]),
+
+        # --- 이환 ---
+        RedeemCodeItem("rc-nte-fin", "nte", "FINALE1223", "1.6 공방 기념 보상 (조기 만료 주의)", "active", None, "1.6 공방 코드", GAME_REDEEM_URLS["nte"], "인게임 메뉴 → 계정 → 리딤 코드"),
+        RedeemCodeItem("rc-nte-puka", "nte", "CRAZYPUKALAND", "1.6 공방 기념 보상", "active", None, "1.6 공방 코드", GAME_REDEEM_URLS["nte"]),
+        RedeemCodeItem("rc-nte-rv", "nte", "RVRomance", "1.6 공방 기념 보상 (대소문자 구분)", "active", None, "1.6 공방 코드", GAME_REDEEM_URLS["nte"]),
+
+        # --- 엔드필드 ---
+        RedeemCodeItem("rc-ef-gift", "endfield", "ENDFIELDGIFT", "오로베릴·육성 재화 (신규/잔여 확인)", "active", None, "공용 코드", GAME_REDEEM_URLS["endfield"], "설정 → 플랫폼 및 계정 → 교환 코드"),
+        RedeemCodeItem("rc-ef-4pc", "endfield", "ENDFIELD4PC", "PC 클라이언트 전용 보상", "active", None, "PC 전용 코드", GAME_REDEEM_URLS["endfield"]),
+    ]
+
+    # Auto-detect any new redeem codes mentioned in live official summaries
+    seen_codes = {c.code.upper() for c in codes}
+    for it in live_items or []:
+        text = f"{it.title} {it.summary}"
+        for m in re.finditer(r"(?:리딤\s*코드|교환\s*코드|쿠폰\s*코드)\s*[:：]?\s*\[?([A-Z0-9]{6,20})\]?", text):
+            code = m.group(1).strip()
+            if code.upper() not in seen_codes:
+                seen_codes.add(code.upper())
+                codes.insert(
+                    0,
+                    RedeemCodeItem(
+                        id=f"rc-auto-{it.game_id}-{code.lower()}",
+                        game_id=it.game_id,
+                        code=code,
+                        rewards=it.rewards_hint or "공지 확인",
+                        status="active",
+                        source_label="공지 자동 탐지",
+                        redeem_url=GAME_REDEEM_URLS.get(it.game_id, it.source_url),
+                    ),
+                )
+    return codes

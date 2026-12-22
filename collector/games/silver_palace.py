@@ -9,6 +9,7 @@ from ..date_parser import (
     classify_item,
     extract_date_range,
     extract_rewards_hint,
+    format_pickup_titles,
     is_currency_relevant,
     parse_single_datetime,
     strip_html,
@@ -35,9 +36,14 @@ class SilverPalaceCollector(BaseGameCollector):
         )
 
     def _fetch_news(self, lang: str, tier: int, now: datetime, fetch_details: bool = True) -> list[ScheduleItem]:
-        url = f"{self.API_BASE}/home/news_list?lang={lang}&page=1&size=15"
-        payload = fetch_json(url)
-        rows = payload.get("data", {}).get("list", [])
+        rows: list[dict] = []
+        for page in (1, 2):
+            url = f"{self.API_BASE}/home/news_list?lang={lang}&page={page}&size=15"
+            payload = fetch_json(url)
+            page_rows = payload.get("data", {}).get("list", [])
+            if not page_rows:
+                break
+            rows.extend(page_rows)
         items: list[ScheduleItem] = []
 
         for row in rows:
@@ -60,15 +66,23 @@ class SilverPalaceCollector(BaseGameCollector):
                 except Exception:  # noqa: BLE001
                     pass
 
-            start_dt, end_dt, est = extract_date_range(body, now, default_tz_hours=9)
+            # Re-classify using full body when title was generic
+            cat = classify_item(title, body)
+            start_dt, end_dt, est = extract_date_range(body, now, default_tz_hours=8)
             if not start_dt and row.get("publish_date"):
                 start_dt = parse_single_datetime(str(row.get("publish_date")), now, default_tz_hours=9)
+
+            disp_title = title
+            subtitle = ""
+            if cat == "pickup":
+                disp_title, subtitle = format_pickup_titles(title, body, "silver_palace", lang.split("-")[0])
 
             items.append(
                 ScheduleItem(
                     id=f"sp-{lang}-{nid}",
                     game_id="silver_palace",
-                    title=title,
+                    title=disp_title,
+                    subtitle=subtitle,
                     category=cat,
                     start_at=start_dt.isoformat() if start_dt else None,
                     end_at=end_dt.isoformat() if end_dt else None,

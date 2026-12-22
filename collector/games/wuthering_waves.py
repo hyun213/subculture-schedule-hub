@@ -54,7 +54,7 @@ class WutheringWavesCollector(BaseGameCollector):
             title = (row.get("articleTitle") or "").strip()
             if not title:
                 continue
-            if lang != "kr" and "fan creation" in title.lower():
+            if lang != "kr" and ("fan creation" in title.lower() or "version 3.8" in title.lower() or "collab convene rerun" in title.lower()):
                 continue
 
             aid = row.get("articleId")
@@ -89,8 +89,10 @@ class WutheringWavesCollector(BaseGameCollector):
 
             disp_title = title
             subtitle = ""
+            is_rerun = False
             if cat == "pickup":
                 disp_title, subtitle = format_pickup_titles(title, body, "wuwa", lang)
+                is_rerun = ("rerun" in title.lower()) or ("복각" in title) or ("collab" in title.lower())
 
             items.append(
                 ScheduleItem(
@@ -108,6 +110,7 @@ class WutheringWavesCollector(BaseGameCollector):
                     rewards_hint=extract_rewards_hint(title, body),
                     summary=(body[:160] + "…") if len(body) > 160 else body,
                     is_estimated_end=est,
+                    is_rerun=is_rerun,
                     banner_url=banner,
                     confidence="high" if end_dt else "medium",
                 )

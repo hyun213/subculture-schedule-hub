@@ -104,6 +104,24 @@ class TestDateParser(unittest.TestCase):
         self.assertEqual(t3, "안나")
         self.assertEqual(s3, "명조 4.0 버전 전반기 캐릭터·무기 이벤트 튜닝")
 
+        t4, s4 = format_pickup_titles(
+            "7.3 버전 이벤트 기원 알림 제1회",
+            "● 이벤트 기간에 한정 ★5 캐릭터 「부활한 얼음 왕관·아나스타샤(얼음)」의 기원 획득 확률 대폭 증가!",
+            "genshin",
+            "ko",
+        )
+        self.assertEqual(t4, "아나스타샤")
+        self.assertEqual(s4, "7.3 버전 이벤트 기원 알림 제1회")
+
+        t5, s5 = format_pickup_titles(
+            "「개미의 복수」 기간 한정 공연 오프닝",
+            "한정 5성 캐릭터 「신데렐라」가 기간 한정으로 등장합니다!",
+            "silver_palace",
+            "ko",
+        )
+        self.assertEqual(t5, "신데렐라")
+        self.assertEqual(s5, "「개미의 복수」 기간 한정 공연 오프닝")
+
 
 if __name__ == "__main__":
     unittest.main()

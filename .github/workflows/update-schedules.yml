@@ -2,8 +2,8 @@ name: Auto Update & Deploy Game Schedules
 
 on:
   schedule:
-    # Run every 3 hours (UTC) so KST event & pickup updates are reflected automatically
-    - cron: "0 */3 * * *"
+    # Run every 3 hours at off-peak minute :23 (UTC) for reliable GitHub Actions cron triggers
+    - cron: "23 */3 * * *"
   workflow_dispatch:
   push:
     branches:

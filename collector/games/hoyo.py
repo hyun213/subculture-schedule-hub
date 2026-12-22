@@ -110,10 +110,10 @@ class HoYoCollector(BaseGameCollector):
         require_dates: bool = False,
     ) -> list[ScheduleItem]:
         items: list[ScheduleItem] = []
-        for post_type in (1, 2):  # 1=Notices, 2=Events
+        for post_type in (1, 2, 3):  # 1=Notices, 2=Events, 3=Info (Genshin banners live in 3!)
             url = (
                 f"https://bbs-api-os.hoyolab.com/community/post/wapi/getNewsList"
-                f"?gids={self.gids}&page_size=20&type={post_type}"
+                f"?gids={self.gids}&page_size=25&type={post_type}"
             )
             data = fetch_json(url, headers={"x-rpc-language": lang_hdr})
             if data.get("retcode") != 0:
@@ -147,8 +147,10 @@ class HoYoCollector(BaseGameCollector):
 
                 disp_title = title
                 subtitle = ""
+                is_rerun = False
                 if cat == "pickup":
                     disp_title, subtitle = format_pickup_titles(title, body, self.meta.id, lang_hdr.split("-")[0])
+                    is_rerun = ("복각" in title) or ("복각" in body[:600])
 
                 items.append(
                     ScheduleItem(
@@ -166,6 +168,7 @@ class HoYoCollector(BaseGameCollector):
                         rewards_hint=extract_rewards_hint(title, body),
                         summary=(body[:160] + "…") if len(body) > 160 else body,
                         is_estimated_end=est,
+                        is_rerun=is_rerun,
                         banner_url=cover_url,
                         confidence="high" if end_dt else "low",
                     )

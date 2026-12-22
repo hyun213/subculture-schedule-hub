@@ -6,8 +6,8 @@ from dataclasses import asdict, dataclass, field
 from datetime import datetime
 from typing import Any, Literal
 
-CategoryType = Literal["event", "pickup", "endgame", "weekly", "maintenance", "notice"]
-TierLevel = Literal[1, 2, 3, 4, 0]  # 0 = deterministic recurring schedule
+CategoryType = Literal["event", "pickup", "endgame", "weekly", "maintenance", "livestream", "notice"]
+TierLevel = Literal[1, 2, 3, 4, 0]  # 0 = deterministic recurring / curated intel
 
 
 @dataclass
@@ -22,6 +22,7 @@ class GameMeta:
     currency_name: str
     reset_hour_kst: int = 4
     icon_url: str = ""
+    redeem_url: str = ""
 
 
 @dataclass
@@ -41,8 +42,27 @@ class ScheduleItem:
     summary: str = ""
     is_recurring: bool = False
     is_estimated_end: bool = False
+    is_rerun: bool = False
+    is_prediction: bool = False
+    prediction_note: str = ""
     confidence: Literal["high", "medium", "low"] = "high"
     banner_url: str = ""
+
+    def to_dict(self) -> dict[str, Any]:
+        return asdict(self)
+
+
+@dataclass
+class RedeemCodeItem:
+    id: str
+    game_id: str
+    code: str
+    rewards: str
+    status: Literal["active", "expired"]
+    expires_at: str | None = None
+    source_label: str = ""
+    redeem_url: str = ""
+    note: str = ""
 
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)
@@ -86,12 +106,14 @@ def build_output_payload(
     items: list[ScheduleItem],
     reports: list[GameCollectionReport],
     generated_at: datetime,
+    redeem_codes: list[RedeemCodeItem] | None = None,
 ) -> dict[str, Any]:
     return {
-        "schema_version": "1.0",
+        "schema_version": "1.1",
         "generated_at": generated_at.isoformat(),
         "timezone": "Asia/Seoul (UTC+9)",
         "games": [asdict(g) for g in games],
         "items": [item.to_dict() for item in items],
+        "redeem_codes": [c.to_dict() for c in (redeem_codes or [])],
         "reports": [r.to_dict() for r in reports],
     }

@@ -85,15 +85,26 @@ class AzurPromiliaCollector(BaseGameCollector):
             cat = classify_item(title)
             if not is_currency_relevant(title, cat):
                 continue
-            start_dt, end_dt, est = extract_date_range(title, now, default_tz_hours=9)
+            link = b.get("linkValue") or self.meta.official_url
+            detail_text = title
+            m_tid = re.search(r"/news/[^/]+/(\d+)", link)
+            if m_tid:
+                try:
+                    t_data = fetch_json(f"https://azurpromilia.nexon.com/api/community/thread/{m_tid.group(1)}")
+                    t_title = (t_data.get("title") or "").strip()
+                    t_content = strip_html(t_data.get("content") or "")
+                    detail_text = f"{title}\n{t_title}\n{t_content[:1200]}"
+                except Exception:  # noqa: BLE001
+                    pass
+
+            start_dt, end_dt, est = extract_date_range(detail_text, now, default_tz_hours=9)
             created = b.get("createDate")
             if not start_dt and isinstance(created, (int, float)) and created > 0:
                 start_dt = datetime.fromtimestamp(created, tz=KST)
-            link = b.get("linkValue") or self.meta.official_url
             disp_title = title
             subtitle = ""
             if cat == "pickup":
-                disp_title, subtitle = format_pickup_titles(title, "", "azur_promilia", "ko")
+                disp_title, subtitle = format_pickup_titles(title, detail_text, "azur_promilia", "ko")
             items.append(
                 ScheduleItem(
                     id=f"azur-bn-{abs(hash(title)) % 1000000}",
@@ -107,7 +118,7 @@ class AzurPromiliaCollector(BaseGameCollector):
                     source_lang="ko",
                     source_name="Nexon Community Banners API",
                     source_url=link,
-                    rewards_hint=extract_rewards_hint(title),
+                    rewards_hint=extract_rewards_hint(title, detail_text),
                     banner_url=b.get("horizontalImageUrl") or b.get("verticalImageUrl") or "",
                     is_estimated_end=est,
                     confidence="high" if end_dt else "medium",

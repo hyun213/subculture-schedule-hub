@@ -226,9 +226,9 @@ def extract_date_range(
             if end_dt >= start_dt:
                 return start_dt, end_dt, False
 
-    # Fallback: "... 버전 업데이트 후 ~ YYYY/MM/DD HH:MM" or "Version 4.0 update - 2027-01-14 09:59 (server time)"
+    # Fallback: "... 버전 업데이트 후 ~ YYYY/MM/DD HH:MM" or "서버 오픈 후 ~ YYYY/MM/DD HH:MM"
     end_only = re.search(
-        r"(?:버전\s*업데이트\s*(?:이후|후)|업데이트\s*(?:이후|후)|점검\s*(?:이후|후)|개방\s*(?:이후|후)|오픈\s*(?:이후|후)|(?:After\s+the\s+)?Version\s+[\d.]+\s+update|After\s+the\s+update)\s*(?:~|～|-|–|to)\s*"
+        r"(?:버전\s*업데이트\s*(?:이후|후)|서버\s*오픈\s*(?:이후|후)|업데이트\s*(?:이후|후)|점검\s*(?:이후|후)|개방\s*(?:이후|후)|오픈\s*(?:이후|후)|(?:After\s+the\s+)?Version\s+[\d.]+\s+update|After\s+the\s+update)\s*(?:~|～|-|–|to)\s*"
         rf"(?P<end>{DATE_TOKEN.replace('?P<', '?P<e_')})",
         text,
         re.IGNORECASE,
@@ -347,16 +347,21 @@ def extract_pickup_character(title: str, body: str = "") -> str:
     if m_t:
         return m_t.group(1).strip()
 
-    # 3. Body explicit Korean rarity + role + [Name]
+    # 3. Body explicit Korean rarity + role + [Name] / 「Name」
     names: list[str] = []
     ko_pats = [
-        r"(?:한정\s*)?(?:5성|6성|S급)\s*(?:오퍼레이터|에이전트|공명자|캐릭터)\s*[\[「]([^\]」]{1,24})[\]」]",
-        r"확률이\s*증가하는\s*(?:5성|6성|S급)\s*(?:오퍼레이터|에이전트|공명자|캐릭터)(?:는|은)\s*[\[「]([^\]」]{1,24})[\]」]",
+        r"(?:한정\s*)?(?:★\s*[56]|[56]성|S급)\s*(?:오퍼레이터|에이전트|공명자|캐릭터|동기)\s*(?:[「\[](?:[^」\]]+·)?([^」\]()]+)(?:\([^)]*\))?[」\]]|[\[「]([^\]」]+)[\]」])",
+        r"확률이\s*증가하는\s*(?:★\s*[56]|[56]성|S급)\s*(?:오퍼레이터|에이전트|공명자|캐릭터)(?:는|은)\s*[\[「]([^\]」]{1,24})[\]」]",
         r"픽업\s*(?:캐릭터|오퍼레이터|에이전트|공명자)\s*[:：]?\s*[\[「]?([가-힣A-Za-z0-9\s]{2,18})[\]」]?",
     ]
     for pat in ko_pats:
         for m in re.finditer(pat, body[:2500]):
-            cand = clean_title(m.group(1)).strip()
+            raw_cand = m.group(1) or (m.group(2) if m.lastindex and m.lastindex >= 2 else "")
+            cand = clean_title(raw_cand or "").strip()
+            # Clean Genshin style "부활한 얼음 왕관·아나스타샤(얼음)" -> "아나스타샤"
+            if "·" in cand:
+                cand = cand.split("·")[-1].strip()
+            cand = re.sub(r"\([^)]*\)$", "", cand).strip()
             if cand and cand not in names and not re.search(r"(?:무기|W-엔진|광추|튜닝|변조|헤드헌팅)", cand):
                 names.append(cand)
         if names:
@@ -380,7 +385,6 @@ def format_pickup_titles(title: str, body: str, game_id: str, lang: str) -> tupl
     char = extract_pickup_character(title, body)
     if not char:
         return banner_title, ""
-    # Strip redundant leading character name from Azur-style subtitle
     sub = re.sub(rf"^{re.escape(char)}\s+", "", banner_title).strip()
     if sub == char:
         sub = ""
@@ -395,6 +399,12 @@ def _match_category_text(txt: str) -> CategoryType | None:
         "최소 요구 시스템", "코스튬", "구매 관련 문제",
     )):
         return "maintenance"
+
+    if any(k in txt for k in (
+        "특별 방송", "프리뷰 방송", "공식 방송", "생방송", "special program", "livestream",
+        "공개 미리보기",
+    )):
+        return "livestream"
 
     if any(k in txt for k in (
         "나선 비경", "환상극", "지맥 제압전", "역경의 탑", "바닷속 폐허", "시유 방어전",
@@ -412,6 +422,7 @@ def _match_category_text(txt: str) -> CategoryType | None:
     if any(k in txt for k in (
         "픽업", "기원", "튜닝", "변조", "헤드헌팅", "모집", "확률 업", "출현 확률",
         "한정 캐릭터", "한정 무기", "한정 채널", "운명 관측",
+        "기간 한정 공연", "기간 한정 독백", "기간 한정 보드",
         "convene", "banner", "event wish", "signal search", "headhunting", "무기 공명",
     )):
         return "pickup"

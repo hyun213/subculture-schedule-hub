@@ -75,8 +75,7 @@ class NTECollector(BaseGameCollector):
             if fetch_body and rel_url:
                 try:
                     html = fetch_text(full_url)
-                    # Extract main article text
-                    m_art = re.search(r'<div[^>]+class="[^"]*(?:article|content|news_con|detail)[^"]*"[^>]*>(.*?)</div>', html, re.S | re.I)
+                    m_art = re.search(r'<div[^>]+class="[^"]*(?:article|content|news_con|detail)[^"]*"[^>]*>(.*)', html, re.S | re.I)
                     body = strip_html(m_art.group(1) if m_art else html)
                 except Exception:  # noqa: BLE001
                     pass
@@ -88,6 +87,10 @@ class NTECollector(BaseGameCollector):
             start_dt, end_dt, est = extract_date_range(body, now, default_tz_hours=9 if lang in ("kr", "jp") else 8)
             if not start_dt and row.get("time"):
                 start_dt = parse_single_datetime(str(row.get("time")), now, default_tz_hours=9)
+
+            # Extract embedded character pickup / rerun banners inside version update notices
+            if lang == "kr" and "업데이트 공지" in title and body:
+                items.extend(self._extract_embedded_pickups(body, full_url, now))
 
             items.append(
                 ScheduleItem(
@@ -108,6 +111,47 @@ class NTECollector(BaseGameCollector):
                 )
             )
         return items
+
+    @staticmethod
+    def _extract_embedded_pickups(body: str, source_url: str, now: datetime) -> list[ScheduleItem]:
+        """Extract character pickup & rerun blocks embedded inside NTE KR patch notes."""
+        extracted: list[ScheduleItem] = []
+        pattern = re.compile(
+            r"(?:신규\s*한정\s*S급\s*캐릭터|캐릭터)\s*「([^」]{1,16})」\s*(복각)?[^●]{0,240}?"
+            r"오픈\s*기간\s*[:：]\s*([^\n●]{8,80})",
+            re.I,
+        )
+        for m in pattern.finditer(body):
+            char_name = m.group(1).strip()
+            is_rerun = bool(m.group(2))
+            period_line = m.group(3).strip()
+            start_dt, end_dt, _ = extract_date_range(period_line, now, default_tz_hours=9)
+            if not end_dt:
+                continue
+            # Look nearby for board name 「...」
+            ctx = body[m.start():min(len(body), m.end() + 450)]
+            board_m = re.search(r"한정\s*보드\s*「([^」]+)」|보드\s*설명\s*[:：]\s*「([^」]+)」", ctx)
+            board_name = (board_m.group(1) or board_m.group(2)) if board_m else ""
+            sub = f"「{board_name}」 한정 보드" if board_name else "기간 한정 캐릭터 모집"
+            extracted.append(
+                ScheduleItem(
+                    id=f"nte-pickup-{abs(hash(char_name + period_line)) % 1000000}",
+                    game_id="nte",
+                    title=char_name,
+                    subtitle=sub,
+                    category="pickup",
+                    start_at=start_dt.isoformat() if start_dt else None,
+                    end_at=end_dt.isoformat(),
+                    source_tier=3,
+                    source_lang="ko",
+                    source_name="이환 업데이트 공지 본문 파싱",
+                    source_url=source_url,
+                    rewards_hint="환석·주사위 모집",
+                    is_rerun=is_rerun,
+                    confidence="high",
+                )
+            )
+        return extracted
 
     def tier1_korean_api(self, now: datetime) -> list[ScheduleItem]:
         return self._collect_lang("kr", tier=1, now=now, fetch_body=True)

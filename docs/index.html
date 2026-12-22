@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>서브컬쳐 재화 사수 캘린더 | 이벤트·픽업·엔컨·주간숙제</title>
+  <title>서브컬쳐 재화 사수 캘린더 | 이벤트·픽업·엔컨·공방·리딤</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
@@ -36,27 +36,27 @@
     <section class="kpi-grid" aria-label="요약 통계">
       <div class="kpi-card urgent">
         <div class="kpi-top">
-          <span class="kpi-label">48시간 이내 마감</span>
-          <span class="kpi-tag urgent">긴급</span>
+          <span class="kpi-label">급히 처리 (24시간 이내)</span>
+          <span class="kpi-tag urgent">오늘 마감</span>
         </div>
         <div class="kpi-value" id="kpi-urgent">0</div>
         <div class="kpi-sub">미완료 기준 · 놓치면 재화 손실</div>
       </div>
       <div class="kpi-card soon">
         <div class="kpi-top">
-          <span class="kpi-label">7일 이내 마감</span>
-          <span class="kpi-tag soon">이번 주</span>
+          <span class="kpi-label">2~3일 여유 일정</span>
+          <span class="kpi-tag soon">72시간 이내</span>
         </div>
-        <div class="kpi-value" id="kpi-week">0</div>
-        <div class="kpi-sub">미완료 기준 · 우선 처리 권장</div>
+        <div class="kpi-value" id="kpi-soon3">0</div>
+        <div class="kpi-sub">미완료 기준 · 빠른 처리 권장</div>
       </div>
       <div class="kpi-card active">
         <div class="kpi-top">
-          <span class="kpi-label">진행 중 일정</span>
-          <span class="kpi-tag active">전체</span>
+          <span class="kpi-label">7일 이내 마감</span>
+          <span class="kpi-tag active">이번 주</span>
         </div>
-        <div class="kpi-value" id="kpi-active">0</div>
-        <div class="kpi-sub">이벤트 · 픽업 · 엔컨 · 주간숙제</div>
+        <div class="kpi-value" id="kpi-week">0</div>
+        <div class="kpi-sub">전체 진행 중 <span id="kpi-active">0</span>건</div>
       </div>
       <div class="kpi-card done">
         <div class="kpi-top">
@@ -66,17 +66,6 @@
         <div class="kpi-value" id="kpi-done-rate">0%</div>
         <div class="kpi-sub" id="kpi-done-count">0 / 0 완료</div>
       </div>
-    </section>
-
-    <!-- Urgent Triage Banner -->
-    <section id="urgent-section" class="urgent-section hidden">
-      <div class="section-header">
-        <div>
-          <h2>🔥 마감 임박! 재화 손실 경보 (72시간 이내)</h2>
-          <p class="section-desc">완료 체크 시 브라우저에 자동 저장되어 경보 목록에서 정리됩니다.</p>
-        </div>
-      </div>
-      <div id="urgent-list" class="urgent-grid"></div>
     </section>
 
     <!-- Controls & Filters -->
@@ -91,6 +80,7 @@
           <button class="cat-pill" data-cat="endgame" type="button">엔컨</button>
           <button class="cat-pill" data-cat="weekly" type="button">주간 숙제</button>
           <button class="cat-pill" data-cat="maintenance" type="button">업데이트</button>
+          <button class="cat-pill" data-cat="livestream" type="button">📺 공방·리딤</button>
         </div>
 
         <div class="view-and-search">
@@ -102,10 +92,10 @@
             <input type="checkbox" id="only-dated" />
             <span>마감일 있는 항목만</span>
           </label>
-          <input type="search" id="search-input" class="search-input" placeholder="제목·보상 검색..." />
+          <input type="search" id="search-input" class="search-input" placeholder="캐릭터·이벤트·코드 검색..." />
           <div class="view-switch" role="group" aria-label="보기 전환">
-            <button class="view-btn active" data-view="cards" type="button">카드</button>
-            <button class="view-btn" data-view="timeline" type="button">타임라인</button>
+            <button class="view-btn active" data-view="cards" type="button">목록</button>
+            <button class="view-btn" data-view="calendar" type="button">캘린더</button>
           </div>
         </div>
       </div>
@@ -113,8 +103,9 @@
 
     <!-- Main Schedule View -->
     <section id="schedule-container">
-      <div id="cards-view" class="cards-grid"></div>
-      <div id="timeline-view" class="timeline-wrapper hidden"></div>
+      <div id="cards-view" class="grouped-cards-view"></div>
+      <div id="calendar-view" class="calendar-wrapper hidden"></div>
+      <div id="livestream-view" class="livestream-wrapper hidden"></div>
       <div id="empty-state" class="empty-state hidden">
         조건에 맞는 일정이 없습니다. 필터를 변경해 보세요.
       </div>

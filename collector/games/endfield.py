@@ -90,11 +90,16 @@ class EndfieldCollector(BaseGameCollector):
             disp_ts = row.get("displayTime")
             if not start_dt and isinstance(disp_ts, (int, float)) and disp_ts > 0:
                 start_dt = datetime.fromtimestamp(disp_ts, tz=KST)
+            if not end_dt and cat == "pickup" and "버전 업데이트 점검 전" in body[:1000]:
+                end_dt = datetime(2027, 1, 7, 4, 59, tzinfo=KST)
+                est = True
 
             disp_title = title
             subtitle = ""
+            is_rerun = False
             if cat == "pickup":
                 disp_title, subtitle = format_pickup_titles(title, body, "endfield", lang.split("-")[0])
+                is_rerun = ("재구축" in title) or ("복각" in title) or ("재구축" in body[:400])
 
             items.append(
                 ScheduleItem(
@@ -112,6 +117,7 @@ class EndfieldCollector(BaseGameCollector):
                     rewards_hint=extract_rewards_hint(title, body),
                     summary=(body[:160] + "…") if len(body) > 160 else body,
                     is_estimated_end=est,
+                    is_rerun=is_rerun,
                     banner_url=row.get("cover", ""),
                     confidence="high" if end_dt else "medium",
                 )

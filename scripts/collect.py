@@ -13,8 +13,29 @@ if str(ROOT) not in sys.path:
 
 from collector.date_parser import KST
 from collector.games import get_all_collectors
+from collector.intel import (
+    GAME_REDEEM_URLS,
+    get_curated_banners_and_predictions,
+    get_livestream_schedules,
+    get_redeem_codes,
+)
 from collector.models import GameMeta, ScheduleItem, build_output_payload
 from collector.recurring import generate_recurring_items
+
+
+def _merge_intel_items(all_items: list[ScheduleItem], intel_items: list[ScheduleItem]) -> list[ScheduleItem]:
+    existing_keys = {
+        (it.game_id, it.category, "".join(ch for ch in it.title.lower() if ch.isalnum())[:20])
+        for it in all_items
+    }
+    merged = list(all_items)
+    for it in intel_items:
+        norm = "".join(ch for ch in it.title.lower() if ch.isalnum())[:20]
+        if (it.game_id, it.category, norm) in existing_keys:
+            continue
+        existing_keys.add((it.game_id, it.category, norm))
+        merged.append(it)
+    return merged
 
 
 def run_collection(output_path: Path | None = None) -> dict:
@@ -23,6 +44,7 @@ def run_collection(output_path: Path | None = None) -> dict:
     games: list[GameMeta] = []
     for c in collectors:
         c.meta.icon_url = f"assets/icons/{c.meta.id}.jpg"
+        c.meta.redeem_url = GAME_REDEEM_URLS.get(c.meta.id, c.meta.official_url)
         games.append(c.meta)
     all_items: list[ScheduleItem] = []
     reports = []
@@ -38,6 +60,11 @@ def run_collection(output_path: Path | None = None) -> dict:
         recurring_count_by_game[item.game_id] = recurring_count_by_game.get(item.game_id, 0) + 1
     all_items.extend(recurring_items)
 
+    # Merge curated reruns, pickup predictions, and livestream schedules
+    all_items = _merge_intel_items(all_items, get_curated_banners_and_predictions(now))
+    all_items = _merge_intel_items(all_items, get_livestream_schedules(now))
+    redeem_codes = get_redeem_codes(all_items)
+
     for rep in reports:
         rec_cnt = recurring_count_by_game.get(rep.game_id, 0)
         rep.recurring_items = rec_cnt
@@ -50,7 +77,13 @@ def run_collection(output_path: Path | None = None) -> dict:
         return (1, item.start_at or "9999", item.game_id)
 
     all_items.sort(key=sort_key)
-    payload = build_output_payload(games=games, items=all_items, reports=reports, generated_at=now)
+    payload = build_output_payload(
+        games=games,
+        items=all_items,
+        reports=reports,
+        generated_at=now,
+        redeem_codes=redeem_codes,
+    )
 
     target = output_path or (ROOT / "docs" / "data" / "schedules.json")
     target.parent.mkdir(parents=True, exist_ok=True)
