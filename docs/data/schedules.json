@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-22T20:11:16.580814+09:00",
+  "generated_at": "2026-12-22T20:34:07.312107+09:00",
   "timezone": "Asia/Seoul (UTC+9)",
   "games": [
     {
@@ -116,7 +116,7 @@
       "game_id": "endfield",
       "title": "「모루, 배낭, 그리고 벌꿀」 특별 허가 헤드헌팅",
       "category": "pickup",
-      "start_at": "2026-12-22T20:11:16.580814+09:00",
+      "start_at": "2026-12-22T20:34:07.312107+09:00",
       "end_at": "2026-12-23T12:59:00+09:00",
       "source_tier": 1,
       "source_lang": "ko",
@@ -458,7 +458,7 @@
       "game_id": "zzz",
       "title": "「신규 프로그램」 이벤트 설명",
       "category": "event",
-      "start_at": "2026-12-22T20:11:16.580814+09:00",
+      "start_at": "2026-12-22T20:34:07.312107+09:00",
       "end_at": "2027-01-12T04:59:00+09:00",
       "source_tier": 1,
       "source_lang": "ko",
@@ -476,7 +476,7 @@
       "game_id": "zzz",
       "title": "「연극 같은 꿈에 빠지다」 이벤트 설명",
       "category": "event",
-      "start_at": "2026-12-22T20:11:16.580814+09:00",
+      "start_at": "2026-12-22T20:34:07.312107+09:00",
       "end_at": "2027-01-12T04:59:00+09:00",
       "source_tier": 1,
       "source_lang": "ko",
@@ -494,7 +494,7 @@
       "game_id": "zzz",
       "title": "3.4 버전 기간 한정 채널",
       "category": "pickup",
-      "start_at": "2026-12-22T20:11:16.580814+09:00",
+      "start_at": "2026-12-22T20:34:07.312107+09:00",
       "end_at": "2027-01-12T15:59:00+09:00",
       "source_tier": 1,
       "source_lang": "ko",
@@ -512,7 +512,7 @@
       "game_id": "zzz",
       "title": "3.4 버전 「상점」 업데이트 안내",
       "category": "maintenance",
-      "start_at": "2026-12-22T20:11:16.580814+09:00",
+      "start_at": "2026-12-22T20:34:07.312107+09:00",
       "end_at": "2027-01-13T06:59:00+09:00",
       "source_tier": 1,
       "source_lang": "ko",
@@ -530,7 +530,7 @@
       "game_id": "zzz",
       "title": "「시사회 답례」 이벤트 설명",
       "category": "event",
-      "start_at": "2026-12-22T20:11:16.580814+09:00",
+      "start_at": "2026-12-22T20:34:07.312107+09:00",
       "end_at": "2027-01-13T06:59:00+09:00",
       "source_tier": 1,
       "source_lang": "ko",
@@ -620,7 +620,7 @@
       "game_id": "silver_palace",
       "title": "별을 줍는 밤 보상 규칙",
       "category": "event",
-      "start_at": "2026-12-22T20:11:16.580814+09:00",
+      "start_at": "2026-12-22T20:34:07.312107+09:00",
       "end_at": "2027-01-25T06:59:59+09:00",
       "source_tier": 1,
       "source_lang": "ko",
@@ -656,7 +656,7 @@
       "game_id": "zzz",
       "title": "「특별한 손님」 이벤트 설명",
       "category": "event",
-      "start_at": "2026-12-22T20:11:16.580814+09:00",
+      "start_at": "2026-12-22T20:34:07.312107+09:00",
       "end_at": "2027-02-24T06:59:00+09:00",
       "source_tier": 1,
       "source_lang": "ko",
@@ -868,7 +868,7 @@
       "banner_url": ""
     },
     {
-      "id": "azur-bn-707427",
+      "id": "azur-bn-374172",
       "game_id": "azur_promilia",
       "title": "도산소옥 테마 이벤트_꽃으로 맺어진 인연",
       "category": "event",
@@ -886,7 +886,7 @@
       "banner_url": "https://dszw1qtcnsa5e.cloudfront.net/community/20261125/77c347c2-a531-43b7-8fbe-84beeda114d0/AP%EA%BD%83%EC%9C%BC%EB%A1%9C%EB%A7%BA%EC%96%B4%EC%A7%84%EC%9D%B8%EC%97%B0.png"
     },
     {
-      "id": "azur-bn-646638",
+      "id": "azur-bn-129033",
       "game_id": "azur_promilia",
       "title": "이벤트_새싹의 여정",
       "category": "event",
@@ -904,7 +904,7 @@
       "banner_url": "https://dszw1qtcnsa5e.cloudfront.net/community/20261125/87e2ebf4-58c7-46fe-a940-7c799946e0eb/AP%EC%83%88%EC%8B%B9%EC%9D%98%EC%97%AC%EC%A0%95.png"
     },
     {
-      "id": "azur-bn-956439",
+      "id": "azur-bn-919242",
       "game_id": "azur_promilia",
       "title": "이벤트_별빛의 도약",
       "category": "event",
@@ -922,7 +922,7 @@
       "banner_url": "https://dszw1qtcnsa5e.cloudfront.net/community/20261125/6ab0070d-96fa-4aed-8106-e954076babaf/AP%EB%B3%84%EC%9D%98%EB%8F%84%EC%95%BD.png"
     },
     {
-      "id": "azur-bn-589555",
+      "id": "azur-bn-328322",
       "game_id": "azur_promilia",
       "title": "이벤트_성림자 여행기",
       "category": "event",
@@ -940,7 +940,7 @@
       "banner_url": "https://dszw1qtcnsa5e.cloudfront.net/community/20261125/a4263fa8-4c1f-432c-8a8a-8afec58d8772/AP%EC%84%B1%EB%A6%BC%EC%9E%90%EC%97%AC%ED%96%89%EA%B8%B0.png"
     },
     {
-      "id": "azur-bn-348250",
+      "id": "azur-bn-924632",
       "game_id": "azur_promilia",
       "title": "이벤트_별의 기록 서막",
       "category": "event",
@@ -958,7 +958,7 @@
       "banner_url": "https://dszw1qtcnsa5e.cloudfront.net/community/20261125/4bcbc534-9343-4f2d-82da-26aca6b4f2f6/AP%EB%B3%84%EC%9D%98%EA%B8%B0%EB%A1%9D.%EC%84%9C%EB%A7%89.png"
     },
     {
-      "id": "nte-kr-5322253",
+      "id": "nte-kr-3783759",
       "game_id": "nte",
       "title": "12월 2일 서버 점검 공지",
       "category": "maintenance",
@@ -976,7 +976,7 @@
       "banner_url": ""
     },
     {
-      "id": "nte-en-4296814",
+      "id": "nte-en-1389809",
       "game_id": "nte",
       "title": "Server Maintenance Notice: December 2",
       "category": "maintenance",
@@ -1282,7 +1282,7 @@
       "banner_url": "https://s.elementagames.com/official/image/20261214/a3b768e4410f41aba626afd17be4dbe2.jpg"
     },
     {
-      "id": "azur-bn-941864",
+      "id": "azur-bn-81189",
       "game_id": "azur_promilia",
       "title": "이벤트_이슬의 선물",
       "category": "event",
@@ -1354,7 +1354,7 @@
       "banner_url": "https://web-static.hg-cdn.com/upload/image/20261214/0ec5ffaa4db3d0a1b839cf4b61e1a075.png"
     },
     {
-      "id": "nte-kr-4676112",
+      "id": "nte-kr-2840027",
       "game_id": "nte",
       "title": "이환 1.6 버전 창작 작품 공모전 오픈! 참여 시 $1,000 및 환석 6,480개 획득 기회 제공!",
       "category": "event",
@@ -1372,7 +1372,7 @@
       "banner_url": ""
     },
     {
-      "id": "nte-en-3893347",
+      "id": "nte-en-7800380",
       "game_id": "nte",
       "title": "NTE V1.6 Fan Creation Event: Enter to Win $1,000 + Annulith x6,480!",
       "category": "event",
@@ -1480,7 +1480,7 @@
       "banner_url": ""
     },
     {
-      "id": "azur-bn-841077",
+      "id": "azur-bn-876517",
       "game_id": "azur_promilia",
       "title": "치요 「월하가인」 운명 관측",
       "category": "pickup",
@@ -1498,7 +1498,7 @@
       "banner_url": "https://dszw1qtcnsa5e.cloudfront.net/community/20261216/bdb8ba56-4eef-4b6c-bc6e-7f564d35710a/%EB%AF%B8%EB%82%98%EB%AA%A8%ED%86%A0%EC%B9%98%EC%9A%94%EA%B4%80%EC%B8%A1SDK.png"
     },
     {
-      "id": "azur-bn-19506",
+      "id": "azur-bn-56183",
       "game_id": "azur_promilia",
       "title": "테마 이벤트_칼날의 울림! 사냥의 성전!",
       "category": "event",
@@ -1534,7 +1534,7 @@
       "banner_url": ""
     },
     {
-      "id": "nte-kr-6249933",
+      "id": "nte-kr-2852374",
       "game_id": "nte",
       "title": "1.6 버전 PC 클라이언트 사전 다운로드 오픈!",
       "category": "maintenance",
@@ -1552,7 +1552,7 @@
       "banner_url": ""
     },
     {
-      "id": "nte-en-7033722",
+      "id": "nte-en-3031815",
       "game_id": "nte",
       "title": "Version 1.6 PC Pre-Download Available",
       "category": "maintenance",
@@ -1678,7 +1678,7 @@
       "banner_url": ""
     },
     {
-      "id": "azur-bn-62566",
+      "id": "azur-bn-579250",
       "game_id": "azur_promilia",
       "title": "이벤트_심연",
       "category": "endgame",
