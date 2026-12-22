@@ -9,6 +9,7 @@ from ..date_parser import (
     classify_item,
     extract_date_range,
     extract_rewards_hint,
+    format_pickup_titles,
     is_currency_relevant,
     parse_single_datetime,
     strip_html,
@@ -20,6 +21,7 @@ from .base import BaseGameCollector
 
 class WutheringWavesCollector(BaseGameCollector):
     CDN_BASE = "https://hw-media-cdn-mingchao.kurogame.com/akiwebsite/website2.0/json/G152"
+    min_structured_items = 5
 
     def __init__(self) -> None:
         self.meta = GameMeta(
@@ -48,18 +50,30 @@ class WutheringWavesCollector(BaseGameCollector):
         )[:40]
 
         items: list[ScheduleItem] = []
-        for row in sorted_rows:
+        for idx, row in enumerate(sorted_rows):
             title = (row.get("articleTitle") or "").strip()
             if not title:
                 continue
             if lang != "kr" and "fan creation" in title.lower():
                 continue
-            body = strip_html(row.get("articleContent") or row.get("articleDesc") or "")
+
+            aid = row.get("articleId")
+            raw_html = row.get("articleContent") or row.get("articleDesc") or ""
+            # Fetch full article JSON for recent items (Menu JSON truncates articleContent)
+            if aid and idx < 14 and len(raw_html) < 200:
+                try:
+                    det = fetch_json(f"{self.CDN_BASE}/{lang}/article/{aid}.json")
+                    if isinstance(det, dict) and det.get("articleContent"):
+                        raw_html = det["articleContent"]
+                except Exception:  # noqa: BLE001
+                    pass
+
+            body = strip_html(raw_html)
             cat = classify_item(title, body)
             if not is_currency_relevant(title, cat, body):
                 continue
 
-            start_dt, end_dt, est = extract_date_range(body, now, default_tz_hours=9)
+            start_dt, end_dt, est = extract_date_range(body, now, default_tz_hours=9 if lang == "kr" else 8)
             if not start_dt:
                 start_dt = parse_single_datetime(
                     str(row.get("startTime") or row.get("createTime") or ""),
@@ -67,12 +81,23 @@ class WutheringWavesCollector(BaseGameCollector):
                     default_tz_hours=8,
                 )
 
-            aid = row.get("articleId")
+            banner = row.get("suggestCover") or ""
+            if not banner:
+                imgs = re.findall(r'https://[^"\'\s<>]+\.(?:jpg|png|webp)', raw_html, re.I)
+                if imgs:
+                    banner = imgs[0]
+
+            disp_title = title
+            subtitle = ""
+            if cat == "pickup":
+                disp_title, subtitle = format_pickup_titles(title, body, "wuwa", lang)
+
             items.append(
                 ScheduleItem(
                     id=f"wuwa-{lang}-{aid}",
                     game_id="wuwa",
-                    title=title,
+                    title=disp_title,
+                    subtitle=subtitle,
                     category=cat,
                     start_at=start_dt.isoformat() if start_dt else None,
                     end_at=end_dt.isoformat() if end_dt else None,
@@ -83,7 +108,7 @@ class WutheringWavesCollector(BaseGameCollector):
                     rewards_hint=extract_rewards_hint(title, body),
                     summary=(body[:160] + "…") if len(body) > 160 else body,
                     is_estimated_end=est,
-                    banner_url=row.get("suggestCover", ""),
+                    banner_url=banner,
                     confidence="high" if end_dt else "medium",
                 )
             )

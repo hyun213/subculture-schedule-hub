@@ -64,10 +64,11 @@ def strip_html(raw: str) -> str:
     """Convert HTML snippet to clean plain text preserving line breaks."""
     if not raw:
         return ""
-    text = re.sub(r"<\s*br\s*/?>", "\n", raw, flags=re.I)
+    text = html.unescape(raw)
+    text = re.sub(r"<\s*br\s*/?>", "\n", text, flags=re.I)
     text = re.sub(r"</\s*(?:p|div|li|tr|h[1-6])\s*>", "\n", text, flags=re.I)
     text = re.sub(r"<[^>]+>", " ", text)
-    text = html.unescape(text)
+    text = re.sub(r"<[^>]*$", "", text)
     text = re.sub(r"[ \t\r]+", " ", text)
     text = re.sub(r"\n\s*\n+", "\n", text)
     return text.strip()
@@ -225,9 +226,9 @@ def extract_date_range(
             if end_dt >= start_dt:
                 return start_dt, end_dt, False
 
-    # Fallback: "... 버전 업데이트 후 ~ YYYY/MM/DD HH:MM" -> open-ended start, known end!
+    # Fallback: "... 버전 업데이트 후 ~ YYYY/MM/DD HH:MM" or "Version 4.0 update - 2027-01-14 09:59 (server time)"
     end_only = re.search(
-        r"(?:버전\s*업데이트\s*(?:이후|후)|업데이트\s*(?:이후|후)|점검\s*(?:이후|후)|개방\s*(?:이후|후)|오픈\s*(?:이후|후)|After\s+the\s+(?:Version\s+[\d.]+\s+)?update)\s*(?:~|～|-|to)\s*"
+        r"(?:버전\s*업데이트\s*(?:이후|후)|업데이트\s*(?:이후|후)|점검\s*(?:이후|후)|개방\s*(?:이후|후)|오픈\s*(?:이후|후)|(?:After\s+the\s+)?Version\s+[\d.]+\s+update|After\s+the\s+update)\s*(?:~|～|-|–|to)\s*"
         rf"(?P<end>{DATE_TOKEN.replace('?P<', '?P<e_')})",
         text,
         re.IGNORECASE,
@@ -320,12 +321,78 @@ def localize_foreign_title(title: str, game_id: str, lang: str) -> str:
     return t
 
 
+EN_CHAR_MAP = {
+    "Anna": "안나",
+    "Lucilla": "루시엘",
+    "Lynae": "린네",
+    "Mornye": "모니에",
+    "David": "데이비드",
+    "Lucy": "루시",
+    "Rebecca": "레베카",
+    "Bulante": "브란트",
+    "Phoebe": "페비",
+    "Zani": "젠니",
+}
+
+
+def extract_pickup_character(title: str, body: str = "") -> str:
+    """Extract featured character/agent/operator/resonator name(s) for pickup cards."""
+    # 1. Azur Promilia style: "치요 「월하가인」 운명 관측"
+    m_az = re.match(r"^\s*([가-힣]{2,10})\s*[「\[]([^」\]]+)[」\]]\s*(?:운명\s*관측|모집|픽업)", title)
+    if m_az:
+        return m_az.group(1).strip()
+
+    # 2. Title explicit character quote: "에이전트 「태양을 가져온 자」"
+    m_t = re.search(r"(?:에이전트|오퍼레이터|공명자|캐릭터)\s*[「\[]([^」\]]{1,20})[」\]]", title)
+    if m_t:
+        return m_t.group(1).strip()
+
+    # 3. Body explicit Korean rarity + role + [Name]
+    names: list[str] = []
+    ko_pats = [
+        r"(?:한정\s*)?(?:5성|6성|S급)\s*(?:오퍼레이터|에이전트|공명자|캐릭터)\s*[\[「]([^\]」]{1,24})[\]」]",
+        r"확률이\s*증가하는\s*(?:5성|6성|S급)\s*(?:오퍼레이터|에이전트|공명자|캐릭터)(?:는|은)\s*[\[「]([^\]」]{1,24})[\]」]",
+        r"픽업\s*(?:캐릭터|오퍼레이터|에이전트|공명자)\s*[:：]?\s*[\[「]?([가-힣A-Za-z0-9\s]{2,18})[\]」]?",
+    ]
+    for pat in ko_pats:
+        for m in re.finditer(pat, body[:2500]):
+            cand = clean_title(m.group(1)).strip()
+            if cand and cand not in names and not re.search(r"(?:무기|W-엔진|광추|튜닝|변조|헤드헌팅)", cand):
+                names.append(cand)
+        if names:
+            break
+
+    if names:
+        return " · ".join(names[:2])
+
+    # 4. English Resonator/Character fallback (WuWa EN etc.)
+    m_en = re.search(r"5-Star\s+(?:Resonator|Character|Agent|Operator)\s*:\s*([A-Z][a-zA-Z]+)", body[:1500])
+    if m_en:
+        raw_en = m_en.group(1).strip()
+        return EN_CHAR_MAP.get(raw_en, raw_en)
+
+    return ""
+
+
+def format_pickup_titles(title: str, body: str, game_id: str, lang: str) -> tuple[str, str]:
+    """Return (display_title, gray_subtitle) for pickup banners."""
+    banner_title = localize_foreign_title(clean_title(title), game_id, lang)
+    char = extract_pickup_character(title, body)
+    if not char:
+        return banner_title, ""
+    # Strip redundant leading character name from Azur-style subtitle
+    sub = re.sub(rf"^{re.escape(char)}\s+", "", banner_title).strip()
+    if sub == char:
+        sub = ""
+    return char, sub
+
+
 def _match_category_text(txt: str) -> CategoryType | None:
     if any(k in txt for k in (
         "발견한 문제", "오류 수정", "오류 안내", "확인 중 오류", "수정 안내", "알려진 문제",
         "게임 최적화", "패치 안내", "무중단 패치", "점검", "업데이트 안내", "업데이트 설명",
         "사전 다운로드", "pre-download", "maintenance", "known issues", "개발자 통신",
-        "최소 요구 시스템",
+        "최소 요구 시스템", "코스튬", "구매 관련 문제",
     )):
         return "maintenance"
 
@@ -338,8 +405,13 @@ def _match_category_text(txt: str) -> CategoryType | None:
         return "endgame"
 
     if any(k in txt for k in (
+        "리두 펀드", "기행", "패스",
+    )):
+        return "event"
+
+    if any(k in txt for k in (
         "픽업", "기원", "튜닝", "변조", "헤드헌팅", "모집", "확률 업", "출현 확률",
-        "한정 캐릭터", "한정 무기", "한정 채널", "운명 관측", "에이전트", "w-엔진",
+        "한정 캐릭터", "한정 무기", "한정 채널", "운명 관측",
         "convene", "banner", "event wish", "signal search", "headhunting", "무기 공명",
     )):
         return "pickup"

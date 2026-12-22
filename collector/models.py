@@ -21,6 +21,7 @@ class GameMeta:
     official_url: str
     currency_name: str
     reset_hour_kst: int = 4
+    icon_url: str = ""
 
 
 @dataclass
@@ -35,6 +36,7 @@ class ScheduleItem:
     source_lang: str      # ko, en, ja, zh, recurring
     source_name: str
     source_url: str
+    subtitle: str = ""
     rewards_hint: str = ""
     summary: str = ""
     is_recurring: bool = False

@@ -10,6 +10,7 @@ from ..date_parser import (
     classify_item,
     extract_date_range,
     extract_rewards_hint,
+    format_pickup_titles,
     is_currency_relevant,
     parse_single_datetime,
     strip_html,
@@ -136,11 +137,25 @@ class HoYoCollector(BaseGameCollector):
                     start_dt = datetime.fromtimestamp(created_ts, tz=KST)
 
                 post_id = post.get("post_id", "")
+                cover_url = post.get("cover") or ""
+                if not cover_url:
+                    img_list = row.get("image_list") or []
+                    if isinstance(img_list, list) and img_list:
+                        cover_url = img_list[0].get("url", "")
+                if not cover_url and isinstance(row.get("cover"), dict):
+                    cover_url = row["cover"].get("url", "")
+
+                disp_title = title
+                subtitle = ""
+                if cat == "pickup":
+                    disp_title, subtitle = format_pickup_titles(title, body, self.meta.id, lang_hdr.split("-")[0])
+
                 items.append(
                     ScheduleItem(
                         id=f"{self.meta.id}-hl-{post_id}",
                         game_id=self.meta.id,
-                        title=title,
+                        title=disp_title,
+                        subtitle=subtitle,
                         category=cat,
                         start_at=start_dt.isoformat() if start_dt else None,
                         end_at=end_dt.isoformat() if end_dt else None,
@@ -151,7 +166,7 @@ class HoYoCollector(BaseGameCollector):
                         rewards_hint=extract_rewards_hint(title, body),
                         summary=(body[:160] + "…") if len(body) > 160 else body,
                         is_estimated_end=est,
-                        banner_url=post.get("cover", ""),
+                        banner_url=cover_url,
                         confidence="high" if end_dt else "low",
                     )
                 )

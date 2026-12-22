@@ -10,6 +10,7 @@ from ..date_parser import (
     classify_item,
     extract_date_range,
     extract_rewards_hint,
+    format_pickup_titles,
     is_currency_relevant,
     strip_html,
 )
@@ -89,11 +90,16 @@ class AzurPromiliaCollector(BaseGameCollector):
             if not start_dt and isinstance(created, (int, float)) and created > 0:
                 start_dt = datetime.fromtimestamp(created, tz=KST)
             link = b.get("linkValue") or self.meta.official_url
+            disp_title = title
+            subtitle = ""
+            if cat == "pickup":
+                disp_title, subtitle = format_pickup_titles(title, "", "azur_promilia", "ko")
             items.append(
                 ScheduleItem(
                     id=f"azur-bn-{abs(hash(title)) % 1000000}",
                     game_id="azur_promilia",
-                    title=title,
+                    title=disp_title,
+                    subtitle=subtitle,
                     category=cat,
                     start_at=start_dt.isoformat() if start_dt else None,
                     end_at=end_dt.isoformat() if end_dt else None,

@@ -138,6 +138,12 @@ function renderKPIs(nowMs) {
   document.getElementById("kpi-done-count").textContent = `${doneCount} / ${active} 완료`;
 }
 
+function renderGameIcon(game, sizeClass = "icon-sm") {
+  const src = game && game.icon_url ? game.icon_url : `assets/icons/${(game && game.id) || "genshin"}.jpg`;
+  const alt = escapeHtml((game && game.name_ko) || "게임");
+  return `<img class="game-icon ${sizeClass}" src="${escapeHtml(src)}" alt="${alt}" loading="lazy" onerror="this.style.display='none'" />`;
+}
+
 function renderUrgentTriage(nowMs, gameMap) {
   const section = document.getElementById("urgent-section");
   const container = document.getElementById("urgent-list");
@@ -158,14 +164,13 @@ function renderUrgentTriage(nowMs, gameMap) {
     .slice(0, 8)
     .map((item) => {
       const g = gameMap[item.game_id] || {};
-      const color = getGameColor(g);
       const meta = getDeadlineMeta(item, nowMs);
       return `
         <div class="urgent-card">
           <div class="urgent-info">
             <div class="urgent-top">
-              <span class="game-chip" style="--game-color:${color}">
-                <span class="game-chip-dot"></span>
+              <span class="game-chip">
+                ${renderGameIcon(g, "icon-xs")}
                 ${escapeHtml(g.name_ko || item.game_id)}
               </span>
               <span class="dday-badge ${meta.cls}">${meta.label}</span>
@@ -204,7 +209,7 @@ function renderGamePills(nowMs) {
     const color = getGameColor(g);
     pills.push(`
       <button class="game-pill ${activeCls}" data-game="${escapeHtml(g.id)}" style="--game-color:${color}" type="button">
-        <span class="game-dot"></span>
+        ${renderGameIcon(g, "icon-xs")}
         <span>${escapeHtml(g.name_ko)}</span>
         <span class="pill-count">${cnt}</span>
       </button>
@@ -252,39 +257,48 @@ function renderCards(items, nowMs, gameMap) {
         : `게시: ${formatKstShort(item.start_at)} · 종료일 원문 확인`;
       const tierInfo = TIER_LABELS[item.source_tier] || "API";
 
+      const bannerHtml = item.banner_url
+        ? `<div class="card-banner-wrap"><img class="card-banner" src="${escapeHtml(item.banner_url)}" alt="${escapeHtml(item.title)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentElement.remove()" /></div>`
+        : "";
+
       return `
         <article class="schedule-card ${isDone ? "is-done" : ""}" style="--game-color:${color}">
-          <div class="card-head">
-            <div class="card-meta-left">
-              <span class="game-chip">
-                <span class="game-chip-dot"></span>
-                ${escapeHtml(g.name_ko || item.game_id)}
-              </span>
-              <span class="meta-sep">·</span>
-              <span class="cat-text">${CATEGORY_LABELS[item.category] || item.category}</span>
+          ${bannerHtml}
+          <div class="card-body">
+            <div class="card-head">
+              <div class="card-meta-left">
+                <span class="game-chip">
+                  ${renderGameIcon(g, "icon-sm")}
+                  ${escapeHtml(g.name_ko || item.game_id)}
+                </span>
+                <span class="meta-sep">·</span>
+                <span class="cat-text">${CATEGORY_LABELS[item.category] || item.category}</span>
+              </div>
+              <span class="dday-badge ${meta.cls}">${meta.label}</span>
             </div>
-            <span class="dday-badge ${meta.cls}">${meta.label}</span>
-          </div>
 
-          <h3 class="card-title" title="${escapeHtml(item.title)}">${escapeHtml(item.title)}</h3>
-          ${item.summary ? `<p class="card-summary">${escapeHtml(item.summary)}</p>` : ""}
+            <div class="card-title-group">
+              <h3 class="card-title" title="${escapeHtml(item.title)}">${escapeHtml(item.title)}</h3>
+              ${item.subtitle ? `<p class="card-subtitle">${escapeHtml(item.subtitle)}</p>` : ""}
+            </div>
 
-          <div class="card-date-block">
-            <div class="card-dates">${escapeHtml(dateText)}</div>
-            ${
-              meta.progress !== null
-                ? `<div class="progress-track"><div class="progress-fill" style="width:${meta.progress.toFixed(1)}%"></div></div>`
-                : ""
-            }
-          </div>
+            <div class="card-date-block">
+              <div class="card-dates">${escapeHtml(dateText)}</div>
+              ${
+                meta.progress !== null
+                  ? `<div class="progress-track"><div class="progress-fill" style="width:${meta.progress.toFixed(1)}%"></div></div>`
+                  : ""
+              }
+            </div>
 
-          <div class="card-foot">
-            ${item.rewards_hint ? `<span class="reward-chip">${escapeHtml(item.rewards_hint)}</span>` : "<span></span>"}
-            <div class="card-actions">
-              <a class="link-btn" href="${escapeHtml(item.source_url)}" target="_blank" rel="noopener noreferrer" title="출처: ${escapeHtml(tierInfo)}">원문 ↗</a>
-              <button class="check-btn ${isDone ? "checked" : ""}" data-check-id="${escapeHtml(item.id)}" type="button">
-                ${isDone ? "✓ 완료됨" : "완료 체크"}
-              </button>
+            <div class="card-foot">
+              ${item.rewards_hint ? `<span class="reward-chip">${escapeHtml(item.rewards_hint)}</span>` : "<span></span>"}
+              <div class="card-actions">
+                <a class="link-btn" href="${escapeHtml(item.source_url)}" target="_blank" rel="noopener noreferrer" title="출처: ${escapeHtml(tierInfo)}">원문 ↗</a>
+                <button class="check-btn ${isDone ? "checked" : ""}" data-check-id="${escapeHtml(item.id)}" type="button">
+                  ${isDone ? "✓ 완료됨" : "완료 체크"}
+                </button>
+              </div>
             </div>
           </div>
         </article>
@@ -333,8 +347,8 @@ function renderTimeline(items, nowMs, gameMap) {
       return `
         <div class="timeline-row">
           <div class="timeline-label" title="${escapeHtml(item.title)}">
-            <strong style="color:${color}">[${escapeHtml(g.name_ko || item.game_id)}]</strong>
-            ${escapeHtml(item.title)}
+            ${renderGameIcon(g, "icon-xs")}
+            <span>${escapeHtml(item.title)}</span>
           </div>
           <div class="timeline-track">
             <div class="timeline-today" style="left:${todayPct.toFixed(1)}%"></div>

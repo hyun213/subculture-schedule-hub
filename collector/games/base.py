@@ -48,6 +48,8 @@ class BaseGameCollector(ABC):
         merged = list(existing)
         for item in incoming:
             item.title = localize_foreign_title(clean_title(item.title), item.game_id, item.source_lang)
+            if item.subtitle:
+                item.subtitle = localize_foreign_title(clean_title(item.subtitle), item.game_id, item.source_lang)
             key = self._dedup_key(item)
             if item.source_lang not in ("ko", "kr"):
                 if item.category == "maintenance" and item.start_at and (item.game_id, item.start_at[:10]) in kr_maint_days:
@@ -77,6 +79,23 @@ class BaseGameCollector(ABC):
                         return True
         return False
 
+    def _is_fresh(self, item: ScheduleItem, now: datetime) -> bool:
+        if item.end_at:
+            try:
+                end_dt = datetime.fromisoformat(item.end_at)
+                if (now - end_dt).total_seconds() > 5 * 86400:
+                    return False
+            except ValueError:
+                pass
+        elif item.start_at:
+            try:
+                start_dt = datetime.fromisoformat(item.start_at)
+                if (now - start_dt).total_seconds() > 45 * 86400:
+                    return False
+            except ValueError:
+                pass
+        return True
+
     def collect(self, now: datetime | None = None) -> tuple[list[ScheduleItem], GameCollectionReport]:
         cur = (now or datetime.now(KST)).astimezone(KST)
         report = GameCollectionReport(game_id=self.meta.id, game_name=self.meta.name_ko)
@@ -90,7 +109,7 @@ class BaseGameCollector(ABC):
         ]
 
         for tier_num, label, fn in tiers:
-            # Stop escalating once we already have rich Korean dated items
+            # Stop escalating once we already have rich fresh Korean dated items
             if tier_num > 1 and len(collected) >= self.min_structured_items and self._has_dated_active_items(collected):
                 report.attempts.append(
                     TierAttempt(
@@ -104,7 +123,8 @@ class BaseGameCollector(ABC):
                 continue
 
             try:
-                found = fn(cur)
+                raw_found = fn(cur)
+                found = [it for it in raw_found if self._is_fresh(it, cur)]
                 if found:
                     before = len(collected)
                     collected = self._merge_unique(collected, found)
@@ -146,26 +166,7 @@ class BaseGameCollector(ABC):
                     )
                 )
 
-        # Keep active or recently upcoming/recent items
-        # Drop ended items (> 5 days ago) and stale undated notices (> 45 days old)
-        filtered: list[ScheduleItem] = []
-        for item in collected:
-            if item.end_at:
-                try:
-                    end_dt = datetime.fromisoformat(item.end_at)
-                    if (cur - end_dt).total_seconds() > 5 * 86400:
-                        continue
-                except ValueError:
-                    pass
-            elif item.start_at:
-                try:
-                    start_dt = datetime.fromisoformat(item.start_at)
-                    if (cur - start_dt).total_seconds() > 45 * 86400:
-                        continue
-                except ValueError:
-                    pass
-            filtered.append(item)
-
+        filtered = collected
         report.live_items = len(filtered)
         report.total_items = len(filtered)
         if not filtered and all(a.status == "failed" for a in report.attempts):

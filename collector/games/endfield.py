@@ -11,6 +11,7 @@ from ..date_parser import (
     classify_item,
     extract_date_range,
     extract_rewards_hint,
+    format_pickup_titles,
     is_currency_relevant,
     strip_html,
 )
@@ -78,6 +79,9 @@ class EndfieldCollector(BaseGameCollector):
                 try:
                     d_raw = fetch_text(detail_url, headers={"RSC": "1"})
                     decoded = d_raw.replace("\\u003c", "<").replace("\\u003e", ">").replace("\\u0026", "&")
+                    p_idx = decoded.find("<p")
+                    if p_idx >= 0:
+                        decoded = decoded[p_idx:]
                     body = strip_html(decoded)
                 except Exception:  # noqa: BLE001
                     pass
@@ -87,11 +91,17 @@ class EndfieldCollector(BaseGameCollector):
             if not start_dt and isinstance(disp_ts, (int, float)) and disp_ts > 0:
                 start_dt = datetime.fromtimestamp(disp_ts, tz=KST)
 
+            disp_title = title
+            subtitle = ""
+            if cat == "pickup":
+                disp_title, subtitle = format_pickup_titles(title, body, "endfield", lang.split("-")[0])
+
             items.append(
                 ScheduleItem(
                     id=f"ef-{lang}-{cid}",
                     game_id="endfield",
-                    title=title,
+                    title=disp_title,
+                    subtitle=subtitle,
                     category=cat,
                     start_at=start_dt.isoformat() if start_dt else None,
                     end_at=end_dt.isoformat() if end_dt else None,

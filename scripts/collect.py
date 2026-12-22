@@ -20,7 +20,10 @@ from collector.recurring import generate_recurring_items
 def run_collection(output_path: Path | None = None) -> dict:
     now = datetime.now(KST)
     collectors = get_all_collectors()
-    games: list[GameMeta] = [c.meta for c in collectors]
+    games: list[GameMeta] = []
+    for c in collectors:
+        c.meta.icon_url = f"assets/icons/{c.meta.id}.jpg"
+        games.append(c.meta)
     all_items: list[ScheduleItem] = []
     reports = []
 

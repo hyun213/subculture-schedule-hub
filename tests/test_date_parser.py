@@ -11,6 +11,7 @@ from collector.date_parser import (
     clean_title,
     extract_date_range,
     extract_rewards_hint,
+    format_pickup_titles,
     localize_foreign_title,
 )
 
@@ -79,6 +80,29 @@ class TestDateParser(unittest.TestCase):
             classify_item("3.4 버전 발견한 문제 및 게임 최적화", "시유 방어전 관련 수정"),
             "maintenance",
         )
+
+    def test_pickup_character_title_and_subtitle(self) -> None:
+        t1, s1 = format_pickup_titles("치요 「월하가인」 운명 관측", "", "azur_promilia", "ko")
+        self.assertEqual(t1, "치요")
+        self.assertEqual(s1, "「월하가인」 운명 관측")
+
+        t2, s2 = format_pickup_titles(
+            "「모루, 배낭, 그리고 벌꿀」 특별 허가 헤드헌팅",
+            "6성 오퍼레이터 [케르]의 획득 확률이 증가합니다.",
+            "endfield",
+            "ko",
+        )
+        self.assertEqual(t2, "케르")
+        self.assertEqual(s2, "「모루, 배낭, 그리고 벌꿀」 특별 허가 헤드헌팅")
+
+        t3, s3 = format_pickup_titles(
+            "[Version 4.0 Featured Resonator/Weapon Convene: Phase Ⅰ]",
+            "During the event, 5-Star Resonator: Anna receives boosted drop rates!",
+            "wuwa",
+            "en",
+        )
+        self.assertEqual(t3, "안나")
+        self.assertEqual(s3, "명조 4.0 버전 전반기 캐릭터·무기 이벤트 튜닝")
 
 
 if __name__ == "__main__":
