@@ -5,7 +5,14 @@ from __future__ import annotations
 import unittest
 from datetime import datetime
 
-from collector.date_parser import KST, classify_item, extract_date_range, extract_rewards_hint
+from collector.date_parser import (
+    KST,
+    classify_item,
+    clean_title,
+    extract_date_range,
+    extract_rewards_hint,
+    localize_foreign_title,
+)
 
 
 class TestDateParser(unittest.TestCase):
@@ -59,6 +66,19 @@ class TestDateParser(unittest.TestCase):
         hint = extract_rewards_hint("이벤트", "완료 시 폴리크롬 및 Bangboo 티켓을 드립니다.")
         self.assertIn("폴리크롬", hint)
         self.assertIn("변조 티켓", hint)
+
+    def test_clean_and_localize_titles(self) -> None:
+        self.assertEqual(clean_title("환상극 (Imaginarium Theater) 시즌"), "환상극 시즌")
+        self.assertEqual(clean_title("무한대 (ANANTA)"), "무한대")
+        self.assertEqual(clean_title("이벤트_새싹의 여정"), "이벤트 · 새싹의 여정")
+        self.assertEqual(
+            localize_foreign_title("[Version 4.0 Featured Resonator/Weapon Convene: Phase Ⅰ]", "wuwa", "en"),
+            "명조 4.0 버전 전반기 캐릭터·무기 이벤트 튜닝",
+        )
+        self.assertEqual(
+            classify_item("3.4 버전 발견한 문제 및 게임 최적화", "시유 방어전 관련 수정"),
+            "maintenance",
+        )
 
 
 if __name__ == "__main__":

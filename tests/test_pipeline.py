@@ -96,11 +96,14 @@ class TestPipeline(unittest.TestCase):
 
     def test_recurring_items_cover_live_games(self) -> None:
         items = generate_recurring_items(self.now)
-        game_ids = {i.game_id for i in items}
-        for gid in ("genshin", "wuwa", "zzz", "nte", "silver_palace", "azur_promilia", "endfield"):
-            self.assertIn(gid, game_ids)
+        live_games = ("genshin", "wuwa", "zzz", "nte", "silver_palace", "azur_promilia", "endfield")
+        for gid in live_games:
+            cats = {i.category for i in items if i.game_id == gid}
+            self.assertIn("weekly", cats, f"{gid} missing weekly")
+            self.assertIn("endgame", cats, f"{gid} missing endgame")
         for item in items:
             self.assertIsNotNone(item.end_at)
+            self.assertNotRegex(item.title, r"\([A-Za-z]{2,}")
 
 
 if __name__ == "__main__":

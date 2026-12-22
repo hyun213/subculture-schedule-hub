@@ -240,10 +240,99 @@ def extract_date_range(
     return None, None, False
 
 
+def clean_title(title: str) -> str:
+    """Remove parenthetical English tags and awkward raw board separators from titles."""
+    if not title:
+        return ""
+    cleaned = title.strip()
+    # Remove parenthetical English-only / timezone labels like (Imaginarium Theater), (ANANTA), (KST), (UTC+8)
+    cleaned = re.sub(r"\s*\([A-Za-z0-9\s:+\-./&']*[A-Za-z]{2,}[A-Za-z0-9\s:+\-./&']*\)", "", cleaned)
+    # Clean raw board underscore prefixes like "이벤트_새싹의 여정" or "테마 이벤트_..."
+    cleaned = re.sub(r"^((?:[가-힣A-Za-z0-9\s]+)?이벤트)\s*_\s*", r"\1 · ", cleaned)
+    cleaned = re.sub(r"\s*_\s*", " · ", cleaned)
+    cleaned = re.sub(r"\s{2,}", " ", cleaned)
+    return cleaned.strip()
+
+
+GAME_KO_NAMES = {
+    "wuwa": "명조",
+    "nte": "이환",
+    "genshin": "원신",
+    "zzz": "젠레스 존 제로",
+    "silver_palace": "실버 팰리스",
+    "azur_promilia": "아주르 프로밀리아",
+    "endfield": "엔드필드",
+    "ananta": "무한대",
+}
+
+
+def localize_foreign_title(title: str, game_id: str, lang: str) -> str:
+    """Convert common Tier-2 foreign official titles into natural Korean."""
+    if lang in ("ko", "kr", "recurring"):
+        return clean_title(title)
+
+    t = clean_title(title)
+    gname = GAME_KO_NAMES.get(game_id, "")
+
+    # Wuthering Waves EN -> natural Korean
+    m_convene = re.search(
+        r"\[?Version\s*([\d.]+)\s+Featured\s+Resonator/Weapon\s+Convene(?::\s*Phase\s*([ⅠⅡI12]+))?\]?",
+        t,
+        re.I,
+    )
+    if m_convene:
+        ver = m_convene.group(1)
+        phase = m_convene.group(2)
+        phase_ko = " 전반기" if phase in ("Ⅰ", "I", "1") else (" 후반기" if phase in ("Ⅱ", "II", "2") else "")
+        return f"{gname} {ver} 버전{phase_ko} 캐릭터·무기 이벤트 튜닝".strip()
+
+    if re.search(r"Collab\s+Convene", t, re.I):
+        return f"{gname} × 사이버펑크: 엣지러너 콜라보 이벤트 튜닝".strip()
+
+    m_maint = re.search(r"Version\s*([\d.]+)\s+Update\s+Maintenance\s+Notice", t, re.I)
+    if m_maint:
+        return f"{gname} {m_maint.group(1)} 버전 업데이트 점검 안내".strip()
+
+    m_up = re.search(r"Upcoming\s+Events\s+in\s+Wuthering\s+Waves\s+Version\s*([\d.]+)", t, re.I)
+    if m_up:
+        return f"{gname} {m_up.group(1)} 버전 신규 이벤트 미리보기".strip()
+
+    if re.search(r"Event\s+Preview\s*\|\s*\[", t, re.I):
+        return f"{gname} 신규 기간 한정 이벤트 예고".strip()
+
+    m_rush = re.search(r"V([\d.]+)\s+Wuthering\s+Waves\s+Battle\s+Rush", t, re.I)
+    if m_rush:
+        return f"{gname} {m_rush.group(1)} 버전 배틀 러시 이벤트".strip()
+
+    if re.search(r"Fan\s+Creation\s+Event", t, re.I):
+        m_ver = re.search(r"V([\d.]+)", t, re.I)
+        ver_str = f" {m_ver.group(1)} 버전" if m_ver else ""
+        return f"{gname}{ver_str} 창작 작품 공모전".strip()
+
+    # NTE / generic EN -> Korean
+    if re.search(r"Server\s+Maintenance\s+Notice", t, re.I):
+        return f"{gname} 서버 점검 공지".strip()
+
+    m_pre = re.search(r"Version\s*([\d.]+)\s+PC\s+Pre-?Download\s+Available", t, re.I)
+    if m_pre:
+        return f"{gname} {m_pre.group(1)} 버전 PC 사전 다운로드 오픈".strip()
+
+    return t
+
+
 def _match_category_text(txt: str) -> CategoryType | None:
     if any(k in txt for k in (
-        "나선 비경", "환상극", "지맥 제압전", "역경의 탑", "폐허", "시유 방어전",
-        "위험한 강습전", "강습전", "엔드 콘텐츠", "엔드콘텐츠", "심연", "shiyu", "spiral abyss",
+        "발견한 문제", "오류 수정", "오류 안내", "확인 중 오류", "수정 안내", "알려진 문제",
+        "게임 최적화", "패치 안내", "무중단 패치", "점검", "업데이트 안내", "업데이트 설명",
+        "사전 다운로드", "pre-download", "maintenance", "known issues", "개발자 통신",
+        "최소 요구 시스템",
+    )):
+        return "maintenance"
+
+    if any(k in txt for k in (
+        "나선 비경", "환상극", "지맥 제압전", "역경의 탑", "바닷속 폐허", "시유 방어전",
+        "위험한 강습전", "강습전", "사고 실험", "브레인스토밍", "변화의 고리", "궤도 너머",
+        "프로토콜 공간", "엔드 콘텐츠", "엔드콘텐츠", "shiyu", "spiral abyss",
         "imaginarium", "tower of adversity", "whimpering wastes", "deadly assault",
     )):
         return "endgame"
@@ -262,10 +351,7 @@ def _match_category_text(txt: str) -> CategoryType | None:
     )):
         return "event"
 
-    if any(k in txt for k in (
-        "점검", "업데이트 안내", "업데이트 설명", "사전 다운로드", "pre-download",
-        "maintenance", "버전 업데이트", "오류 수정", "수정 안내", "known issues", "개발자 통신",
-    )):
+    if any(k in txt for k in ("버전 업데이트",)):
         return "maintenance"
 
     if any(k in txt for k in ("주간", "weekly", "숙제")):

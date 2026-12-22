@@ -246,8 +246,9 @@ function renderCards(items, nowMs, gameMap) {
       const color = getGameColor(g);
       const meta = getDeadlineMeta(item, nowMs);
       const isDone = Boolean(state.doneMap[item.id]);
+      const estMark = item.is_estimated_end ? " · 추정 주기" : "";
       const dateText = item.end_at
-        ? `${formatKstShort(item.start_at)} ~ ${formatKstShort(item.end_at)} KST`
+        ? `${formatKstShort(item.start_at)} ~ ${formatKstShort(item.end_at)}${estMark}`
         : `게시: ${formatKstShort(item.start_at)} · 종료일 원문 확인`;
       const tierInfo = TIER_LABELS[item.source_tier] || "API";
 
@@ -474,7 +475,7 @@ async function init() {
     if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
     state.data = await resp.json();
     document.getElementById("last-updated").textContent =
-      `최근 수집 ${formatKstShort(state.data.generated_at)} KST`;
+      `최근 수집 ${formatKstShort(state.data.generated_at)}`;
     renderAll();
   } catch (err) {
     document.getElementById("last-updated").textContent = "데이터 로드 실패";

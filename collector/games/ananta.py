@@ -24,9 +24,9 @@ class AnantaCollector(BaseGameCollector):
     def __init__(self) -> None:
         self.meta = GameMeta(
             id="ananta",
-            name_ko="무한대 (ANANTA)",
+            name_ko="무한대",
             name_en="ANANTA",
-            server="Global (예정)",
+            server="글로벌 출시 예정",
             accent_color="#f43f5e",
             status="upcoming",
             official_url="https://www.anantagame.com/kr/",
@@ -41,7 +41,7 @@ class AnantaCollector(BaseGameCollector):
             ScheduleItem(
                 id="ananta-launch-20270115",
                 game_id="ananta",
-                title="무한대 (ANANTA) 글로벌 정식 출시 & 사전예약 마감",
+                title="무한대 글로벌 정식 출시 & 사전예약 마감",
                 category="event",
                 start_at=datetime(2026, 12, 8, 0, 0, tzinfo=KST).isoformat(),
                 end_at=datetime(2027, 1, 15, 11, 0, tzinfo=KST).isoformat(),

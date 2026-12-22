@@ -5,7 +5,7 @@ from __future__ import annotations
 from abc import ABC
 from datetime import datetime
 
-from ..date_parser import KST
+from ..date_parser import KST, clean_title, localize_foreign_title
 from ..models import GameCollectionReport, GameMeta, ScheduleItem, TierAttempt
 
 
@@ -37,10 +37,23 @@ class BaseGameCollector(ABC):
         return any(item.end_at is not None for item in items)
 
     def _merge_unique(self, existing: list[ScheduleItem], incoming: list[ScheduleItem]) -> list[ScheduleItem]:
+        import re
+
         seen_keys = {self._dedup_key(i) for i in existing}
+        kr_maint_days = {
+            (i.game_id, (i.start_at or "")[:10])
+            for i in existing
+            if i.source_lang in ("ko", "kr") and i.category == "maintenance" and i.start_at
+        }
         merged = list(existing)
         for item in incoming:
+            item.title = localize_foreign_title(clean_title(item.title), item.game_id, item.source_lang)
             key = self._dedup_key(item)
+            if item.source_lang not in ("ko", "kr"):
+                if item.category == "maintenance" and item.start_at and (item.game_id, item.start_at[:10]) in kr_maint_days:
+                    continue
+                if self._has_same_version_or_day(existing, item):
+                    continue
             if key not in seen_keys:
                 seen_keys.add(key)
                 merged.append(item)
@@ -50,6 +63,19 @@ class BaseGameCollector(ABC):
     def _dedup_key(item: ScheduleItem) -> str:
         norm_title = "".join(ch for ch in item.title.lower() if ch.isalnum())
         return f"{item.game_id}:{norm_title[:36]}"
+
+    @staticmethod
+    def _has_same_version_or_day(existing: list[ScheduleItem], item: ScheduleItem) -> bool:
+        import re
+
+        vm = re.search(r"(\d+\.\d+)", item.title)
+        if vm:
+            ver = vm.group(1)
+            for ex in existing:
+                if ex.source_lang in ("ko", "kr") and ex.game_id == item.game_id and ex.category == item.category:
+                    if ver in ex.title:
+                        return True
+        return False
 
     def collect(self, now: datetime | None = None) -> tuple[list[ScheduleItem], GameCollectionReport]:
         cur = (now or datetime.now(KST)).astimezone(KST)

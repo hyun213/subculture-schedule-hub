@@ -52,6 +52,8 @@ class WutheringWavesCollector(BaseGameCollector):
             title = (row.get("articleTitle") or "").strip()
             if not title:
                 continue
+            if lang != "kr" and "fan creation" in title.lower():
+                continue
             body = strip_html(row.get("articleContent") or row.get("articleDesc") or "")
             cat = classify_item(title, body)
             if not is_currency_relevant(title, cat, body):
