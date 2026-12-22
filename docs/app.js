@@ -1,20 +1,32 @@
 const STORAGE_KEY = "subculture_schedule_done_v1";
 
 const CATEGORY_LABELS = {
-  event: "🎁 이벤트",
-  pickup: "✨ 픽업·모집",
-  endgame: "⚔️ 엔드컨텐츠",
-  weekly: "🗓️ 주간 숙제",
-  maintenance: "🛠️ 업데이트",
-  notice: "📢 공지",
+  event: "이벤트",
+  pickup: "픽업·모집",
+  endgame: "엔드컨텐츠",
+  weekly: "주간 숙제",
+  maintenance: "업데이트",
+  notice: "공지",
 };
 
 const TIER_LABELS = {
-  0: "주기 계산",
+  0: "고정 주기 계산",
   1: "T1 한국어 API",
   2: "T2 외국어 API",
-  3: "T3 공지 파싱",
-  4: "T4 웹 HTML",
+  3: "T3 공지 본문 파싱",
+  4: "T4 웹 HTML 파싱",
+};
+
+// High-contrast palette tailored for crisp light UI
+const GAME_COLORS = {
+  silver_palace: "#475569",
+  genshin: "#0d9488",
+  wuwa: "#0284c7",
+  zzz: "#d97706",
+  nte: "#7c3aed",
+  azur_promilia: "#2563eb",
+  endfield: "#ca8a04",
+  ananta: "#e11d48",
 };
 
 const state = {
@@ -27,6 +39,11 @@ const state = {
   view: "cards",
   doneMap: loadDoneMap(),
 };
+
+function getGameColor(game) {
+  if (!game) return "#4f46e5";
+  return GAME_COLORS[game.id] || game.accent_color || "#4f46e5";
+}
 
 function loadDoneMap() {
   try {
@@ -103,11 +120,9 @@ function renderKPIs(nowMs) {
 
   for (const item of items) {
     const meta = getDeadlineMeta(item, nowMs);
-    const isExpired = meta.hoursLeft <= 0;
-    if (isExpired) continue;
+    if (meta.hoursLeft <= 0) continue;
     active++;
-    const isDone = Boolean(state.doneMap[item.id]);
-    if (isDone) {
+    if (state.doneMap[item.id]) {
       doneCount++;
       continue;
     }
@@ -143,18 +158,22 @@ function renderUrgentTriage(nowMs, gameMap) {
     .slice(0, 8)
     .map((item) => {
       const g = gameMap[item.game_id] || {};
+      const color = getGameColor(g);
       const meta = getDeadlineMeta(item, nowMs);
       return `
         <div class="urgent-card">
           <div class="urgent-info">
             <div class="urgent-top">
-              <span class="badge badge-game" style="border-left:3px solid ${g.accent_color || '#6366f1'}">${escapeHtml(g.name_ko || item.game_id)}</span>
+              <span class="game-chip" style="--game-color:${color}">
+                <span class="game-chip-dot"></span>
+                ${escapeHtml(g.name_ko || item.game_id)}
+              </span>
               <span class="dday-badge ${meta.cls}">${meta.label}</span>
               ${item.rewards_hint ? `<span class="reward-chip">${escapeHtml(item.rewards_hint)}</span>` : ""}
             </div>
             <div class="urgent-title" title="${escapeHtml(item.title)}">${escapeHtml(item.title)}</div>
           </div>
-          <button class="check-btn" data-check-id="${escapeHtml(item.id)}" type="button">✓ 완료</button>
+          <button class="check-btn" data-check-id="${escapeHtml(item.id)}" type="button">완료</button>
         </div>
       `;
     })
@@ -174,7 +193,7 @@ function renderGamePills(nowMs) {
   }
 
   const pills = [
-    `<button class="game-pill ${state.selectedGame === "all" ? "active" : ""}" data-game="all" type="button">
+    `<button class="game-pill ${state.selectedGame === "all" ? "active" : ""}" data-game="all" style="--game-color:#0f172a" type="button">
       <span>전체 게임</span><span class="pill-count">${totalActive}</span>
     </button>`,
   ];
@@ -182,8 +201,9 @@ function renderGamePills(nowMs) {
   for (const g of state.data.games) {
     const cnt = counts[g.id] || 0;
     const activeCls = state.selectedGame === g.id ? "active" : "";
+    const color = getGameColor(g);
     pills.push(`
-      <button class="game-pill ${activeCls}" data-game="${escapeHtml(g.id)}" style="--game-color:${g.accent_color}" type="button">
+      <button class="game-pill ${activeCls}" data-game="${escapeHtml(g.id)}" style="--game-color:${color}" type="button">
         <span class="game-dot"></span>
         <span>${escapeHtml(g.name_ko)}</span>
         <span class="pill-count">${cnt}</span>
@@ -223,37 +243,44 @@ function renderCards(items, nowMs, gameMap) {
   container.innerHTML = items
     .map((item) => {
       const g = gameMap[item.game_id] || {};
+      const color = getGameColor(g);
       const meta = getDeadlineMeta(item, nowMs);
       const isDone = Boolean(state.doneMap[item.id]);
       const dateText = item.end_at
-        ? `${formatKstShort(item.start_at)} ~ ${formatKstShort(item.end_at)} (KST)`
-        : `게시: ${formatKstShort(item.start_at)} · 종료일 공지 확인`;
+        ? `${formatKstShort(item.start_at)} ~ ${formatKstShort(item.end_at)} KST`
+        : `게시: ${formatKstShort(item.start_at)} · 종료일 원문 확인`;
+      const tierInfo = TIER_LABELS[item.source_tier] || "API";
 
       return `
-        <article class="schedule-card ${isDone ? "is-done" : ""}" style="--game-color:${g.accent_color || "#6366f1"}">
+        <article class="schedule-card ${isDone ? "is-done" : ""}" style="--game-color:${color}">
           <div class="card-head">
-            <div class="card-badges">
-              <span class="badge badge-game">${escapeHtml(g.name_ko || item.game_id)}</span>
-              <span class="badge badge-cat">${CATEGORY_LABELS[item.category] || item.category}</span>
-              <span class="badge badge-tier">${TIER_LABELS[item.source_tier] || "API"}</span>
+            <div class="card-meta-left">
+              <span class="game-chip">
+                <span class="game-chip-dot"></span>
+                ${escapeHtml(g.name_ko || item.game_id)}
+              </span>
+              <span class="meta-sep">·</span>
+              <span class="cat-text">${CATEGORY_LABELS[item.category] || item.category}</span>
             </div>
             <span class="dday-badge ${meta.cls}">${meta.label}</span>
           </div>
 
-          <h3 class="card-title">${escapeHtml(item.title)}</h3>
+          <h3 class="card-title" title="${escapeHtml(item.title)}">${escapeHtml(item.title)}</h3>
           ${item.summary ? `<p class="card-summary">${escapeHtml(item.summary)}</p>` : ""}
 
-          <div class="card-dates">🕒 ${escapeHtml(dateText)}</div>
-          ${
-            meta.progress !== null
-              ? `<div class="progress-track"><div class="progress-fill" style="width:${meta.progress.toFixed(1)}%"></div></div>`
-              : ""
-          }
+          <div class="card-date-block">
+            <div class="card-dates">${escapeHtml(dateText)}</div>
+            ${
+              meta.progress !== null
+                ? `<div class="progress-track"><div class="progress-fill" style="width:${meta.progress.toFixed(1)}%"></div></div>`
+                : ""
+            }
+          </div>
 
           <div class="card-foot">
-            ${item.rewards_hint ? `<span class="reward-chip">💎 ${escapeHtml(item.rewards_hint)}</span>` : "<span></span>"}
+            ${item.rewards_hint ? `<span class="reward-chip">${escapeHtml(item.rewards_hint)}</span>` : "<span></span>"}
             <div class="card-actions">
-              <a class="link-btn" href="${escapeHtml(item.source_url)}" target="_blank" rel="noopener noreferrer">공식 원문 ↗</a>
+              <a class="link-btn" href="${escapeHtml(item.source_url)}" target="_blank" rel="noopener noreferrer" title="출처: ${escapeHtml(tierInfo)}">원문 ↗</a>
               <button class="check-btn ${isDone ? "checked" : ""}" data-check-id="${escapeHtml(item.id)}" type="button">
                 ${isDone ? "✓ 완료됨" : "완료 체크"}
               </button>
@@ -276,26 +303,41 @@ function renderTimeline(items, nowMs, gameMap) {
   const windowStart = nowMs - 2 * 86400000;
   const windowEnd = nowMs + 28 * 86400000;
   const span = windowEnd - windowStart;
+  const todayPct = ((nowMs - windowStart) / span) * 100;
 
-  container.innerHTML = dated
+  const header = `
+    <div class="timeline-header-row">
+      <div>일정 (게임 · 제목)</div>
+      <div class="timeline-scale">
+        <span>2일 전</span>
+        <span>오늘</span>
+        <span>+14일</span>
+        <span>+28일</span>
+      </div>
+    </div>
+  `;
+
+  const rows = dated
     .slice(0, 40)
     .map((item) => {
       const g = gameMap[item.game_id] || {};
+      const color = getGameColor(g);
       const s = item.start_at ? new Date(item.start_at).getTime() : windowStart;
       const e = new Date(item.end_at).getTime();
       const leftPct = Math.max(0, Math.min(98, ((Math.max(s, windowStart) - windowStart) / span) * 100));
       const rightPct = Math.max(leftPct + 2, Math.min(100, ((Math.min(e, windowEnd) - windowStart) / span) * 100));
-      const widthPct = Math.max(3, rightPct - leftPct);
+      const widthPct = Math.max(4, rightPct - leftPct);
       const meta = getDeadlineMeta(item, nowMs);
 
       return `
         <div class="timeline-row">
           <div class="timeline-label" title="${escapeHtml(item.title)}">
-            <strong style="color:${g.accent_color || "#fff"}">[${escapeHtml(g.name_ko || item.game_id)}]</strong>
+            <strong style="color:${color}">[${escapeHtml(g.name_ko || item.game_id)}]</strong>
             ${escapeHtml(item.title)}
           </div>
           <div class="timeline-track">
-            <div class="timeline-bar" style="left:${leftPct.toFixed(1)}%;width:${widthPct.toFixed(1)}%;--game-color:${g.accent_color || "#6366f1"}">
+            <div class="timeline-today" style="left:${todayPct.toFixed(1)}%"></div>
+            <div class="timeline-bar" style="left:${leftPct.toFixed(1)}%;width:${widthPct.toFixed(1)}%;--game-color:${color}">
               ${meta.label}
             </div>
           </div>
@@ -303,6 +345,8 @@ function renderTimeline(items, nowMs, gameMap) {
       `;
     })
     .join("");
+
+  container.innerHTML = header + rows;
 }
 
 function renderPipelineModal() {
@@ -430,7 +474,7 @@ async function init() {
     if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
     state.data = await resp.json();
     document.getElementById("last-updated").textContent =
-      `최근 자동 수집: ${formatKstShort(state.data.generated_at)} KST`;
+      `최근 수집 ${formatKstShort(state.data.generated_at)} KST`;
     renderAll();
   } catch (err) {
     document.getElementById("last-updated").textContent = "데이터 로드 실패";
