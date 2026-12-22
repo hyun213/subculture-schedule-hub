@@ -38,4 +38,4 @@ python -m http.server 8000 --directory docs
 
 1. 이 폴더를 GitHub 저장소에 푸시합니다 (`main` 브랜치).
 2. GitHub 저장소의 **Settings → Pages → Source** 를 **GitHub Actions** 로 설정합니다.
-3. `.github/workflows/update-schedules.yml` 이 매일 2회(05:23 · 17:23 KST) 자동으로 `scripts/collect.py` 를 실행해 `docs/data/schedules.json` 을 갱신하고 GitHub Pages에 재배포합니다.
+3. `.github/workflows/update-schedules.yml` 이 매일 2회(00:00 · 12:00 KST) 자동으로 `scripts/collect.py` 를 실행해 `docs/data/schedules.json` 을 갱신하고 GitHub Pages에 재배포합니다.

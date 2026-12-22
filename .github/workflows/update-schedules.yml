@@ -2,8 +2,8 @@ name: Auto Update & Deploy Game Schedules
 
 on:
   schedule:
-    # Twice daily at off-peak minute :23 -> 05:23 KST (20:23 UTC) and 17:23 KST (08:23 UTC)
-    - cron: "23 8,20 * * *"
+    # Twice daily in KST: 00:00 KST (15:00 UTC) and 12:00 KST (03:00 UTC)
+    - cron: "0 3,15 * * *"
   workflow_dispatch:
   push:
     branches:
