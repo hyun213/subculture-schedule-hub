@@ -257,47 +257,43 @@ function renderCards(items, nowMs, gameMap) {
         : `게시: ${formatKstShort(item.start_at)} · 종료일 원문 확인`;
       const tierInfo = TIER_LABELS[item.source_tier] || "API";
 
-      const bannerHtml = item.banner_url
-        ? `<div class="card-banner-wrap"><img class="card-banner" src="${escapeHtml(item.banner_url)}" alt="${escapeHtml(item.title)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentElement.remove()" /></div>`
-        : "";
-
       return `
         <article class="schedule-card ${isDone ? "is-done" : ""}" style="--game-color:${color}">
-          ${bannerHtml}
           <div class="card-body">
             <div class="card-head">
               <div class="card-meta-left">
-                <span class="game-chip">
-                  ${renderGameIcon(g, "icon-sm")}
-                  ${escapeHtml(g.name_ko || item.game_id)}
-                </span>
-                <span class="meta-sep">·</span>
-                <span class="cat-text">${CATEGORY_LABELS[item.category] || item.category}</span>
+                ${renderGameIcon(g, "icon-md")}
+                <div class="card-meta-text">
+                  <span class="game-name">${escapeHtml(g.name_ko || item.game_id)}</span>
+                  <span class="cat-pill-badge cat-${escapeHtml(item.category)}">${CATEGORY_LABELS[item.category] || item.category}</span>
+                </div>
               </div>
               <span class="dday-badge ${meta.cls}">${meta.label}</span>
             </div>
 
             <div class="card-title-group">
               <h3 class="card-title" title="${escapeHtml(item.title)}">${escapeHtml(item.title)}</h3>
-              ${item.subtitle ? `<p class="card-subtitle">${escapeHtml(item.subtitle)}</p>` : ""}
+              ${item.subtitle ? `<p class="card-subtitle" title="${escapeHtml(item.subtitle)}">${escapeHtml(item.subtitle)}</p>` : ""}
             </div>
 
-            <div class="card-date-block">
-              <div class="card-dates">${escapeHtml(dateText)}</div>
-              ${
-                meta.progress !== null
-                  ? `<div class="progress-track"><div class="progress-fill" style="width:${meta.progress.toFixed(1)}%"></div></div>`
-                  : ""
-              }
-            </div>
+            <div class="card-bottom">
+              <div class="card-date-block">
+                <div class="card-dates">${escapeHtml(dateText)}</div>
+                ${
+                  meta.progress !== null
+                    ? `<div class="progress-track"><div class="progress-fill" style="width:${meta.progress.toFixed(1)}%"></div></div>`
+                    : ""
+                }
+              </div>
 
-            <div class="card-foot">
-              ${item.rewards_hint ? `<span class="reward-chip">${escapeHtml(item.rewards_hint)}</span>` : "<span></span>"}
-              <div class="card-actions">
-                <a class="link-btn" href="${escapeHtml(item.source_url)}" target="_blank" rel="noopener noreferrer" title="출처: ${escapeHtml(tierInfo)}">원문 ↗</a>
-                <button class="check-btn ${isDone ? "checked" : ""}" data-check-id="${escapeHtml(item.id)}" type="button">
-                  ${isDone ? "✓ 완료됨" : "완료 체크"}
-                </button>
+              <div class="card-foot">
+                ${item.rewards_hint ? `<span class="reward-chip">${escapeHtml(item.rewards_hint)}</span>` : "<span></span>"}
+                <div class="card-actions">
+                  <a class="link-btn" href="${escapeHtml(item.source_url)}" target="_blank" rel="noopener noreferrer" title="출처: ${escapeHtml(tierInfo)}">원문 ↗</a>
+                  <button class="check-btn ${isDone ? "checked" : ""}" data-check-id="${escapeHtml(item.id)}" type="button">
+                    ${isDone ? "✓ 완료됨" : "완료 체크"}
+                  </button>
+                </div>
               </div>
             </div>
           </div>

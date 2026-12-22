@@ -461,26 +461,11 @@ body {
   transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease, opacity 0.16s ease;
 }
 
-.card-banner-wrap {
-  width: 100%;
-  height: 132px;
-  background: var(--surface-muted);
-  overflow: hidden;
-  border-bottom: 1px solid var(--border);
-}
-
-.card-banner {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
 .card-body {
-  padding: 16px 18px 18px;
+  padding: 18px;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 12px;
   flex: 1;
 }
 
@@ -503,10 +488,54 @@ body {
   border-radius: 6px;
 }
 
+.game-icon.icon-md {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+}
+
+.card-meta-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.card-meta-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  min-width: 0;
+}
+
+.game-name {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.2;
+}
+
+.cat-pill-badge {
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 1px 7px;
+  border-radius: 999px;
+  line-height: 1.4;
+}
+
+.cat-pill-badge.cat-event { background: #eff6ff; color: #2563eb; }
+.cat-pill-badge.cat-pickup { background: #f5f3ff; color: #7c3aed; }
+.cat-pill-badge.cat-endgame { background: #fef2f2; color: #dc2626; }
+.cat-pill-badge.cat-weekly { background: #ecfdf5; color: #059669; }
+.cat-pill-badge.cat-maintenance { background: #f1f5f9; color: #475569; }
+.cat-pill-badge.cat-notice { background: #f1f5f9; color: #64748b; }
+
 .card-title-group {
   display: flex;
   flex-direction: column;
-  gap: 3px;
+  gap: 4px;
 }
 
 .card-subtitle {
@@ -516,6 +545,13 @@ body {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+
+.card-bottom {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
 }
 
 .timeline-label {
