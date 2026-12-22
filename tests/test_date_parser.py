@@ -1,0 +1,65 @@
+"""Unit tests for multilingual date parsing and classification."""
+
+from __future__ import annotations
+
+import unittest
+from datetime import datetime
+
+from collector.date_parser import KST, classify_item, extract_date_range, extract_rewards_hint
+
+
+class TestDateParser(unittest.TestCase):
+    def setUp(self) -> None:
+        self.now = datetime(2026, 12, 22, 19, 0, tzinfo=KST)
+
+    def test_zzz_kst_range(self) -> None:
+        text = "[이벤트 기간] 2026/12/23 11:00(KST) ~ 2027/01/12 04:59(KST)\n폴리크롬 보상"
+        start, end, est = extract_date_range(text, reference_now=self.now)
+        self.assertFalse(est)
+        self.assertEqual(start, datetime(2026, 12, 23, 11, 0, tzinfo=KST))
+        self.assertEqual(end, datetime(2027, 1, 12, 4, 59, tzinfo=KST))
+
+    def test_genshin_utc8_conversion_to_kst(self) -> None:
+        text = "[이벤트 기간] 2026년 12월 18일 ~ 2027년 1월 26일 23:59 (UTC+8)"
+        start, end, _ = extract_date_range(text, reference_now=self.now)
+        self.assertIsNotNone(start)
+        self.assertIsNotNone(end)
+        # 23:59 UTC+8 == 00:59 next day KST
+        self.assertEqual(end, datetime(2027, 1, 27, 0, 59, tzinfo=KST))
+
+    def test_endfield_update_after_range(self) -> None:
+        text = "시간: 「뜻밖의 만남, 버섯 동산 대모험」 버전 업데이트 후 ~ 2026/12/23 11:59(서버 시간)"
+        start, end, _ = extract_date_range(text, reference_now=self.now)
+        self.assertIsNotNone(start)
+        # 서버 시간 (UTC+8) 11:59 == 12:59 KST
+        self.assertEqual(end, datetime(2026, 12, 23, 12, 59, tzinfo=KST))
+
+    def test_short_mm_dd_range_year_rollover(self) -> None:
+        text = "설문 조사 안내 (12/21 ~ 01/05)"
+        start, end, _ = extract_date_range(text, reference_now=self.now)
+        self.assertEqual(start.year, 2026)
+        self.assertEqual(end.year, 2027)
+        self.assertEqual((end.month, end.day), (1, 5))
+
+    def test_classification_title_priority(self) -> None:
+        self.assertEqual(
+            classify_item("「신규 프로그램」 이벤트 설명", "버전 업데이트 후 개방"),
+            "event",
+        )
+        self.assertEqual(
+            classify_item("「모루, 배낭, 그리고 벌꿀」 특별 허가 헤드헌팅", "이벤트 출석 포함"),
+            "pickup",
+        )
+        self.assertEqual(
+            classify_item("시유 방어전 격변 노드 시즌", ""),
+            "endgame",
+        )
+
+    def test_rewards_extraction(self) -> None:
+        hint = extract_rewards_hint("이벤트", "완료 시 폴리크롬 및 Bangboo 티켓을 드립니다.")
+        self.assertIn("폴리크롬", hint)
+        self.assertIn("변조 티켓", hint)
+
+
+if __name__ == "__main__":
+    unittest.main()

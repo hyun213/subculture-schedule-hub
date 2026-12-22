@@ -1,0 +1,150 @@
+"""Collector for Arknights: Endfield (명일방주: 엔드필드)."""
+
+from __future__ import annotations
+
+import json
+import re
+from datetime import datetime
+
+from ..date_parser import (
+    KST,
+    classify_item,
+    extract_date_range,
+    extract_rewards_hint,
+    is_currency_relevant,
+    strip_html,
+)
+from ..http_client import fetch_text
+from ..models import GameMeta, ScheduleItem
+from .base import BaseGameCollector
+
+
+class EndfieldCollector(BaseGameCollector):
+    RSC_HEADERS = {
+        "RSC": "1",
+        "Next-Router-State-Tree": (
+            '%5B%22%22%2C%7B%22children%22%3A%5B%22%5Blang%5D%22%2C%7B%22children%22%3A'
+            '%5B%22(main)%22%2C%7B%22children%22%3A%5B%22(subpage)%22%2C%7B%22children%22%3A'
+            '%5B%22news%22%2C%7B%22children%22%3A%5B%22__PAGE__%22%2C%7B%7D%5D%7D%5D%7D%5D%7D'
+            '%5D%7D%2Cnull%2Cnull%2Ctrue%5D'
+        ),
+    }
+
+    def __init__(self) -> None:
+        self.meta = GameMeta(
+            id="endfield",
+            name_ko="명일방주: 엔드필드",
+            name_en="Arknights: Endfield",
+            server="Global / Asia",
+            accent_color="#eab308",
+            status="live",
+            official_url="https://endfield.gryphline.com/ko-kr/news",
+            currency_name="오로베릴",
+            reset_hour_kst=4,
+        )
+
+    def _parse_rsc_news(self, lang: str, tier: int, now: datetime, fetch_detail: bool = True) -> list[ScheduleItem]:
+        url = f"https://endfield.gryphline.com/{lang}/news"
+        raw = fetch_text(url, headers=self.RSC_HEADERS)
+
+        # Extract JSON objects representing news entries: {"cid":"...","tab":"...","title":"...",...,"displayTime":12345}
+        entries: list[dict] = []
+        for m in re.finditer(r'\{[^{}]*"cid"\s*:\s*"[^"]+"[^{}]*"title"\s*:\s*"[^"]+"[^{}]*\}', raw):
+            try:
+                obj = json.loads(m.group(0))
+                if obj.get("cid") and obj.get("title"):
+                    entries.append(obj)
+            except json.JSONDecodeError:
+                continue
+
+        items: list[ScheduleItem] = []
+        seen_cids: set[str] = set()
+        for row in entries:
+            cid = str(row["cid"])
+            if cid in seen_cids:
+                continue
+            seen_cids.add(cid)
+
+            title = strip_html(row.get("title", ""))
+            if not title:
+                continue
+            cat = classify_item(title)
+            if not is_currency_relevant(title, cat):
+                continue
+
+            body = ""
+            detail_url = f"https://endfield.gryphline.com/{lang}/news/{cid}"
+            if fetch_detail and len(items) < 12:
+                try:
+                    d_raw = fetch_text(detail_url, headers={"RSC": "1"})
+                    decoded = d_raw.replace("\\u003c", "<").replace("\\u003e", ">").replace("\\u0026", "&")
+                    body = strip_html(decoded)
+                except Exception:  # noqa: BLE001
+                    pass
+
+            start_dt, end_dt, est = extract_date_range(body, now, default_tz_hours=9)
+            disp_ts = row.get("displayTime")
+            if not start_dt and isinstance(disp_ts, (int, float)) and disp_ts > 0:
+                start_dt = datetime.fromtimestamp(disp_ts, tz=KST)
+
+            items.append(
+                ScheduleItem(
+                    id=f"ef-{lang}-{cid}",
+                    game_id="endfield",
+                    title=title,
+                    category=cat,
+                    start_at=start_dt.isoformat() if start_dt else None,
+                    end_at=end_dt.isoformat() if end_dt else None,
+                    source_tier=tier,  # type: ignore[arg-type]
+                    source_lang=lang.split("-")[0],
+                    source_name=f"Gryphline RSC ({lang})",
+                    source_url=detail_url,
+                    rewards_hint=extract_rewards_hint(title, body),
+                    summary=(body[:160] + "…") if len(body) > 160 else body,
+                    is_estimated_end=est,
+                    banner_url=row.get("cover", ""),
+                    confidence="high" if end_dt else "medium",
+                )
+            )
+        return items
+
+    def tier1_korean_api(self, now: datetime) -> list[ScheduleItem]:
+        return self._parse_rsc_news("ko-kr", tier=1, now=now, fetch_detail=True)
+
+    def tier2_foreign_api(self, now: datetime) -> list[ScheduleItem]:
+        for lang in ("en-us", "ja-jp"):
+            try:
+                res = self._parse_rsc_news(lang, tier=2, now=now, fetch_detail=True)
+                if res:
+                    return res
+            except Exception:  # noqa: BLE001
+                continue
+        return []
+
+    def tier3_notice_body_parse(self, now: datetime) -> list[ScheduleItem]:
+        # Already parses detail pages in tier1/2; keep explicit fallback on zh-tw
+        return self._parse_rsc_news("zh-tw", tier=3, now=now, fetch_detail=True)
+
+    def tier4_html_scrape(self, now: datetime) -> list[ScheduleItem]:
+        html = fetch_text(self.meta.official_url)
+        items: list[ScheduleItem] = []
+        for title in re.findall(r'"title"\s*:\s*"([^"]{5,90})"', html):
+            cat = classify_item(title)
+            if not is_currency_relevant(title, cat):
+                continue
+            items.append(
+                ScheduleItem(
+                    id=f"ef-html-{abs(hash(title)) % 1000000}",
+                    game_id="endfield",
+                    title=title,
+                    category=cat,
+                    start_at=None,
+                    end_at=None,
+                    source_tier=4,
+                    source_lang="ko",
+                    source_name="엔드필드 공식 HTML",
+                    source_url=self.meta.official_url,
+                    confidence="low",
+                )
+            )
+        return items[:10]

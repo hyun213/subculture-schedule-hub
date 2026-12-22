@@ -1,0 +1,326 @@
+"""Multilingual date-range parser, KST normalizer, and event classifier."""
+
+from __future__ import annotations
+
+import html
+import re
+from datetime import datetime, timedelta, timezone
+from typing import Literal
+
+from .models import CategoryType
+
+KST = timezone(timedelta(hours=9), name="KST")
+
+# Timezone hint -> offset in hours from UTC
+TZ_OFFSETS = {
+    "KST": 9,
+    "JST": 9,
+    "UTC+9": 9,
+    "GMT+9": 9,
+    "UTC+8": 8,
+    "GMT+8": 8,
+    "CST": 8,
+    "SGT": 8,
+    "서버 시간": 8,   # Asia server in HoYo / WuWa / etc. is typically UTC+8
+    "아시아 서버": 8,
+    "SERVER TIME": 8,
+    "UTC": 0,
+}
+
+# Patterns matching a full or partial date+time token
+DATE_TOKEN = (
+    r"(?:"
+    r"(?P<y>\d{4})\s*[./년-]\s*(?P<m>\d{1,2})\s*[./월-]\s*(?P<d>\d{1,2})\s*일?"
+    r"|(?P<m2>\d{1,2})\s*[./월-]\s*(?P<d2>\d{1,2})\s*일?"
+    r")"
+    r"(?:\s*(?:\([가-힣A-Za-z]{1,3}\))?\s*(?P<hh>\d{1,2}):(?P<mm>\d{2})(?::(?P<ss>\d{2}))?)?"
+    r"(?:\s*\(?(?P<tz>KST|JST|UTC\s*[+-]\s*\d+|GMT\s*[+-]\s*\d+|서버\s*시간|Server\s*Time)\)?)?"
+)
+
+RANGE_PATTERN = re.compile(
+    rf"(?P<start>{DATE_TOKEN.replace('?P<', '?P<s_')})"
+    r"\s*(?:~|～|-|–|—|부터|to)\s*"
+    rf"(?P<end>{DATE_TOKEN.replace('?P<', '?P<e_')})",
+    re.IGNORECASE,
+)
+
+MONTH_MAP = {
+    "jan": 1, "january": 1, "feb": 2, "february": 2, "mar": 3, "march": 3,
+    "apr": 4, "april": 4, "may": 5, "jun": 6, "june": 6,
+    "jul": 7, "july": 7, "aug": 8, "august": 8, "sep": 9, "september": 9,
+    "oct": 10, "october": 10, "nov": 11, "november": 11, "dec": 12, "december": 12,
+}
+
+EN_DATE_PATTERN = re.compile(
+    r"(?P<mon>Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|"
+    r"Jul(?:y)?|Aug(?:ust)?|Sep(?:tember)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)"
+    r"\s+(?P<d>\d{1,2})(?:st|nd|rd|th)?,?\s*(?P<y>\d{4})?"
+    r"(?:\s+(?P<hh>\d{1,2}):(?P<mm>\d{2}))?",
+    re.IGNORECASE,
+)
+
+
+def strip_html(raw: str) -> str:
+    """Convert HTML snippet to clean plain text preserving line breaks."""
+    if not raw:
+        return ""
+    text = re.sub(r"<\s*br\s*/?>", "\n", raw, flags=re.I)
+    text = re.sub(r"</\s*(?:p|div|li|tr|h[1-6])\s*>", "\n", text, flags=re.I)
+    text = re.sub(r"<[^>]+>", " ", text)
+    text = html.unescape(text)
+    text = re.sub(r"[ \t\r]+", " ", text)
+    text = re.sub(r"\n\s*\n+", "\n", text)
+    return text.strip()
+
+
+def _resolve_tz_offset(tz_str: str | None, default_offset: int = 9) -> timezone:
+    if not tz_str:
+        return timezone(timedelta(hours=default_offset))
+    norm = re.sub(r"\s+", "", tz_str).upper()
+    if norm in ("KST", "JST"):
+        return KST
+    if "서버시간" in norm or "SERVERTIME" in norm:
+        return timezone(timedelta(hours=8))
+    m = re.match(r"^(?:UTC|GMT)([+-]\d+)$", norm)
+    if m:
+        return timezone(timedelta(hours=int(m.group(1))))
+    return timezone(timedelta(hours=default_offset))
+
+
+def parse_single_datetime(
+    raw: str,
+    reference_now: datetime | None = None,
+    default_tz_hours: int = 9,
+    default_hour: int = 0,
+    default_minute: int = 0,
+) -> datetime | None:
+    """Parse a single date/datetime string and convert to KST."""
+    if not raw:
+        return None
+    ref = reference_now or datetime.now(KST)
+
+    m = re.search(
+        r"(?:(?P<y>\d{4})\s*[./년-]\s*)?(?P<m>\d{1,2})\s*[./월-]\s*(?P<d>\d{1,2})\s*일?"
+        r"(?:\s*(?:\([가-힣A-Za-z]{1,3}\))?\s*(?P<hh>\d{1,2}):(?P<mm>\d{2})(?::(?P<ss>\d{2}))?)?"
+        r"(?:\s*\(?(?P<tz>KST|JST|UTC\s*[+-]\s*\d+|GMT\s*[+-]\s*\d+|서버\s*시간|Server\s*Time)\)?)?",
+        raw,
+        re.IGNORECASE,
+    )
+    if m:
+        year = int(m.group("y")) if m.group("y") else ref.year
+        month = int(m.group("m"))
+        day = int(m.group("d"))
+        hour = int(m.group("hh")) if m.group("hh") else default_hour
+        minute = int(m.group("mm")) if m.group("mm") else default_minute
+        second = int(m.group("ss")) if m.group("ss") else 0
+        if not m.group("y") and month < ref.month - 6:
+            year += 1
+        try:
+            tz = _resolve_tz_offset(m.group("tz"), default_tz_hours)
+            return datetime(year, month, day, hour, minute, second, tzinfo=tz).astimezone(KST)
+        except ValueError:
+            return None
+
+    m_en = EN_DATE_PATTERN.search(raw)
+    if m_en:
+        month = MONTH_MAP[m_en.group("mon").lower()]
+        day = int(m_en.group("d"))
+        year = int(m_en.group("y")) if m_en.group("y") else ref.year
+        hour = int(m_en.group("hh")) if m_en.group("hh") else default_hour
+        minute = int(m_en.group("mm")) if m_en.group("mm") else default_minute
+        try:
+            tz = timezone(timedelta(hours=default_tz_hours))
+            return datetime(year, month, day, hour, minute, tzinfo=tz).astimezone(KST)
+        except ValueError:
+            return None
+    return None
+
+
+def _build_dt_from_match(
+    m: re.Match[str],
+    prefix: str,
+    ref: datetime,
+    fallback_year: int | None,
+    default_tz: int,
+    is_end: bool,
+) -> datetime | None:
+    y_raw = m.group(f"{prefix}y")
+    mon_raw = m.group(f"{prefix}m") or m.group(f"{prefix}m2")
+    day_raw = m.group(f"{prefix}d") or m.group(f"{prefix}d2")
+    if not mon_raw or not day_raw:
+        return None
+    month = int(mon_raw)
+    day = int(day_raw)
+    if not (1 <= month <= 12 and 1 <= day <= 31):
+        return None
+
+    year = int(y_raw) if y_raw else (fallback_year or ref.year)
+    if not y_raw and month < ref.month - 6:
+        year += 1
+
+    hh_raw = m.group(f"{prefix}hh")
+    mm_raw = m.group(f"{prefix}mm")
+    ss_raw = m.group(f"{prefix}ss")
+    hour = int(hh_raw) if hh_raw else (23 if is_end else 0)
+    minute = int(mm_raw) if mm_raw else (59 if is_end else 0)
+    second = int(ss_raw) if ss_raw else 0
+
+    tz_raw = m.group(f"{prefix}tz")
+    tz = _resolve_tz_offset(tz_raw, default_tz)
+    try:
+        return datetime(year, month, day, hour, minute, second, tzinfo=tz).astimezone(KST)
+    except ValueError:
+        return None
+
+
+def extract_date_range(
+    text: str,
+    reference_now: datetime | None = None,
+    default_tz_hours: int = 9,
+) -> tuple[datetime | None, datetime | None, bool]:
+    """
+    Extract (start_kst, end_kst, is_estimated_end) from notice/event text.
+    Prioritizes lines containing period/schedule keywords.
+    """
+    if not text:
+        return None, None, False
+    ref = reference_now or datetime.now(KST)
+
+    # Check if whole text mentions UTC+8 / UTC+9 / KST as default context
+    context_tz = default_tz_hours
+    if re.search(r"\b(?:KST|JST|UTC\+9)\b", text, re.I):
+        context_tz = 9
+    elif re.search(r"(?:UTC\+8|서버\s*시간|Server\s*Time)", text, re.I):
+        context_tz = 8
+
+    lines = [ln.strip() for ln in text.splitlines() if ln.strip()]
+    priority_lines = [
+        ln for ln in lines
+        if re.search(r"(?:이벤트\s*기간|진행\s*기간|기원\s*기간|모집\s*기간|개방\s*기간|일정|기간|Duration|Event\s*Period|Schedule|期間)", ln, re.I)
+    ]
+    ordered_chunks = priority_lines + ["\n".join(lines)]
+
+    for chunk in ordered_chunks:
+        for m in RANGE_PATTERN.finditer(chunk):
+            # Inherit timezone from end token if start omitted it, or vice versa
+            end_tz_str = m.group("e_tz") or m.group("s_tz")
+            start_tz_str = m.group("s_tz") or m.group("e_tz")
+            s_tz = _resolve_tz_offset(start_tz_str, context_tz).utcoffset(None)
+            e_tz = _resolve_tz_offset(end_tz_str, context_tz).utcoffset(None)
+            s_offset = int(s_tz.total_seconds() // 3600) if s_tz else context_tz
+            e_offset = int(e_tz.total_seconds() // 3600) if e_tz else context_tz
+
+            start_dt = _build_dt_from_match(m, "s_", ref, None, s_offset, is_end=False)
+            if not start_dt:
+                continue
+            end_dt = _build_dt_from_match(m, "e_", ref, start_dt.year, e_offset, is_end=True)
+            if not end_dt:
+                continue
+            if end_dt < start_dt and not m.group("e_y"):
+                # Crossed year boundary (e.g. 12/20 ~ 01/10)
+                try:
+                    end_dt = end_dt.replace(year=start_dt.year + 1)
+                except ValueError:
+                    pass
+            if end_dt >= start_dt:
+                return start_dt, end_dt, False
+
+    # Fallback: "... 버전 업데이트 후 ~ YYYY/MM/DD HH:MM" -> open-ended start, known end!
+    end_only = re.search(
+        r"(?:버전\s*업데이트\s*(?:이후|후)|업데이트\s*(?:이후|후)|점검\s*(?:이후|후)|개방\s*(?:이후|후)|오픈\s*(?:이후|후)|After\s+the\s+(?:Version\s+[\d.]+\s+)?update)\s*(?:~|～|-|to)\s*"
+        rf"(?P<end>{DATE_TOKEN.replace('?P<', '?P<e_')})",
+        text,
+        re.IGNORECASE,
+    )
+    if end_only:
+        end_dt = _build_dt_from_match(end_only, "e_", ref, ref.year, context_tz, is_end=True)
+        if end_dt:
+            return ref, end_dt, False
+
+    return None, None, False
+
+
+def _match_category_text(txt: str) -> CategoryType | None:
+    if any(k in txt for k in (
+        "나선 비경", "환상극", "지맥 제압전", "역경의 탑", "폐허", "시유 방어전",
+        "위험한 강습전", "강습전", "엔드 콘텐츠", "엔드콘텐츠", "심연", "shiyu", "spiral abyss",
+        "imaginarium", "tower of adversity", "whimpering wastes", "deadly assault",
+    )):
+        return "endgame"
+
+    if any(k in txt for k in (
+        "픽업", "기원", "튜닝", "변조", "헤드헌팅", "모집", "확률 업", "출현 확률",
+        "한정 캐릭터", "한정 무기", "한정 채널", "운명 관측", "에이전트", "w-엔진",
+        "convene", "banner", "event wish", "signal search", "headhunting", "무기 공명",
+    )):
+        return "pickup"
+
+    if any(k in txt for k in (
+        "이벤트", "출석", "웹이벤트", "웹 이벤트", "보상", "증정", "공모전", "콜라보",
+        "할인", "패스", "기행", "event", "web event", "giveaway", "campaign",
+        "초대", "선물", "페스티벌", "설문", "특별 보급", "편지",
+    )):
+        return "event"
+
+    if any(k in txt for k in (
+        "점검", "업데이트 안내", "업데이트 설명", "사전 다운로드", "pre-download",
+        "maintenance", "버전 업데이트", "오류 수정", "수정 안내", "known issues", "개발자 통신",
+    )):
+        return "maintenance"
+
+    if any(k in txt for k in ("주간", "weekly", "숙제")):
+        return "weekly"
+
+    return None
+
+
+def classify_item(title: str, body: str = "") -> CategoryType:
+    """Classify a schedule/notice, prioritizing title keywords before body text."""
+    title_match = _match_category_text(title.lower())
+    if title_match is not None:
+        return title_match
+
+    body_match = _match_category_text(body[:600].lower())
+    if body_match is not None:
+        return body_match
+
+    return "notice"
+
+
+def extract_rewards_hint(title: str, body: str = "") -> str:
+    """Extract currency/reward keywords from text so users immediately see what's at stake."""
+    text = f"{title}\n{body[:1500]}"
+    found: list[str] = []
+    reward_patterns = [
+        (r"원석", "원석"),
+        (r"뒤얽힌\s*인연|만남의\s*인연", "기원 인연"),
+        (r"폴리크롬", "폴리크롬"),
+        (r"기밀\s*마스터\s*테이프|마스터\s*테이프|Bangboo\s*티켓", "변조 티켓"),
+        (r"별의\s*소리", "별의 소리"),
+        (r"금빛\s*파도의\s*무늬|울린\s*조수의\s*무늬", "튜닝 재화"),
+        (r"오로베릴|오리지늄", "오로베릴/오리지늄"),
+        (r"스텔라|다이아|성옥|보석|티켓|뽑기|소환권|쿠폰|리딤|이모티콘", None),
+        (r"Polychrome|Primogem|Astrite|Oroberyl", None),
+    ]
+    for pat, label in reward_patterns:
+        m = re.search(pat, text, re.I)
+        if m:
+            tok = label or m.group(0).strip()
+            if tok not in found:
+                found.append(tok)
+    return ", ".join(found[:4])
+
+
+def is_currency_relevant(title: str, category: CategoryType, body: str = "") -> bool:
+    """Filter out pure legal/ban-list/offline-pop-up notices when we want currency-focused items."""
+    lower = title.lower()
+    noise_keywords = (
+        "비인가", "제재", "운영정책", "개인정보", "불법 프로그램", "사기 주의",
+        "당첨자 발표", "이용약관", "punishment", "violation", "banned", "terms of service",
+        "privacy policy",
+    )
+    if any(k in lower for k in noise_keywords):
+        return False
+    return category in ("event", "pickup", "endgame", "weekly", "maintenance") or bool(
+        extract_rewards_hint(title, body)
+    )

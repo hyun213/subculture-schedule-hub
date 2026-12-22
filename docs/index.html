@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>서브컬쳐 재화 사수 캘린더 | 이벤트·픽업·엔컨·주간숙제 자동 트래커</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-glow"></div>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <div class="brand-badge">⚡</div>
+        <div>
+          <h1>서브컬쳐 재화 사수 캘린더</h1>
+          <p class="subtitle">원신 · 명조 · 젠존제 · 이환 · 실버 팰리스 · 아주르 프로밀리아 · 엔드필드 · 무한대</p>
+        </div>
+      </div>
+      <div class="topbar-meta">
+        <span id="last-updated" class="meta-pill">업데이트 확인 중...</span>
+        <button id="open-pipeline-btn" class="btn-outline" type="button">
+          수집 파이프라인 현황
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- Urgent Summary KPI Strip -->
+    <section class="kpi-grid" aria-label="요약 통계">
+      <div class="kpi-card urgent">
+        <div class="kpi-label">48시간 이내 마감 (미완료)</div>
+        <div class="kpi-value" id="kpi-urgent">0</div>
+        <div class="kpi-sub">지금 안 챙기면 재화 손실!</div>
+      </div>
+      <div class="kpi-card soon">
+        <div class="kpi-label">7일 이내 마감 (미완료)</div>
+        <div class="kpi-value" id="kpi-week">0</div>
+        <div class="kpi-sub">이번 주 안에 처리 권장</div>
+      </div>
+      <div class="kpi-card active">
+        <div class="kpi-label">진행 중 전체 일정</div>
+        <div class="kpi-value" id="kpi-active">0</div>
+        <div class="kpi-sub">이벤트 · 픽업 · 엔컨 · 주간숙제</div>
+      </div>
+      <div class="kpi-card done">
+        <div class="kpi-label">내 완료 체크율</div>
+        <div class="kpi-value" id="kpi-done-rate">0%</div>
+        <div class="kpi-sub" id="kpi-done-count">0 / 0 완료</div>
+      </div>
+    </section>
+
+    <!-- Urgent Triage Banner -->
+    <section id="urgent-section" class="urgent-section hidden">
+      <div class="section-header">
+        <div>
+          <h2>🔥 마감 임박! 재화 손실 경보 (72시간 이내)</h2>
+          <p class="section-desc">완료 체크를 누르면 이 브라우저에 자동 저장되어 경보 목록에서 정리됩니다.</p>
+        </div>
+      </div>
+      <div id="urgent-list" class="urgent-grid"></div>
+    </section>
+
+    <!-- Controls & Filters -->
+    <section class="controls-panel">
+      <div class="game-pills" id="game-pills" role="tablist" aria-label="게임 필터"></div>
+
+      <div class="filter-row">
+        <div class="category-pills" id="category-pills">
+          <button class="cat-pill active" data-cat="all" type="button">전체</button>
+          <button class="cat-pill" data-cat="event" type="button">🎁 이벤트</button>
+          <button class="cat-pill" data-cat="pickup" type="button">✨ 픽업·모집</button>
+          <button class="cat-pill" data-cat="endgame" type="button">⚔️ 엔컨</button>
+          <button class="cat-pill" data-cat="weekly" type="button">🗓️ 주간 숙제</button>
+          <button class="cat-pill" data-cat="maintenance" type="button">🛠️ 업데이트·점검</button>
+        </div>
+
+        <div class="view-and-search">
+          <label class="toggle-label">
+            <input type="checkbox" id="hide-completed" />
+            <span>완료 숨기기</span>
+          </label>
+          <label class="toggle-label">
+            <input type="checkbox" id="only-dated" />
+            <span>마감일 있는 항목만</span>
+          </label>
+          <input type="search" id="search-input" class="search-input" placeholder="이벤트/캐릭터/보상 검색..." />
+          <div class="view-switch" role="group" aria-label="보기 전환">
+            <button class="view-btn active" data-view="cards" type="button">카드 뷰</button>
+            <button class="view-btn" data-view="timeline" type="button">타임라인</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Schedule View -->
+    <section id="schedule-container">
+      <div id="cards-view" class="cards-grid"></div>
+      <div id="timeline-view" class="timeline-wrapper hidden"></div>
+      <div id="empty-state" class="empty-state hidden">
+        조건에 맞는 일정이 없습니다. 필터를 변경해 보세요.
+      </div>
+    </section>
+  </main>
+
+  <!-- Pipeline Status Modal -->
+  <dialog id="pipeline-modal" class="modal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h3>4단계 자동 수집 파이프라인 현황</h3>
+          <p class="modal-sub">1) 한국어 API → 2) 외국어 API 보완 → 3) 공지 본문 파싱 → 4) 웹 HTML 파싱 (+ 고정 주기 계산기)</p>
+        </div>
+        <button id="close-pipeline-btn" class="btn-icon" type="button" aria-label="닫기">✕</button>
+      </div>
+      <div id="pipeline-report-list" class="pipeline-list"></div>
+      <div class="modal-footer">
+        <button id="reset-checks-btn" class="btn-danger-outline" type="button">내 완료 체크 전부 초기화</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
