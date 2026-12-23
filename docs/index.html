@@ -24,6 +24,9 @@
           <span class="live-dot" aria-hidden="true"></span>
           <span id="last-updated">업데이트 확인 중...</span>
         </span>
+        <button id="refresh-now-btn" class="btn-outline" type="button">
+          🔄 즉시 갱신
+        </button>
         <button id="open-pipeline-btn" class="btn-outline" type="button">
           수집 현황
         </button>
@@ -114,7 +117,7 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <span>GitHub Actions로 매일 2회(00:00 · 12:00 KST) 자동 수집 및 배포됩니다.</span>
+      <span id="runtime-mode-note">접속 시 서버 자동 갱신(Vercel) · GitHub Pages 병행 지원</span>
       <span>기준 시간: 한국 표준시 (KST, UTC+9)</span>
     </div>
   </footer>

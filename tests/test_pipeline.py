@@ -105,6 +105,23 @@ class TestPipeline(unittest.TestCase):
             self.assertIsNotNone(item.end_at)
             self.assertNotRegex(item.title, r"\([A-Za-z]{2,}")
 
+    def test_serverless_cache_hit_and_fallback(self) -> None:
+        from unittest.mock import patch
+        import api.schedules as sched_api
+
+        sched_api._CACHE["payload"] = None
+        sched_api._CACHE["ts"] = 0.0
+        fake_payload = {"items": [], "games": [], "reports": [], "generated_at": self.now.isoformat()}
+        with patch.object(sched_api, "run_collection", return_value=dict(fake_payload)) as mocked:
+            p1, st1 = sched_api.get_schedules_payload(force_refresh=False)
+            p2, st2 = sched_api.get_schedules_payload(force_refresh=False)
+            p3, st3 = sched_api.get_schedules_payload(force_refresh=True)
+            self.assertEqual(st1, "MISS")
+            self.assertEqual(st2, "HIT")
+            self.assertEqual(st3, "REFRESHED")
+            self.assertEqual(mocked.call_count, 2)
+            self.assertEqual(p1["runtime_mode"], "vercel-serverless")
+
 
 if __name__ == "__main__":
     unittest.main()

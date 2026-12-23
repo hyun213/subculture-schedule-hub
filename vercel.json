@@ -1,0 +1,10 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "",
+  "outputDirectory": "docs",
+  "functions": {
+    "api/schedules.py": {
+      "maxDuration": 30
+    }
+  }
+}

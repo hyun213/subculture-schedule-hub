@@ -749,23 +749,81 @@ function bindEvents() {
     renderAll();
     modal.close();
   });
+
+  const refreshBtn = document.getElementById("refresh-now-btn");
+  if (refreshBtn) {
+    refreshBtn.addEventListener("click", () => fetchSchedules(true));
+  }
 }
 
-async function init() {
-  bindEvents();
+function applyPayload(data, sourceMode) {
+  state.data = data;
+  document.getElementById("last-updated").textContent =
+    `최근 수집 ${formatKstShort(data.generated_at)}`;
+  const noteEl = document.getElementById("runtime-mode-note");
+  if (noteEl) {
+    noteEl.textContent =
+      sourceMode === "api"
+        ? "서버리스 실시간 모드 · 접속 시 자동 갱신 및 즉시 새로고침 지원"
+        : "정적 백업 모드 · 매일 00:00 / 12:00 KST 자동 수집";
+  }
+  renderAll();
+}
+
+async function fetchSchedules(forceRefresh = false) {
+  const refreshBtn = document.getElementById("refresh-now-btn");
+  if (refreshBtn && forceRefresh) {
+    refreshBtn.disabled = true;
+    refreshBtn.textContent = "수집 중...";
+  }
+
   try {
-    const resp = await fetch("./data/schedules.json", { cache: "no-store" });
-    if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
-    state.data = await resp.json();
-    document.getElementById("last-updated").textContent =
-      `최근 수집 ${formatKstShort(state.data.generated_at)}`;
-    renderAll();
+    const apiUrl = forceRefresh ? "./api/schedules?refresh=1" : "./api/schedules";
+    try {
+      const apiResp = await fetch(apiUrl, { cache: "no-store" });
+      const ct = apiResp.headers.get("content-type") || "";
+      if (apiResp.ok && ct.includes("application/json")) {
+        const apiData = await apiResp.json();
+        applyPayload(apiData, "api");
+
+        // If cached response is older than 30 mins on initial load, trigger quiet background refresh
+        if (!forceRefresh && apiData.generated_at) {
+          const ageMs = Date.now() - new Date(apiData.generated_at).getTime();
+          if (ageMs > 30 * 60 * 1000) {
+            fetch("./api/schedules?refresh=1", { cache: "no-store" })
+              .then((r) => (r.ok ? r.json() : null))
+              .then((fresh) => {
+                if (fresh && fresh.items) applyPayload(fresh, "api");
+              })
+              .catch(() => {});
+          }
+        }
+        return;
+      }
+    } catch {
+      // Static hosting (GitHub Pages / file) -> fall back to static JSON
+    }
+
+    const staticResp = await fetch("./data/schedules.json", { cache: "no-store" });
+    if (!staticResp.ok) throw new Error(`HTTP ${staticResp.status}`);
+    const staticData = await staticResp.json();
+    applyPayload(staticData, "static");
   } catch (err) {
     document.getElementById("last-updated").textContent = "데이터 로드 실패";
     document.getElementById("empty-state").classList.remove("hidden");
     document.getElementById("empty-state").textContent =
-      `일정 데이터(data/schedules.json)를 불러오지 못했습니다: ${err.message}`;
+      `일정 데이터를 불러오지 못했습니다: ${err.message}`;
+  } finally {
+    if (refreshBtn) {
+      refreshBtn.disabled = false;
+      refreshBtn.textContent = "🔄 즉시 갱신";
+    }
   }
+}
+
+async function init() {
+  bindEvents();
+  await fetchSchedules(false);
 }
 
 init();

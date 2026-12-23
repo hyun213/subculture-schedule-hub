@@ -19,6 +19,15 @@
 - **카드 뷰 & 타임라인 뷰**: 마감일 순 정렬 및 30일 간트 타임라인 제공
 - **파이프라인 투명성 모달**: 각 게임이 몇 단계(T1~T4)에서 몇 건을 수집했는지 확인 가능
 
+## Vercel 서버리스 배포 (접속 시 자동 갱신 — 권장)
+
+외부 크론 예약이 누락될 걱정 없이 **누군가 사이트에 접속하면 서버(`/api/schedules`)가 캐시를 확인해 자동으로 4단계 수집을 실행**하는 방식입니다.
+
+1. [Vercel](https://vercel.com) 에 로그인 후 **Add New → Project**에서 `hyun213/subculture-schedule-hub` 저장소를 선택해 **Deploy** 합니다.
+2. `vercel.json` 과 `api/schedules.py` 가 자동으로 인식되어 무료 서버리스 API가 활성화됩니다.
+   - 접속 시 15~30분 캐시가 지났으면 백그라운드/즉시 자동 수집됩니다.
+   - 화면 상단 **`🔄 즉시 갱신`** 버튼을 누르면 그 자리에서 바로 최신 공지를 다시 수집합니다.
+
 ## 로컬 실행 방법
 
 ```bash
@@ -28,13 +37,13 @@ python -m unittest discover -s tests -v
 # 2. 실시간 4단계 일정 수집 (docs/data/schedules.json 갱신)
 python scripts/collect.py
 
-# 3. 로컬 웹 서버로 대시보드 확인
-python -m http.server 8000 --directory docs
+# 3. 동적 로컬 서버 실행 (Vercel과 동일한 /api/schedules 지원)
+python server.py
 ```
 
-브라우저에서 `http://localhost:8000` 으로 접속하세요.
+브라우저에서 `http://127.0.0.1:8000` 으로 접속하세요.
 
-## GitHub Pages + GitHub Actions 완전 자동화 배포
+## GitHub Pages 정적 백업 배포
 
 1. 이 폴더를 GitHub 저장소에 푸시합니다 (`main` 브랜치).
 2. GitHub 저장소의 **Settings → Pages → Source** 를 **GitHub Actions** 로 설정합니다.

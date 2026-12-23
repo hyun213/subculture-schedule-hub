@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from concurrent.futures import ThreadPoolExecutor, as_completed
 import json
 import sys
 from datetime import datetime
@@ -38,7 +39,7 @@ def _merge_intel_items(all_items: list[ScheduleItem], intel_items: list[Schedule
     return merged
 
 
-def run_collection(output_path: Path | None = None) -> dict:
+def run_collection(output_path: Path | None = None, write_file: bool = True) -> dict:
     now = datetime.now(KST)
     collectors = get_all_collectors()
     games: list[GameMeta] = []
@@ -47,12 +48,18 @@ def run_collection(output_path: Path | None = None) -> dict:
         c.meta.redeem_url = GAME_REDEEM_URLS.get(c.meta.id, c.meta.official_url)
         games.append(c.meta)
     all_items: list[ScheduleItem] = []
-    reports = []
+    reports_by_id = {}
 
-    for collector in collectors:
-        items, report = collector.collect(now=now)
-        all_items.extend(items)
-        reports.append(report)
+    # Run all 8 game collectors in parallel for fast serverless execution (~3-5s)
+    with ThreadPoolExecutor(max_workers=len(collectors)) as pool:
+        future_map = {pool.submit(c.collect, now): c for c in collectors}
+        for fut in as_completed(future_map):
+            c = future_map[fut]
+            items, report = fut.result()
+            all_items.extend(items)
+            reports_by_id[c.meta.id] = report
+
+    reports = [reports_by_id[c.meta.id] for c in collectors]
 
     recurring_items = generate_recurring_items(now=now)
     recurring_count_by_game: dict[str, int] = {}
@@ -85,9 +92,10 @@ def run_collection(output_path: Path | None = None) -> dict:
         redeem_codes=redeem_codes,
     )
 
-    target = output_path or (ROOT / "docs" / "data" / "schedules.json")
-    target.parent.mkdir(parents=True, exist_ok=True)
-    target.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+    if write_file:
+        target = output_path or (ROOT / "docs" / "data" / "schedules.json")
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
     return payload
 
 
