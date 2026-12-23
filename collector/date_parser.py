@@ -44,6 +44,14 @@ RANGE_PATTERN = re.compile(
     re.IGNORECASE,
 )
 
+SAME_DAY_TIME_RANGE_PATTERN = re.compile(
+    rf"(?P<start>{DATE_TOKEN.replace('?P<', '?P<s_')})"
+    r"\s*(?:~|～|-|–|—|부터|to)\s*"
+    r"(?P<e_hh>\d{1,2}):(?P<e_mm>\d{2})(?::(?P<e_ss>\d{2}))?"
+    r"(?:\s*\(?(?P<e_tz>KST|JST|UTC\s*[+-]\s*\d+|GMT\s*[+-]\s*\d+|서버\s*시간|Server\s*Time)\)?)?",
+    re.IGNORECASE,
+)
+
 MONTH_MAP = {
     "jan": 1, "january": 1, "feb": 2, "february": 2, "mar": 3, "march": 3,
     "apr": 4, "april": 4, "may": 5, "jun": 6, "june": 6,
@@ -178,6 +186,7 @@ def extract_date_range(
     text: str,
     reference_now: datetime | None = None,
     default_tz_hours: int = 9,
+    fallback_start: datetime | None = None,
 ) -> tuple[datetime | None, datetime | None, bool]:
     """
     Extract (start_kst, end_kst, is_estimated_end) from notice/event text.
@@ -185,7 +194,7 @@ def extract_date_range(
     """
     if not text:
         return None, None, False
-    ref = reference_now or datetime.now(KST)
+    ref = (reference_now or datetime.now(KST)).astimezone(KST)
 
     # Check if whole text mentions UTC+8 / UTC+9 / KST as default context
     context_tz = default_tz_hours
@@ -197,13 +206,14 @@ def extract_date_range(
     lines = [ln.strip() for ln in text.splitlines() if ln.strip()]
     priority_lines = [
         ln for ln in lines
-        if re.search(r"(?:이벤트\s*기간|진행\s*기간|기원\s*기간|모집\s*기간|개방\s*기간|일정|기간|Duration|Event\s*Period|Schedule|期間)", ln, re.I)
+        if re.search(r"(?:이벤트\s*기간|진행\s*기간|기원\s*기간|모집\s*기간|개방\s*기간|점검\s*기간|점검\s*시간|일정|기간|Duration|Event\s*Period|Schedule|期間)", ln, re.I)
     ]
     ordered_chunks = priority_lines + ["\n".join(lines)]
 
     for chunk in ordered_chunks:
+        candidates: list[tuple[int, datetime, datetime]] = []
+
         for m in RANGE_PATTERN.finditer(chunk):
-            # Inherit timezone from end token if start omitted it, or vice versa
             end_tz_str = m.group("e_tz") or m.group("s_tz")
             start_tz_str = m.group("s_tz") or m.group("e_tz")
             s_tz = _resolve_tz_offset(start_tz_str, context_tz).utcoffset(None)
@@ -218,13 +228,44 @@ def extract_date_range(
             if not end_dt:
                 continue
             if end_dt < start_dt and not m.group("e_y"):
-                # Crossed year boundary (e.g. 12/20 ~ 01/10)
                 try:
                     end_dt = end_dt.replace(year=start_dt.year + 1)
                 except ValueError:
                     pass
-            if end_dt >= start_dt:
-                return start_dt, end_dt, False
+            if end_dt >= start_dt and (end_dt - start_dt).days <= 365:
+                candidates.append((m.start(), start_dt, end_dt))
+
+        for m in SAME_DAY_TIME_RANGE_PATTERN.finditer(chunk):
+            if not m.group("s_hh"):
+                continue
+            end_tz_str = m.group("e_tz") or m.group("s_tz")
+            start_tz_str = m.group("s_tz") or m.group("e_tz")
+            s_tz = _resolve_tz_offset(start_tz_str, context_tz).utcoffset(None)
+            e_tz = _resolve_tz_offset(end_tz_str, context_tz).utcoffset(None)
+            s_offset = int(s_tz.total_seconds() // 3600) if s_tz else context_tz
+            e_offset = int(e_tz.total_seconds() // 3600) if e_tz else context_tz
+
+            start_dt = _build_dt_from_match(m, "s_", ref, None, s_offset, is_end=False)
+            if not start_dt:
+                continue
+            e_hh = int(m.group("e_hh"))
+            e_mm = int(m.group("e_mm"))
+            e_ss = int(m.group("e_ss")) if m.group("e_ss") else 0
+            if not (0 <= e_hh <= 23 and 0 <= e_mm <= 59):
+                continue
+            tz = timezone(timedelta(hours=e_offset))
+            # Build on start date in its local timezone, then convert to KST
+            s_local = start_dt.astimezone(tz)
+            end_local = s_local.replace(hour=e_hh, minute=e_mm, second=e_ss)
+            if end_local < s_local:
+                end_local += timedelta(days=1)
+            end_dt = end_local.astimezone(KST)
+            candidates.append((m.start(), start_dt, end_dt))
+
+        if candidates:
+            candidates.sort(key=lambda x: x[0])
+            _, s_dt, e_dt = candidates[0]
+            return s_dt, e_dt, False
 
     # Fallback: "... 버전 업데이트 후 ~ YYYY/MM/DD HH:MM" or "서버 오픈 후 ~ YYYY/MM/DD HH:MM"
     end_only = re.search(
@@ -236,7 +277,10 @@ def extract_date_range(
     if end_only:
         end_dt = _build_dt_from_match(end_only, "e_", ref, ref.year, context_tz, is_end=True)
         if end_dt:
-            return ref, end_dt, False
+            start_cand = fallback_start.astimezone(KST) if fallback_start else ref
+            if start_cand > end_dt:
+                start_cand = min(ref, end_dt) if ref <= end_dt else None
+            return start_cand, end_dt, False
 
     return None, None, False
 
@@ -430,7 +474,7 @@ def _match_category_text(txt: str) -> CategoryType | None:
     if any(k in txt for k in (
         "이벤트", "출석", "웹이벤트", "웹 이벤트", "보상", "증정", "공모전", "콜라보",
         "할인", "패스", "기행", "event", "web event", "giveaway", "campaign",
-        "초대", "선물", "페스티벌", "설문", "특별 보급", "편지",
+        "초대", "선물", "페스티벌", "설문", "특별 보급", "편지", "배틀 러시", "battle rush",
     )):
         return "event"
 
@@ -481,12 +525,19 @@ def extract_rewards_hint(title: str, body: str = "") -> str:
 
 
 def is_currency_relevant(title: str, category: CategoryType, body: str = "") -> bool:
-    """Filter out pure legal/ban-list/offline-pop-up notices when we want currency-focused items."""
+    """Filter out pure legal/ban-list/cosmetic/bug-fix/promo noise so currency-focused items stay clear."""
     lower = title.lower()
     noise_keywords = (
         "비인가", "제재", "운영정책", "개인정보", "불법 프로그램", "사기 주의",
         "당첨자 발표", "이용약관", "punishment", "violation", "banned", "terms of service",
         "privacy policy",
+        "생일 축하", "월페이퍼", "독점 기사", "개발자 통신", "개발자 노트",
+        "코스튬", "구매 관련 문제", "최소 요구 시스템",
+        "특가 패키지", "패키지 신규", "보상 규칙",
+        "충전센터", "충전 센터", "토픽 토론", "토론방", "댓글 장식",
+        "현장 만족도", "미리보기 토론", "크리에이터 이벤트",
+        "발견한 문제", "확인 중 오류", "오류 안내", "무중단 패치", "알려진 문제",
+        "게임 최적화", "known issues",
     )
     if any(k in lower for k in noise_keywords):
         return False

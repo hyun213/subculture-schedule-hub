@@ -4,7 +4,8 @@
   "outputDirectory": "docs",
   "functions": {
     "api/schedules.py": {
-      "maxDuration": 30
+      "maxDuration": 30,
+      "includeFiles": "{collector/**,scripts/**,docs/data/schedules.json}"
     }
   }
 }

@@ -12,6 +12,7 @@ from collector.date_parser import (
     extract_date_range,
     extract_rewards_hint,
     format_pickup_titles,
+    is_currency_relevant,
     localize_foreign_title,
 )
 
@@ -121,6 +122,33 @@ class TestDateParser(unittest.TestCase):
         )
         self.assertEqual(t5, "신데렐라")
         self.assertEqual(s5, "「개미의 복수」 기간 한정 공연 오프닝")
+
+    def test_same_day_time_range_and_no_inverted_end_only(self) -> None:
+        maint = "● 점검 기간: 2026년 12월 2일 07:00 ~ 12:00(KST)\n보상: 환석×300"
+        s, e, _ = extract_date_range(maint, reference_now=self.now)
+        self.assertEqual(s, datetime(2026, 12, 2, 7, 0, tzinfo=KST))
+        self.assertEqual(e, datetime(2026, 12, 2, 12, 0, tzinfo=KST))
+
+        # When collection runs after end_dt, start_dt must not be set after end_dt
+        late_now = datetime(2026, 12, 23, 18, 50, tzinfo=KST)
+        post_created = datetime(2026, 11, 24, 13, 0, tzinfo=KST)
+        end_only_txt = "기간: 버전 업데이트 후 ~ 2026/12/23 11:59(서버 시간)"
+        s2, e2, _ = extract_date_range(
+            end_only_txt,
+            reference_now=late_now,
+            fallback_start=post_created,
+        )
+        self.assertEqual(s2, post_created)
+        self.assertEqual(e2, datetime(2026, 12, 23, 12, 59, tzinfo=KST))
+        self.assertLessEqual(s2, e2)
+
+    def test_noise_filtering_and_battle_rush_classification(self) -> None:
+        self.assertFalse(is_currency_relevant("생일 축하해, 프로미아", "event"))
+        self.assertFalse(is_currency_relevant("코스튬 [로빈·은하의 리듬] 출시!", "maintenance"))
+        self.assertFalse(is_currency_relevant("별을 줍는 밤 보상 규칙", "event"))
+        self.assertFalse(is_currency_relevant("특가 패키지 신규 일람", "event"))
+        self.assertTrue(is_currency_relevant("「별을 줍는 밤」 이벤트 안내", "event"))
+        self.assertEqual(classify_item("명조 4.0 버전 배틀 러시 이벤트", ""), "event")
 
 
 if __name__ == "__main__":

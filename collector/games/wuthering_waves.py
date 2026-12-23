@@ -73,13 +73,21 @@ class WutheringWavesCollector(BaseGameCollector):
             if not is_currency_relevant(title, cat, body):
                 continue
 
-            start_dt, end_dt, est = extract_date_range(body, now, default_tz_hours=9 if lang == "kr" else 8)
-            if not start_dt:
-                start_dt = parse_single_datetime(
-                    str(row.get("startTime") or row.get("createTime") or ""),
-                    now,
-                    default_tz_hours=8,
-                )
+            post_dt = parse_single_datetime(
+                str(row.get("startTime") or row.get("createTime") or ""),
+                now,
+                default_tz_hours=8,
+            )
+            start_dt, end_dt, est = extract_date_range(
+                body,
+                reference_now=post_dt or now,
+                default_tz_hours=9 if lang == "kr" else 8,
+                fallback_start=post_dt,
+            )
+            if not start_dt and post_dt:
+                start_dt = post_dt
+            if start_dt and end_dt and start_dt > end_dt:
+                start_dt = post_dt if (post_dt and post_dt <= end_dt) else None
 
             banner = row.get("suggestCover") or ""
             if not banner:

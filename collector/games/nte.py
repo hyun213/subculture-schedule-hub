@@ -39,7 +39,20 @@ class NTECollector(BaseGameCollector):
     def _load_news_obj(self) -> dict:
         if self._cached_obj is not None:
             return self._cached_obj
-        raw = fetch_text(self.NEWS_DATA_URL)
+        raw = ""
+        try:
+            raw = fetch_text(self.NEWS_DATA_URL)
+        except Exception:  # noqa: BLE001
+            # Discover updated newsData*.js path from index page if filename changed
+            index_html = fetch_text(self.meta.official_url)
+            m_js = re.search(r'["\']([^"\']*newsData[^"\']*\.js)["\']', index_html)
+            if not m_js:
+                raise
+            js_url = m_js.group(1)
+            if not js_url.startswith("http"):
+                js_url = f"https://nte.perfectworld.com{js_url if js_url.startswith('/') else '/' + js_url}"
+            raw = fetch_text(js_url)
+
         # Strip `var newsdataObj = `, trailing `;`, and JS trailing commas
         m = re.search(r"newsdataObj\s*=\s*(\{.*\})\s*;?\s*$", raw, re.S)
         if not m:
@@ -75,8 +88,19 @@ class NTECollector(BaseGameCollector):
             if fetch_body and rel_url:
                 try:
                     html = fetch_text(full_url)
-                    m_art = re.search(r'<div[^>]+class="[^"]*(?:article|content|news_con|detail)[^"]*"[^>]*>(.*)', html, re.S | re.I)
-                    body = strip_html(m_art.group(1) if m_art else html)
+                    m_art = re.search(
+                        r'<div[^>]+class="[^"]*(?:article|content|news_con|detail)[^"]*"[^>]*>(.*)',
+                        html,
+                        re.S | re.I,
+                    )
+                    chunk_html = m_art.group(1) if m_art else html
+                    chunk_html = re.split(
+                        r"<footer\b|<div[^>]+class=\"[^\"]*(?:footer|related|next-prev|sidebar)[^\"]*\"",
+                        chunk_html,
+                        maxsplit=1,
+                        flags=re.I,
+                    )[0]
+                    body = strip_html(chunk_html)
                 except Exception:  # noqa: BLE001
                     pass
 
@@ -84,13 +108,25 @@ class NTECollector(BaseGameCollector):
             if not is_currency_relevant(title, cat, body):
                 continue
 
-            start_dt, end_dt, est = extract_date_range(body, now, default_tz_hours=9 if lang in ("kr", "jp") else 8)
-            if not start_dt and row.get("time"):
-                start_dt = parse_single_datetime(str(row.get("time")), now, default_tz_hours=9)
+            post_dt = (
+                parse_single_datetime(str(row.get("time")), now, default_tz_hours=9)
+                if row.get("time")
+                else None
+            )
+            start_dt, end_dt, est = extract_date_range(
+                body,
+                reference_now=post_dt or now,
+                default_tz_hours=9 if lang in ("kr", "jp") else 8,
+                fallback_start=post_dt,
+            )
+            if not start_dt and post_dt:
+                start_dt = post_dt
+            if start_dt and end_dt and start_dt > end_dt:
+                start_dt = post_dt if (post_dt and post_dt <= end_dt) else None
 
             # Extract embedded character pickup / rerun banners inside version update notices
             if lang == "kr" and "업데이트 공지" in title and body:
-                items.extend(self._extract_embedded_pickups(body, full_url, now))
+                items.extend(self._extract_embedded_pickups(body, full_url, now, post_dt))
 
             items.append(
                 ScheduleItem(
@@ -113,7 +149,12 @@ class NTECollector(BaseGameCollector):
         return items
 
     @staticmethod
-    def _extract_embedded_pickups(body: str, source_url: str, now: datetime) -> list[ScheduleItem]:
+    def _extract_embedded_pickups(
+        body: str,
+        source_url: str,
+        now: datetime,
+        post_dt: datetime | None = None,
+    ) -> list[ScheduleItem]:
         """Extract character pickup & rerun blocks embedded inside NTE KR patch notes."""
         extracted: list[ScheduleItem] = []
         pattern = re.compile(
@@ -125,7 +166,12 @@ class NTECollector(BaseGameCollector):
             char_name = m.group(1).strip()
             is_rerun = bool(m.group(2))
             period_line = m.group(3).strip()
-            start_dt, end_dt, _ = extract_date_range(period_line, now, default_tz_hours=9)
+            start_dt, end_dt, _ = extract_date_range(
+                period_line,
+                reference_now=post_dt or now,
+                default_tz_hours=9,
+                fallback_start=post_dt,
+            )
             if not end_dt:
                 continue
             # Look nearby for board name 「...」

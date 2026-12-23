@@ -86,13 +86,26 @@ class EndfieldCollector(BaseGameCollector):
                 except Exception:  # noqa: BLE001
                     pass
 
-            start_dt, end_dt, est = extract_date_range(body, now, default_tz_hours=9)
             disp_ts = row.get("displayTime")
-            if not start_dt and isinstance(disp_ts, (int, float)) and disp_ts > 0:
-                start_dt = datetime.fromtimestamp(disp_ts, tz=KST)
+            post_dt = (
+                datetime.fromtimestamp(disp_ts, tz=KST)
+                if isinstance(disp_ts, (int, float)) and disp_ts > 0
+                else None
+            )
+            start_dt, end_dt, est = extract_date_range(
+                body,
+                reference_now=post_dt or now,
+                default_tz_hours=9,
+                fallback_start=post_dt,
+            )
+            if not start_dt and post_dt:
+                start_dt = post_dt
+            if start_dt and end_dt and start_dt > end_dt:
+                start_dt = post_dt if (post_dt and post_dt <= end_dt) else None
             if not end_dt and cat == "pickup" and "버전 업데이트 점검 전" in body[:1000]:
-                end_dt = datetime(2027, 1, 7, 4, 59, tzinfo=KST)
                 est = True
+                if not subtitle:
+                    subtitle = "차기 버전 업데이트 점검 전까지"
 
             disp_title = title
             subtitle = ""

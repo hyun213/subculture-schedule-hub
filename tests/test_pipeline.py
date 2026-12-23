@@ -111,7 +111,12 @@ class TestPipeline(unittest.TestCase):
 
         sched_api._CACHE["payload"] = None
         sched_api._CACHE["ts"] = 0.0
-        fake_payload = {"items": [], "games": [], "reports": [], "generated_at": self.now.isoformat()}
+        fake_payload = {
+            "items": [],
+            "games": [],
+            "reports": [{"game_id": "genshin", "live_items": 3}],
+            "generated_at": self.now.isoformat(),
+        }
         with patch.object(sched_api, "run_collection", return_value=dict(fake_payload)) as mocked:
             p1, st1 = sched_api.get_schedules_payload(force_refresh=False)
             p2, st2 = sched_api.get_schedules_payload(force_refresh=False)
@@ -121,6 +126,36 @@ class TestPipeline(unittest.TestCase):
             self.assertEqual(st3, "REFRESHED")
             self.assertEqual(mocked.call_count, 2)
             self.assertEqual(p1["runtime_mode"], "vercel-serverless")
+
+        # When upstream yields 0 live items, return stale cache instead of overwriting with empty data
+        empty_payload = {"items": [], "games": [], "reports": [{"game_id": "genshin", "live_items": 0}]}
+        with patch.object(sched_api, "run_collection", return_value=empty_payload):
+            p4, st4 = sched_api.get_schedules_payload(force_refresh=True)
+            self.assertEqual(st4, "STALE")
+            self.assertEqual(p4["runtime_mode"], "vercel-serverless")
+
+    def test_dedup_recurring_against_live_endgame(self) -> None:
+        from scripts.collect import _merge_recurring_items
+
+        live = [
+            ScheduleItem(
+                id="live-gi-leyline",
+                game_id="genshin",
+                title="「지맥 제압전」 이벤트: 혼돈의 지맥을 향한 도전",
+                category="endgame",
+                start_at=self.now.isoformat(),
+                end_at=self.now.isoformat(),
+                source_tier=1,
+                source_lang="ko",
+                source_name="HoYoLAB",
+                source_url="https://example.com",
+            )
+        ]
+        recurring = generate_recurring_items(self.now)
+        kept, counts = _merge_recurring_items(live, recurring)
+        leyline_kept = [it for it in kept if it.game_id == "genshin" and "지맥 제압전" in it.title]
+        self.assertEqual(leyline_kept, [])
+        self.assertEqual(counts["genshin"], 3)
 
 
 if __name__ == "__main__":

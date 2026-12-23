@@ -97,10 +97,22 @@ class AzurPromiliaCollector(BaseGameCollector):
                 except Exception:  # noqa: BLE001
                     pass
 
-            start_dt, end_dt, est = extract_date_range(detail_text, now, default_tz_hours=9)
             created = b.get("createDate")
-            if not start_dt and isinstance(created, (int, float)) and created > 0:
-                start_dt = datetime.fromtimestamp(created, tz=KST)
+            post_dt = (
+                datetime.fromtimestamp(created, tz=KST)
+                if isinstance(created, (int, float)) and created > 0
+                else None
+            )
+            start_dt, end_dt, est = extract_date_range(
+                detail_text,
+                reference_now=post_dt or now,
+                default_tz_hours=9,
+                fallback_start=post_dt,
+            )
+            if not start_dt and post_dt:
+                start_dt = post_dt
+            if start_dt and end_dt and start_dt > end_dt:
+                start_dt = post_dt if (post_dt and post_dt <= end_dt) else None
             disp_title = title
             subtitle = ""
             if cat == "pickup":

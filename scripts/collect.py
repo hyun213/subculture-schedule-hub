@@ -39,6 +39,44 @@ def _merge_intel_items(all_items: list[ScheduleItem], intel_items: list[Schedule
     return merged
 
 
+_ENDGAME_CANONICAL_KEYWORDS = (
+    "지맥 제압전",
+    "나선 비경",
+    "환상극",
+    "역경의 탑",
+    "바닷속 폐허",
+    "시유 방어전",
+    "강습전",
+    "사고 실험",
+    "궤도 너머",
+    "변화의 고리",
+    "프로토콜 공간",
+)
+
+
+def _merge_recurring_items(
+    live_items: list[ScheduleItem],
+    recurring_items: list[ScheduleItem],
+) -> tuple[list[ScheduleItem], dict[str, int]]:
+    """Skip recurring estimates when a live official dated item already covers the same endgame mode."""
+    live_endgame_sigs: set[tuple[str, str]] = set()
+    for it in live_items:
+        if it.end_at and it.category in ("endgame", "event"):
+            for kw in _ENDGAME_CANONICAL_KEYWORDS:
+                if kw in it.title:
+                    live_endgame_sigs.add((it.game_id, kw))
+
+    kept: list[ScheduleItem] = []
+    counts: dict[str, int] = {}
+    for rec in recurring_items:
+        matched_kw = next((kw for kw in _ENDGAME_CANONICAL_KEYWORDS if kw in rec.title), None)
+        if matched_kw and (rec.game_id, matched_kw) in live_endgame_sigs:
+            continue
+        kept.append(rec)
+        counts[rec.game_id] = counts.get(rec.game_id, 0) + 1
+    return kept, counts
+
+
 def run_collection(output_path: Path | None = None, write_file: bool = True) -> dict:
     now = datetime.now(KST)
     collectors = get_all_collectors()
@@ -62,10 +100,8 @@ def run_collection(output_path: Path | None = None, write_file: bool = True) -> 
     reports = [reports_by_id[c.meta.id] for c in collectors]
 
     recurring_items = generate_recurring_items(now=now)
-    recurring_count_by_game: dict[str, int] = {}
-    for item in recurring_items:
-        recurring_count_by_game[item.game_id] = recurring_count_by_game.get(item.game_id, 0) + 1
-    all_items.extend(recurring_items)
+    kept_recurring, recurring_count_by_game = _merge_recurring_items(all_items, recurring_items)
+    all_items.extend(kept_recurring)
 
     # Merge curated reruns, pickup predictions, and livestream schedules
     all_items = _merge_intel_items(all_items, get_curated_banners_and_predictions(now))

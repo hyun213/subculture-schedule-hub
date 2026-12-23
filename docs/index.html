@@ -27,6 +27,9 @@
         <button id="refresh-now-btn" class="btn-outline" type="button">
           🔄 즉시 갱신
         </button>
+        <button id="open-my-games-btn" class="btn-outline" type="button">
+          ⭐ 내 게임
+        </button>
         <button id="open-pipeline-btn" class="btn-outline" type="button">
           수집 현황
         </button>
@@ -88,8 +91,16 @@
 
         <div class="view-and-search">
           <label class="toggle-label">
+            <input type="checkbox" id="only-my-games" />
+            <span>내 게임만</span>
+          </label>
+          <label class="toggle-label">
             <input type="checkbox" id="hide-completed" />
             <span>완료 숨기기</span>
+          </label>
+          <label class="toggle-label">
+            <input type="checkbox" id="hide-predictions" />
+            <span>예측 제외</span>
           </label>
           <label class="toggle-label">
             <input type="checkbox" id="only-dated" />
@@ -121,6 +132,26 @@
       <span>기준 시간: 한국 표준시 (KST, UTC+9)</span>
     </div>
   </footer>
+
+  <div id="toast-banner" class="toast-banner hidden" role="status" aria-live="polite"></div>
+
+  <!-- My Games Settings Modal -->
+  <dialog id="my-games-modal" class="modal">
+    <div class="modal-card modal-card-sm">
+      <div class="modal-header">
+        <div>
+          <h3>내 플레이 게임 설정</h3>
+          <p class="modal-sub">선택한 게임만 "내 게임만" 필터와 상단 KPI 집계에 반영할 수 있습니다.</p>
+        </div>
+        <button id="close-my-games-btn" class="btn-icon" type="button" aria-label="닫기">✕</button>
+      </div>
+      <div id="my-games-checklist" class="my-games-checklist"></div>
+      <div class="modal-footer modal-footer-between">
+        <button id="select-all-games-btn" class="btn-outline" type="button">전체 선택</button>
+        <button id="save-my-games-btn" class="btn-primary" type="button">적용</button>
+      </div>
+    </div>
+  </dialog>
 
   <!-- Pipeline Status Modal -->
   <dialog id="pipeline-modal" class="modal">

@@ -1,4 +1,5 @@
 const STORAGE_KEY = "subculture_schedule_done_v1";
+const PREFS_KEY = "subculture_schedule_prefs_v1";
 
 const CATEGORY_LABELS = {
   event: "이벤트",
@@ -30,12 +31,17 @@ const GAME_COLORS = {
 };
 
 const nowInit = new Date();
+const savedPrefs = loadPrefs();
 const state = {
   data: null,
   selectedGame: "all",
   selectedCategory: "all",
-  hideCompleted: false,
-  onlyDated: false,
+  onlyMyGames: Boolean(savedPrefs.onlyMyGames),
+  myGames: Array.isArray(savedPrefs.myGames) ? savedPrefs.myGames : null,
+  hideCompleted: Boolean(savedPrefs.hideCompleted),
+  hidePredictions: Boolean(savedPrefs.hidePredictions),
+  onlyDated: Boolean(savedPrefs.onlyDated),
+  showUndated: false,
   search: "",
   view: "cards",
   calYear: nowInit.getFullYear(),
@@ -43,6 +49,57 @@ const state = {
   selectedDateKey: toKstDateKey(nowInit.toISOString()),
   doneMap: loadDoneMap(),
 };
+
+function loadPrefs() {
+  try {
+    return JSON.parse(localStorage.getItem(PREFS_KEY) || "{}");
+  } catch {
+    return {};
+  }
+}
+
+function savePrefs() {
+  localStorage.setItem(
+    PREFS_KEY,
+    JSON.stringify({
+      onlyMyGames: state.onlyMyGames,
+      myGames: state.myGames,
+      hideCompleted: state.hideCompleted,
+      hidePredictions: state.hidePredictions,
+      onlyDated: state.onlyDated,
+    })
+  );
+}
+
+function isMyGame(gameId) {
+  if (!state.onlyMyGames || !state.myGames || state.myGames.length === 0) return true;
+  return state.myGames.includes(gameId);
+}
+
+function pruneDoneMap(items) {
+  const validIds = new Set(items.map((it) => it.id));
+  let changed = false;
+  for (const id of Object.keys(state.doneMap)) {
+    if (!validIds.has(id)) {
+      delete state.doneMap[id];
+      changed = true;
+    }
+  }
+  if (changed) saveDoneMap();
+}
+
+let toastTimer = null;
+function showToast(message, isWarn = false) {
+  const el = document.getElementById("toast-banner");
+  if (!el) return;
+  el.textContent = message;
+  el.classList.toggle("warn", Boolean(isWarn));
+  el.classList.remove("hidden");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => {
+    el.classList.add("hidden");
+  }, 4200);
+}
 
 function getGameColor(game) {
   if (!game) return "#4f46e5";
@@ -175,6 +232,8 @@ function renderKPIs(nowMs) {
 
   for (const item of items) {
     if (item.category === "livestream") continue;
+    if (!isMyGame(item.game_id)) continue;
+    if (state.hidePredictions && item.is_prediction) continue;
     const meta = getDeadlineMeta(item, nowMs);
     if (meta.isExpired) continue;
     active++;
@@ -202,7 +261,13 @@ function renderGamePills(nowMs) {
   const counts = {};
   let totalActive = 0;
 
+  if (state.selectedGame !== "all" && !isMyGame(state.selectedGame)) {
+    state.selectedGame = "all";
+  }
+
   for (const item of state.data.items) {
+    if (!isMyGame(item.game_id)) continue;
+    if (state.hidePredictions && item.is_prediction) continue;
     if (state.selectedCategory !== "livestream" && item.category === "livestream") continue;
     if (state.selectedCategory === "livestream" && item.category !== "livestream") continue;
     const meta = getDeadlineMeta(item, nowMs);
@@ -218,6 +283,7 @@ function renderGamePills(nowMs) {
   ];
 
   for (const g of state.data.games) {
+    if (!isMyGame(g.id)) continue;
     const cnt = counts[g.id] || 0;
     const activeCls = state.selectedGame === g.id ? "active" : "";
     const color = getGameColor(g);
@@ -240,9 +306,11 @@ function getFilteredItems(nowMs) {
       return false;
     }
     if (meta.isExpired && item.category !== "livestream") return false;
+    if (!isMyGame(item.game_id)) return false;
     if (state.selectedGame !== "all" && item.game_id !== state.selectedGame) return false;
     if (state.selectedCategory !== "all" && item.category !== state.selectedCategory) return false;
     if (state.hideCompleted && state.doneMap[item.id]) return false;
+    if (state.hidePredictions && item.is_prediction) return false;
     if (state.onlyDated && !item.end_at) return false;
     if (q) {
       const hay = `${item.title} ${item.subtitle || ""} ${item.rewards_hint || ""} ${item.prediction_note || ""}`.toLowerCase();
@@ -345,10 +413,16 @@ function renderGroupedCards(items, nowMs, gameMap) {
     }
   }
 
+  const showUndated = state.showUndated || state.search.trim().length > 0;
   container.innerHTML = buckets
     .filter((b) => b.items.length > 0)
-    .map(
-      (b) => `
+    .map((b) => {
+      const isUndated = b.key === "undated";
+      const isCollapsed = isUndated && !showUndated;
+      const toggleBtn = isUndated
+        ? `<button class="collapse-toggle-btn" data-toggle-undated="1" type="button">${isCollapsed ? "펼쳐보기 ▾" : "접기 ▴"}</button>`
+        : "";
+      return `
       <section class="urgency-group ${b.cls}">
         <div class="urgency-divider">
           <div class="urgency-divider-label">
@@ -356,13 +430,16 @@ function renderGroupedCards(items, nowMs, gameMap) {
             <span class="urgency-divider-count">${b.items.length}</span>
           </div>
           <div class="urgency-divider-line"></div>
+          ${toggleBtn}
         </div>
-        <div class="cards-grid">
-          ${b.items.map((it) => buildScheduleCardHtml(it, nowMs, gameMap)).join("")}
-        </div>
+        ${
+          isCollapsed
+            ? ""
+            : `<div class="cards-grid">${b.items.map((it) => buildScheduleCardHtml(it, nowMs, gameMap)).join("")}</div>`
+        }
       </section>
-    `
-    )
+    `;
+    })
     .join("");
 }
 
@@ -481,6 +558,8 @@ function renderLivestreamAndCodes(nowMs, gameMap) {
 
   const streams = state.data.items
     .filter((i) => i.category === "livestream")
+    .filter((i) => isMyGame(i.game_id))
+    .filter((i) => !state.hidePredictions || !i.is_prediction)
     .filter((i) => state.selectedGame === "all" || i.game_id === state.selectedGame)
     .filter((i) => !q || `${i.title} ${i.subtitle || ""} ${i.rewards_hint || ""}`.toLowerCase().includes(q))
     .sort((a, b) => (a.start_at || "").localeCompare(b.start_at || ""));
@@ -489,6 +568,7 @@ function renderLivestreamAndCodes(nowMs, gameMap) {
   const pastStreams = streams.filter((s) => getDeadlineMeta(s, nowMs).isExpired).reverse();
 
   const codes = (state.data.redeem_codes || [])
+    .filter((c) => isMyGame(c.game_id))
     .filter((c) => state.selectedGame === "all" || c.game_id === state.selectedGame)
     .filter((c) => !q || `${c.code} ${c.rewards} ${c.source_label}`.toLowerCase().includes(q));
 
@@ -640,8 +720,46 @@ function escapeHtml(str) {
     .replaceAll("'", "&#39;");
 }
 
+function renderMyGamesModal() {
+  if (!state.data) return;
+  const list = document.getElementById("my-games-checklist");
+  const selected = new Set(
+    state.myGames && state.myGames.length > 0 ? state.myGames : state.data.games.map((g) => g.id)
+  );
+  list.innerHTML = state.data.games
+    .map(
+      (g) => `
+      <label class="my-game-option">
+        <input type="checkbox" name="my-game-cb" value="${escapeHtml(g.id)}" ${selected.has(g.id) ? "checked" : ""} />
+        ${renderGameIcon(g, "icon-xs")}
+        <span>${escapeHtml(g.name_ko)}</span>
+      </label>
+    `
+    )
+    .join("");
+}
+
+function syncToggleControls() {
+  const onlyMyEl = document.getElementById("only-my-games");
+  const hideCompEl = document.getElementById("hide-completed");
+  const hidePredEl = document.getElementById("hide-predictions");
+  const onlyDatedEl = document.getElementById("only-dated");
+  if (onlyMyEl) onlyMyEl.checked = state.onlyMyGames;
+  if (hideCompEl) hideCompEl.checked = state.hideCompleted;
+  if (hidePredEl) hidePredEl.checked = state.hidePredictions;
+  if (onlyDatedEl) onlyDatedEl.checked = state.onlyDated;
+}
+
 function bindEvents() {
+  syncToggleControls();
+
   document.addEventListener("click", (ev) => {
+    if (ev.target.closest("[data-toggle-undated]")) {
+      state.showUndated = !state.showUndated;
+      renderAll();
+      return;
+    }
+
     const copyBtn = ev.target.closest("[data-copy-code]");
     if (copyBtn) {
       const code = copyBtn.getAttribute("data-copy-code");
@@ -722,19 +840,66 @@ function bindEvents() {
     }
   });
 
+  document.getElementById("only-my-games").addEventListener("change", (ev) => {
+    if (ev.target.checked && (!state.myGames || state.myGames.length === 0)) {
+      ev.target.checked = false;
+      renderMyGamesModal();
+      document.getElementById("my-games-modal").showModal();
+      return;
+    }
+    state.onlyMyGames = ev.target.checked;
+    savePrefs();
+    renderAll();
+  });
+
   document.getElementById("hide-completed").addEventListener("change", (ev) => {
     state.hideCompleted = ev.target.checked;
+    savePrefs();
+    renderAll();
+  });
+
+  document.getElementById("hide-predictions").addEventListener("change", (ev) => {
+    state.hidePredictions = ev.target.checked;
+    savePrefs();
     renderAll();
   });
 
   document.getElementById("only-dated").addEventListener("change", (ev) => {
     state.onlyDated = ev.target.checked;
+    savePrefs();
     renderAll();
   });
 
   document.getElementById("search-input").addEventListener("input", (ev) => {
     state.search = ev.target.value;
     renderAll();
+  });
+
+  const myGamesModal = document.getElementById("my-games-modal");
+  document.getElementById("open-my-games-btn").addEventListener("click", () => {
+    renderMyGamesModal();
+    myGamesModal.showModal();
+  });
+  document.getElementById("close-my-games-btn").addEventListener("click", () => myGamesModal.close());
+  document.getElementById("select-all-games-btn").addEventListener("click", () => {
+    document.querySelectorAll('input[name="my-game-cb"]').forEach((cb) => {
+      cb.checked = true;
+    });
+  });
+  document.getElementById("save-my-games-btn").addEventListener("click", () => {
+    const picked = Array.from(document.querySelectorAll('input[name="my-game-cb"]:checked')).map((cb) => cb.value);
+    const allCount = state.data ? state.data.games.length : 0;
+    if (picked.length === 0 || picked.length === allCount) {
+      state.myGames = null;
+      state.onlyMyGames = false;
+    } else {
+      state.myGames = picked;
+      state.onlyMyGames = true;
+    }
+    syncToggleControls();
+    savePrefs();
+    renderAll();
+    myGamesModal.close();
   });
 
   const modal = document.getElementById("pipeline-modal");
@@ -756,16 +921,23 @@ function bindEvents() {
   }
 }
 
-function applyPayload(data, sourceMode) {
+function applyPayload(data, sourceMode, cacheStatus = "") {
   state.data = data;
+  pruneDoneMap(data.items || []);
+  const modeTag =
+    sourceMode === "api"
+      ? cacheStatus === "FALLBACK" || cacheStatus === "STALE"
+        ? "백업"
+        : "실시간"
+      : "정적";
   document.getElementById("last-updated").textContent =
-    `최근 수집 ${formatKstShort(data.generated_at)}`;
+    `최근 수집 ${formatKstShort(data.generated_at)} (${modeTag})`;
   const noteEl = document.getElementById("runtime-mode-note");
   if (noteEl) {
     noteEl.textContent =
       sourceMode === "api"
-        ? "서버리스 실시간 모드 · 접속 시 자동 갱신 및 즉시 새로고침 지원"
-        : "정적 백업 모드 · 매일 00:00 / 12:00 KST 자동 수집";
+        ? "서버리스/동적 서버 모드 · 접속 시 자동 갱신 및 즉시 새로고침 지원"
+        : "정적 호스팅 모드 (GitHub Pages 등) · 매일 00:00 / 12:00 KST 자동 갱신";
   }
   renderAll();
 }
@@ -778,22 +950,31 @@ async function fetchSchedules(forceRefresh = false) {
   }
 
   try {
-    const apiUrl = forceRefresh ? "./api/schedules?refresh=1" : "./api/schedules";
+    const apiUrl = forceRefresh ? `./api/schedules?refresh=1&t=${Date.now()}` : "./api/schedules";
     try {
       const apiResp = await fetch(apiUrl, { cache: "no-store" });
       const ct = apiResp.headers.get("content-type") || "";
       if (apiResp.ok && ct.includes("application/json")) {
+        const cacheStatus = apiResp.headers.get("X-Schedule-Cache") || "";
         const apiData = await apiResp.json();
-        applyPayload(apiData, "api");
+        applyPayload(apiData, "api", cacheStatus);
+
+        if (forceRefresh) {
+          if (cacheStatus === "FALLBACK" || cacheStatus === "STALE") {
+            showToast("실시간 수집이 일시 지연되어 백업 데이터를 표시했습니다.", true);
+          } else {
+            showToast("최신 공식 일정으로 갱신했습니다.");
+          }
+        }
 
         // If cached response is older than 30 mins on initial load, trigger quiet background refresh
         if (!forceRefresh && apiData.generated_at) {
           const ageMs = Date.now() - new Date(apiData.generated_at).getTime();
           if (ageMs > 30 * 60 * 1000) {
-            fetch("./api/schedules?refresh=1", { cache: "no-store" })
-              .then((r) => (r.ok ? r.json() : null))
-              .then((fresh) => {
-                if (fresh && fresh.items) applyPayload(fresh, "api");
+            fetch(`./api/schedules?refresh=1&t=${Date.now()}`, { cache: "no-store" })
+              .then((r) => (r.ok ? r.json().then((d) => ({ d, cs: r.headers.get("X-Schedule-Cache") || "" })) : null))
+              .then((res) => {
+                if (res && res.d && res.d.items) applyPayload(res.d, "api", res.cs);
               })
               .catch(() => {});
           }
@@ -804,15 +985,24 @@ async function fetchSchedules(forceRefresh = false) {
       // Static hosting (GitHub Pages / file) -> fall back to static JSON
     }
 
-    const staticResp = await fetch("./data/schedules.json", { cache: "no-store" });
+    const staticResp = await fetch(`./data/schedules.json?t=${Date.now()}`, { cache: "no-store" });
     if (!staticResp.ok) throw new Error(`HTTP ${staticResp.status}`);
     const staticData = await staticResp.json();
     applyPayload(staticData, "static");
+    if (forceRefresh) {
+      showToast(
+        "정적 호스팅 모드입니다. 최신 배포 파일을 다시 불러왔습니다. (실시간 수집은 server.py 또는 Vercel 필요)",
+        true
+      );
+    }
   } catch (err) {
     document.getElementById("last-updated").textContent = "데이터 로드 실패";
     document.getElementById("empty-state").classList.remove("hidden");
     document.getElementById("empty-state").textContent =
       `일정 데이터를 불러오지 못했습니다: ${err.message}`;
+    if (forceRefresh) {
+      showToast(`갱신 실패: ${err.message}`, true);
+    }
   } finally {
     if (refreshBtn) {
       refreshBtn.disabled = false;

@@ -128,13 +128,28 @@ class HoYoCollector(BaseGameCollector):
                 if not is_currency_relevant(title, cat, body):
                     continue
 
-                start_dt, end_dt, est = extract_date_range(body, now, default_tz_hours=9)
+                created_ts = post.get("created_at")
+                post_dt = (
+                    datetime.fromtimestamp(created_ts, tz=KST)
+                    if isinstance(created_ts, (int, float)) and created_ts > 0
+                    else None
+                )
+                if post_dt and (now - post_dt).days > 60:
+                    continue
+
+                start_dt, end_dt, est = extract_date_range(
+                    body,
+                    reference_now=post_dt or now,
+                    default_tz_hours=9,
+                    fallback_start=post_dt,
+                )
                 if require_dates and not end_dt:
                     continue
 
-                created_ts = post.get("created_at")
-                if not start_dt and isinstance(created_ts, (int, float)) and created_ts > 0:
-                    start_dt = datetime.fromtimestamp(created_ts, tz=KST)
+                if not start_dt and post_dt:
+                    start_dt = post_dt
+                if start_dt and end_dt and start_dt > end_dt:
+                    start_dt = post_dt if (post_dt and post_dt <= end_dt) else None
 
                 post_id = post.get("post_id", "")
                 cover_url = post.get("cover") or ""

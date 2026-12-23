@@ -20,6 +20,15 @@ CACHE_TTL_SECONDS = 900  # 15 minutes
 _CACHE: dict = {"payload": None, "ts": 0.0}
 
 
+def _load_seed_payload() -> dict | None:
+    seed_path = ROOT / "docs" / "data" / "schedules.json"
+    if seed_path.exists():
+        seed = json.loads(seed_path.read_text(encoding="utf-8"))
+        seed["runtime_mode"] = "seed-fallback"
+        return seed
+    return None
+
+
 def get_schedules_payload(force_refresh: bool = False) -> tuple[dict, str]:
     """Return (payload_dict, cache_status) using warm cache or live 4-tier collection."""
     now_ts = time.time()
@@ -28,6 +37,9 @@ def get_schedules_payload(force_refresh: bool = False) -> tuple[dict, str]:
 
     try:
         payload = run_collection(write_file=False)
+        total_live = sum(int(r.get("live_items", 0)) for r in payload.get("reports", []))
+        if total_live == 0:
+            raise RuntimeError("Upstream collection returned 0 live items")
         payload["runtime_mode"] = "vercel-serverless"
         _CACHE["payload"] = payload
         _CACHE["ts"] = now_ts
@@ -35,10 +47,8 @@ def get_schedules_payload(force_refresh: bool = False) -> tuple[dict, str]:
     except Exception:  # noqa: BLE001
         if _CACHE["payload"] is not None:
             return _CACHE["payload"], "STALE"
-        seed_path = ROOT / "docs" / "data" / "schedules.json"
-        if seed_path.exists():
-            seed = json.loads(seed_path.read_text(encoding="utf-8"))
-            seed["runtime_mode"] = "seed-fallback"
+        seed = _load_seed_payload()
+        if seed is not None:
             return seed, "FALLBACK"
         raise
 
@@ -55,13 +65,13 @@ class handler(BaseHTTPRequestHandler):
             self.send_response(200)
             self.send_header("Content-Type", "application/json; charset=utf-8")
             self.send_header("X-Schedule-Cache", cache_status)
-            if force_refresh:
+            if force_refresh or cache_status in ("STALE", "FALLBACK"):
                 self.send_header("Cache-Control", "no-store")
             else:
-                # Edge CDN caches 15m and revalidates in background on visit for instant response
+                # Edge CDN caches 5m and revalidates in background on visit
                 self.send_header(
                     "Cache-Control",
-                    "public, max-age=60, s-maxage=900, stale-while-revalidate=86400",
+                    "public, max-age=60, s-maxage=300, stale-while-revalidate=900",
                 )
             self.end_headers()
             self.wfile.write(body)

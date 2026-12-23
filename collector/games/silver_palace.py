@@ -68,9 +68,23 @@ class SilverPalaceCollector(BaseGameCollector):
 
             # Re-classify using full body when title was generic
             cat = classify_item(title, body)
-            start_dt, end_dt, est = extract_date_range(body, now, default_tz_hours=8)
-            if not start_dt and row.get("publish_date"):
-                start_dt = parse_single_datetime(str(row.get("publish_date")), now, default_tz_hours=9)
+            if not is_currency_relevant(title, cat, body):
+                continue
+            post_dt = (
+                parse_single_datetime(str(row.get("publish_date")), now, default_tz_hours=9)
+                if row.get("publish_date")
+                else None
+            )
+            start_dt, end_dt, est = extract_date_range(
+                body,
+                reference_now=post_dt or now,
+                default_tz_hours=8,
+                fallback_start=post_dt,
+            )
+            if not start_dt and post_dt:
+                start_dt = post_dt
+            if start_dt and end_dt and start_dt > end_dt:
+                start_dt = post_dt if (post_dt and post_dt <= end_dt) else None
 
             disp_title = title
             subtitle = ""

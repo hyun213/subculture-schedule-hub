@@ -50,6 +50,8 @@ class BaseGameCollector(ABC):
             item.title = localize_foreign_title(clean_title(item.title), item.game_id, item.source_lang)
             if item.subtitle:
                 item.subtitle = localize_foreign_title(clean_title(item.subtitle), item.game_id, item.source_lang)
+            if item.start_at and item.end_at and item.start_at > item.end_at:
+                item.start_at = None
             key = self._dedup_key(item)
             if item.source_lang not in ("ko", "kr"):
                 if item.category == "maintenance" and item.start_at and (item.game_id, item.start_at[:10]) in kr_maint_days:
