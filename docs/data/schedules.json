@@ -1,6 +1,6 @@
 {
   "schema_version": "1.1",
-  "generated_at": "2026-12-23T01:35:18.522981+09:00",
+  "generated_at": "2026-12-23T13:28:51.433004+09:00",
   "timezone": "Asia/Seoul (UTC+9)",
   "games": [
     {
@@ -198,7 +198,7 @@
       "banner_url": "https://upload-os-bbs.hoyolab.com/upload/2026/12/10/0/577680bb5d2df22acf836d0f74f0ca32_5652274789747967905.png"
     },
     {
-      "id": "nte-kr-222701",
+      "id": "nte-kr-5596388",
       "game_id": "nte",
       "title": "1.6 버전 PC 클라이언트 사전 다운로드 오픈!",
       "category": "maintenance",
@@ -220,7 +220,7 @@
       "banner_url": ""
     },
     {
-      "id": "nte-kr-4715375",
+      "id": "nte-kr-5540479",
       "game_id": "nte",
       "title": "12월 2일 서버 점검 공지",
       "category": "maintenance",
@@ -242,7 +242,7 @@
       "banner_url": ""
     },
     {
-      "id": "nte-kr-4362850",
+      "id": "nte-kr-3244078",
       "game_id": "nte",
       "title": "1.5 버전 「지금 거신 번호는」 업데이트 공지",
       "category": "maintenance",
@@ -268,7 +268,7 @@
       "game_id": "endfield",
       "title": "케르",
       "category": "pickup",
-      "start_at": "2026-12-23T01:35:18.522981+09:00",
+      "start_at": "2026-12-23T13:28:51.433004+09:00",
       "end_at": "2026-12-23T12:59:00+09:00",
       "source_tier": 1,
       "source_lang": "ko",
@@ -730,7 +730,7 @@
       "game_id": "silver_palace",
       "title": "돌 속의 흐르는 불 수수께끼",
       "category": "pickup",
-      "start_at": "2026-12-23T01:35:18.522981+09:00",
+      "start_at": "2026-12-23T13:28:51.433004+09:00",
       "end_at": "2027-01-04T12:59:59+09:00",
       "source_tier": 1,
       "source_lang": "ko",
@@ -752,7 +752,7 @@
       "game_id": "silver_palace",
       "title": "신데렐라",
       "category": "pickup",
-      "start_at": "2026-12-23T01:35:18.522981+09:00",
+      "start_at": "2026-12-23T13:28:51.433004+09:00",
       "end_at": "2027-01-04T12:59:59+09:00",
       "source_tier": 1,
       "source_lang": "ko",
@@ -796,7 +796,7 @@
       "game_id": "genshin",
       "title": "아나스타샤",
       "category": "pickup",
-      "start_at": "2026-12-23T01:35:18.522981+09:00",
+      "start_at": "2026-12-23T13:28:51.433004+09:00",
       "end_at": "2027-01-05T18:59:00+09:00",
       "source_tier": 1,
       "source_lang": "ko",
@@ -814,7 +814,7 @@
       "banner_url": "https://upload-os-bbs.hoyolab.com/upload/2026/12/11/905f5d548a17917aa6210de6439bfbd4_1730300950547090732.jpg"
     },
     {
-      "id": "azur-bn-381020",
+      "id": "azur-bn-159344",
       "game_id": "azur_promilia",
       "title": "치요",
       "category": "pickup",
@@ -836,11 +836,11 @@
       "banner_url": "https://dszw1qtcnsa5e.cloudfront.net/community/20261216/bdb8ba56-4eef-4b6c-bc6e-7f564d35710a/%EB%AF%B8%EB%82%98%EB%AA%A8%ED%86%A0%EC%B9%98%EC%9A%94%EA%B4%80%EC%B8%A1SDK.png"
     },
     {
-      "id": "azur-bn-474181",
+      "id": "azur-bn-904486",
       "game_id": "azur_promilia",
       "title": "테마 이벤트 · 칼날의 울림! 사냥의 성전!",
       "category": "event",
-      "start_at": "2026-12-23T01:35:18.522981+09:00",
+      "start_at": "2026-12-23T13:28:51.433004+09:00",
       "end_at": "2027-01-05T23:59:00+09:00",
       "source_tier": 1,
       "source_lang": "ko",
@@ -858,7 +858,7 @@
       "banner_url": "https://dszw1qtcnsa5e.cloudfront.net/community/20261217/7564370f-0f13-4599-a8a3-90ec8f38e0a9/%EC%9D%B8%EA%B2%8C%EC%9E%84SDK%EC%B9%BC%EB%82%A0%EC%9D%98%EC%9A%B8%EB%A6%BC.png"
     },
     {
-      "id": "azur-bn-765504",
+      "id": "azur-bn-949717",
       "game_id": "azur_promilia",
       "title": "이벤트 · 이슬의 선물",
       "category": "event",
@@ -880,7 +880,7 @@
       "banner_url": "https://dszw1qtcnsa5e.cloudfront.net/community/20261210/d326f90b-c2dd-4157-896a-50a37f5f8b26/SDK.png"
     },
     {
-      "id": "azur-bn-682684",
+      "id": "azur-bn-741171",
       "game_id": "azur_promilia",
       "title": "도산소옥 테마 이벤트 · 꽃으로 맺어진 인연",
       "category": "event",
@@ -902,7 +902,7 @@
       "banner_url": "https://dszw1qtcnsa5e.cloudfront.net/community/20261125/77c347c2-a531-43b7-8fbe-84beeda114d0/AP%EA%BD%83%EC%9C%BC%EB%A1%9C%EB%A7%BA%EC%96%B4%EC%A7%84%EC%9D%B8%EC%97%B0.png"
     },
     {
-      "id": "azur-bn-837470",
+      "id": "azur-bn-90106",
       "game_id": "azur_promilia",
       "title": "이벤트 · 성림자 여행기",
       "category": "event",
@@ -924,7 +924,7 @@
       "banner_url": "https://dszw1qtcnsa5e.cloudfront.net/community/20261125/a4263fa8-4c1f-432c-8a8a-8afec58d8772/AP%EC%84%B1%EB%A6%BC%EC%9E%90%EC%97%AC%ED%96%89%EA%B8%B0.png"
     },
     {
-      "id": "azur-bn-801857",
+      "id": "azur-bn-251110",
       "game_id": "azur_promilia",
       "title": "이벤트 · 심연",
       "category": "event",
@@ -1060,7 +1060,7 @@
       "game_id": "zzz",
       "title": "「신규 프로그램」 이벤트 설명",
       "category": "event",
-      "start_at": "2026-12-23T01:35:18.522981+09:00",
+      "start_at": "2026-12-23T13:28:51.433004+09:00",
       "end_at": "2027-01-12T04:59:00+09:00",
       "source_tier": 1,
       "source_lang": "ko",
@@ -1082,7 +1082,7 @@
       "game_id": "zzz",
       "title": "「연극 같은 꿈에 빠지다」 이벤트 설명",
       "category": "event",
-      "start_at": "2026-12-23T01:35:18.522981+09:00",
+      "start_at": "2026-12-23T13:28:51.433004+09:00",
       "end_at": "2027-01-12T04:59:00+09:00",
       "source_tier": 1,
       "source_lang": "ko",
@@ -1104,7 +1104,7 @@
       "game_id": "zzz",
       "title": "태양을 가져온 자",
       "category": "pickup",
-      "start_at": "2026-12-23T01:35:18.522981+09:00",
+      "start_at": "2026-12-23T13:28:51.433004+09:00",
       "end_at": "2027-01-12T15:59:00+09:00",
       "source_tier": 1,
       "source_lang": "ko",
@@ -1166,11 +1166,11 @@
       "banner_url": ""
     },
     {
-      "id": "nte-pickup-884803",
+      "id": "nte-pickup-887279",
       "game_id": "nte",
       "title": "니샤",
       "category": "pickup",
-      "start_at": "2026-12-23T01:35:18.522981+09:00",
+      "start_at": "2026-12-23T13:28:51.433004+09:00",
       "end_at": "2027-01-13T06:59:00+09:00",
       "source_tier": 3,
       "source_lang": "ko",
@@ -1188,11 +1188,11 @@
       "banner_url": ""
     },
     {
-      "id": "nte-pickup-56035",
+      "id": "nte-pickup-413971",
       "game_id": "nte",
       "title": "일로이",
       "category": "pickup",
-      "start_at": "2026-12-23T01:35:18.522981+09:00",
+      "start_at": "2026-12-23T13:28:51.433004+09:00",
       "end_at": "2027-01-13T06:59:00+09:00",
       "source_tier": 3,
       "source_lang": "ko",
@@ -1214,7 +1214,7 @@
       "game_id": "zzz",
       "title": "3.4 버전 「상점」 업데이트 안내",
       "category": "maintenance",
-      "start_at": "2026-12-23T01:35:18.522981+09:00",
+      "start_at": "2026-12-23T13:28:51.433004+09:00",
       "end_at": "2027-01-13T06:59:00+09:00",
       "source_tier": 1,
       "source_lang": "ko",
@@ -1236,7 +1236,7 @@
       "game_id": "zzz",
       "title": "「시사회 답례」 이벤트 설명",
       "category": "event",
-      "start_at": "2026-12-23T01:35:18.522981+09:00",
+      "start_at": "2026-12-23T13:28:51.433004+09:00",
       "end_at": "2027-01-13T06:59:00+09:00",
       "source_tier": 1,
       "source_lang": "ko",
@@ -1258,7 +1258,7 @@
       "game_id": "zzz",
       "title": "「잠재력 예행·뇌성의 깃털」 이벤트 설명",
       "category": "event",
-      "start_at": "2026-12-23T01:35:18.522981+09:00",
+      "start_at": "2026-12-23T13:28:51.433004+09:00",
       "end_at": "2027-01-13T06:59:00+09:00",
       "source_tier": 1,
       "source_lang": "ko",
@@ -1302,7 +1302,7 @@
       "game_id": "wuwa",
       "title": "안나",
       "category": "pickup",
-      "start_at": "2026-12-23T01:35:18.522981+09:00",
+      "start_at": "2026-12-23T13:28:51.433004+09:00",
       "end_at": "2027-01-14T10:59:00+09:00",
       "source_tier": 2,
       "source_lang": "en",
@@ -1518,7 +1518,7 @@
       "banner_url": "https://hw-media-cdn-mingchao.kurogame.com/object/1797782400000/u6rigcnswlmdao0trc-1797850212074.jpg"
     },
     {
-      "id": "nte-kr-2270086",
+      "id": "nte-kr-12320",
       "game_id": "nte",
       "title": "이환 1.6 버전 창작 작품 공모전 오픈! 참여 시 $1,000 및 환석 6,480개 획득 기회 제공!",
       "category": "event",
@@ -1566,7 +1566,7 @@
       "game_id": "silver_palace",
       "title": "별을 줍는 밤 보상 규칙",
       "category": "event",
-      "start_at": "2026-12-23T01:35:18.522981+09:00",
+      "start_at": "2026-12-23T13:28:51.433004+09:00",
       "end_at": "2027-01-25T06:59:59+09:00",
       "source_tier": 1,
       "source_lang": "ko",
@@ -1588,7 +1588,7 @@
       "game_id": "silver_palace",
       "title": "「별을 줍는 밤」 이벤트 안내",
       "category": "event",
-      "start_at": "2026-12-23T01:35:18.522981+09:00",
+      "start_at": "2026-12-23T13:28:51.433004+09:00",
       "end_at": "2027-01-25T06:59:59+09:00",
       "source_tier": 1,
       "source_lang": "ko",
@@ -1610,7 +1610,7 @@
       "game_id": "silver_palace",
       "title": "특가 패키지 신규 일람",
       "category": "event",
-      "start_at": "2026-12-23T01:35:18.522981+09:00",
+      "start_at": "2026-12-23T13:28:51.433004+09:00",
       "end_at": "2027-01-25T06:59:59+09:00",
       "source_tier": 1,
       "source_lang": "ko",
@@ -1720,7 +1720,7 @@
       "game_id": "genshin",
       "title": "별인형 코스튬 「별세계 보물·구름빛 전당」 출시",
       "category": "maintenance",
-      "start_at": "2026-12-23T01:35:18.522981+09:00",
+      "start_at": "2026-12-23T13:28:51.433004+09:00",
       "end_at": "2027-01-26T15:59:00+09:00",
       "source_tier": 1,
       "source_lang": "ko",
@@ -1742,7 +1742,7 @@
       "game_id": "genshin",
       "title": "신규 별인형 코스튬 「별세계 보물·체스 매치」 출시",
       "category": "maintenance",
-      "start_at": "2026-12-23T01:35:18.522981+09:00",
+      "start_at": "2026-12-23T13:28:51.433004+09:00",
       "end_at": "2027-01-26T15:59:00+09:00",
       "source_tier": 1,
       "source_lang": "ko",
@@ -1764,7 +1764,7 @@
       "game_id": "genshin",
       "title": "「그녀가 사랑한 세상」 기간 내 마신 임무 완료 시 추가로 원석, 캐릭터 돌파 소재 등 보상 획득",
       "category": "event",
-      "start_at": "2026-12-23T01:35:18.522981+09:00",
+      "start_at": "2026-12-23T13:28:51.433004+09:00",
       "end_at": "2027-01-26T15:59:00+09:00",
       "source_tier": 1,
       "source_lang": "ko",
@@ -1830,7 +1830,7 @@
       "game_id": "genshin",
       "title": "「코스튬 선물·용맹」 참여 시 선택형 코스튬 세트 「혹한의 질주」 획득 가능",
       "category": "maintenance",
-      "start_at": "2026-12-23T01:35:18.522981+09:00",
+      "start_at": "2026-12-23T13:28:51.433004+09:00",
       "end_at": "2027-01-27T06:59:00+09:00",
       "source_tier": 1,
       "source_lang": "ko",
@@ -1940,7 +1940,7 @@
       "game_id": "wuwa",
       "title": "명조 신규 기간 한정 이벤트 예고",
       "category": "event",
-      "start_at": "2026-12-23T01:35:18.522981+09:00",
+      "start_at": "2026-12-23T13:28:51.433004+09:00",
       "end_at": "2027-02-01T12:59:00+09:00",
       "source_tier": 2,
       "source_lang": "en",
@@ -1958,7 +1958,7 @@
       "banner_url": "https://hw-media-cdn-mingchao.kurogame.com/object/1797782400000/oewp8f4ngatcq25uby-1797836909059.jpg"
     },
     {
-      "id": "nte-kr-2291121",
+      "id": "nte-kr-5753291",
       "game_id": "nte",
       "title": "1.6 버전 「인형의 아름다운 소원」 업데이트 공지",
       "category": "maintenance",
@@ -1999,6 +1999,28 @@
       "is_prediction": true,
       "prediction_note": "1.6 후반 앨리 신규 + 잔홍 복각 예상",
       "confidence": "medium",
+      "banner_url": ""
+    },
+    {
+      "id": "nte-kr-6428925",
+      "game_id": "nte",
+      "title": "「이환」 충전 센터 기간 한정 추첨 이벤트 오픈!",
+      "category": "event",
+      "start_at": "2026-12-23T09:00:00+09:00",
+      "end_at": "2027-02-03T06:59:59+09:00",
+      "source_tier": 1,
+      "source_lang": "kr",
+      "source_name": "PerfectWorld newsData (kr)",
+      "source_url": "https://nte.perfectworld.com/kr/article/news/gameevent/20261218/265696.html",
+      "subtitle": "",
+      "rewards_hint": "",
+      "summary": "「이환」 충전 센터 기간 한정 추첨 이벤트 오픈!\n 이환>뉴스정보>뉴스\n 2026.12.22\n 안녕하세요, 감정사님. \n공식 홈페이지 충전 센터에서 기간 한정 이벤트를 진행합니다! \n1.6 버전 업데이트 기간 동안 공식 홈페이지 충전 센터에서 [이상 수정]을 구매하고 추첨에 참여해 보세…",
+      "is_recurring": false,
+      "is_estimated_end": false,
+      "is_rerun": false,
+      "is_prediction": false,
+      "prediction_note": "",
+      "confidence": "high",
       "banner_url": ""
     },
     {
@@ -2050,7 +2072,7 @@
       "game_id": "silver_palace",
       "title": "「탐정의 지령」 안내",
       "category": "event",
-      "start_at": "2026-12-23T01:35:18.522981+09:00",
+      "start_at": "2026-12-23T13:28:51.433004+09:00",
       "end_at": "2027-02-17T04:59:59+09:00",
       "source_tier": 1,
       "source_lang": "ko",
@@ -2138,7 +2160,7 @@
       "game_id": "zzz",
       "title": "「특별한 손님」 이벤트 설명",
       "category": "event",
-      "start_at": "2026-12-23T01:35:18.522981+09:00",
+      "start_at": "2026-12-23T13:28:51.433004+09:00",
       "end_at": "2027-02-24T06:59:00+09:00",
       "source_tier": 1,
       "source_lang": "ko",
@@ -2354,7 +2376,7 @@
       "banner_url": "https://upload-os-bbs.hoyolab.com/upload/2026/11/23/c4fed2b5d525ff982f8dab299f69ef0e_4549009715091371065.jpg"
     },
     {
-      "id": "azur-bn-948065",
+      "id": "azur-bn-785697",
       "game_id": "azur_promilia",
       "title": "이벤트 · 새싹의 여정",
       "category": "event",
@@ -2376,7 +2398,7 @@
       "banner_url": "https://dszw1qtcnsa5e.cloudfront.net/community/20261125/87e2ebf4-58c7-46fe-a940-7c799946e0eb/AP%EC%83%88%EC%8B%B9%EC%9D%98%EC%97%AC%EC%A0%95.png"
     },
     {
-      "id": "azur-bn-241695",
+      "id": "azur-bn-921430",
       "game_id": "azur_promilia",
       "title": "이벤트 · 별빛의 도약",
       "category": "event",
@@ -2398,7 +2420,7 @@
       "banner_url": "https://dszw1qtcnsa5e.cloudfront.net/community/20261125/6ab0070d-96fa-4aed-8106-e954076babaf/AP%EB%B3%84%EC%9D%98%EB%8F%84%EC%95%BD.png"
     },
     {
-      "id": "azur-bn-836012",
+      "id": "azur-bn-941605",
       "game_id": "azur_promilia",
       "title": "이벤트 · 별의 기록 서막",
       "category": "event",
@@ -3168,6 +3190,28 @@
       "banner_url": "https://web-static.hg-cdn.com/upload/image/20261217/c2e5a9076a5e123f76e81561f42f09d6.png"
     },
     {
+      "id": "zzz-hl-47913801",
+      "game_id": "zzz",
+      "title": "생일 축하해, 프로미아 | 뭐니 뭐니 해도",
+      "category": "event",
+      "start_at": "2026-12-23T13:15:07+09:00",
+      "end_at": null,
+      "source_tier": 1,
+      "source_lang": "ko",
+      "source_name": "HoYoLAB API (ko-kr)",
+      "source_url": "https://www.hoyolab.com/article/47913801",
+      "subtitle": "",
+      "rewards_hint": "",
+      "summary": "「프로미아 씨, 이번 생일 선물은 분명 마음에 드실 거예요! 헤헤…」 「제가 도와드릴게요… 읏차… 한번 써 보세요…」 「으음… 탈 모양이 참 특이하네요. 게다가…」 「왠지 익숙한 느낌이 드는데… 제 착각인가요?」 ※확률형 아이템 포함",
+      "is_recurring": false,
+      "is_estimated_end": false,
+      "is_rerun": false,
+      "is_prediction": false,
+      "prediction_note": "",
+      "confidence": "low",
+      "banner_url": "https://upload-os-bbs.hoyolab.com/upload/2026/12/22/0/5c62a7ead3a1d34dc4ec1597a1ea8f4d_4103585109910311075.jpeg"
+    },
+    {
       "id": "azur-st-3598206",
       "game_id": "azur_promilia",
       "title": "(추가)[웹이벤트] 아주르 프로밀리아 카카오톡 이모티콘을 받아가세요! (12/17 ~ 선착순 이모티콘 소진 시까지)",
@@ -3735,8 +3779,8 @@
           "tier": 1,
           "label": "한국어 구조화 API",
           "status": "success",
-          "items_found": 35,
-          "detail": "35건 탐지 (신규 35건 반영)"
+          "items_found": 36,
+          "detail": "36건 탐지 (신규 36건 반영)"
         },
         {
           "tier": 2,
@@ -3760,8 +3804,8 @@
           "detail": "상위 단계에서 충분한 한국어 일정 수집 완료"
         }
       ],
-      "total_items": 38,
-      "live_items": 35,
+      "total_items": 39,
+      "live_items": 36,
       "recurring_items": 3,
       "error": null
     },
@@ -3776,8 +3820,8 @@
           "tier": 1,
           "label": "한국어 구조화 API",
           "status": "success",
-          "items_found": 8,
-          "detail": "8건 탐지 (신규 7건 반영)"
+          "items_found": 9,
+          "detail": "9건 탐지 (신규 8건 반영)"
         },
         {
           "tier": 2,
@@ -3801,8 +3845,8 @@
           "detail": "상위 단계에서 충분한 한국어 일정 수집 완료"
         }
       ],
-      "total_items": 9,
-      "live_items": 7,
+      "total_items": 10,
+      "live_items": 8,
       "recurring_items": 2,
       "error": null
     },
