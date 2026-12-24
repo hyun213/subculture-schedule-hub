@@ -1,6 +1,6 @@
 {
   "schema_version": "1.1",
-  "generated_at": "2026-12-24T18:53:31.599886+09:00",
+  "generated_at": "2026-12-25T05:28:36.610538+09:00",
   "timezone": "Asia/Seoul (UTC+9)",
   "games": [
     {
@@ -176,7 +176,7 @@
       "banner_url": ""
     },
     {
-      "id": "nte-kr-4711953",
+      "id": "nte-kr-4477955",
       "game_id": "nte",
       "title": "1.6 버전 PC 클라이언트 사전 다운로드 오픈!",
       "category": "maintenance",
@@ -198,7 +198,7 @@
       "banner_url": ""
     },
     {
-      "id": "nte-kr-42888",
+      "id": "nte-kr-2927826",
       "game_id": "nte",
       "title": "1.6 버전 「인형의 아름다운 소원」 업데이트 공지",
       "category": "maintenance",
@@ -240,28 +240,6 @@
       "prediction_note": "",
       "confidence": "high",
       "banner_url": "https://web-static.hg-cdn.com/upload/image/20261123/f31cdfc79cb3c9563ca75548a1f920a7.png"
-    },
-    {
-      "id": "zzz-assault-20261211",
-      "game_id": "zzz",
-      "title": "위험한 강습전 시즌 초기화",
-      "category": "endgame",
-      "start_at": "2026-12-11T05:00:00+09:00",
-      "end_at": "2026-12-25T04:59:00+09:00",
-      "source_tier": 0,
-      "source_lang": "recurring",
-      "source_name": "격주 금요일 초기화",
-      "source_url": "https://zenless.hoyoverse.com/ko-kr/news",
-      "subtitle": "",
-      "rewards_hint": "폴리크롬 300+",
-      "summary": "6별만 달성해도 폴리크롬 보상을 전부 수령할 수 있습니다.",
-      "is_recurring": true,
-      "is_estimated_end": false,
-      "is_rerun": false,
-      "is_prediction": false,
-      "prediction_note": "",
-      "confidence": "high",
-      "banner_url": ""
     },
     {
       "id": "azur-st-3607316",
@@ -770,7 +748,7 @@
       "banner_url": "https://upload-os-bbs.hoyolab.com/upload/2026/12/11/905f5d548a17917aa6210de6439bfbd4_1730300950547090732.jpg"
     },
     {
-      "id": "azur-bn-541849",
+      "id": "azur-bn-629584",
       "game_id": "azur_promilia",
       "title": "치요",
       "category": "pickup",
@@ -792,7 +770,7 @@
       "banner_url": "https://dszw1qtcnsa5e.cloudfront.net/community/20261216/bdb8ba56-4eef-4b6c-bc6e-7f564d35710a/%EB%AF%B8%EB%82%98%EB%AA%A8%ED%86%A0%EC%B9%98%EC%9A%94%EA%B4%80%EC%B8%A1SDK.png"
     },
     {
-      "id": "azur-bn-617407",
+      "id": "azur-bn-678712",
       "game_id": "azur_promilia",
       "title": "테마 이벤트 · 칼날의 울림! 사냥의 성전!",
       "category": "event",
@@ -814,7 +792,7 @@
       "banner_url": "https://dszw1qtcnsa5e.cloudfront.net/community/20261217/7564370f-0f13-4599-a8a3-90ec8f38e0a9/%EC%9D%B8%EA%B2%8C%EC%9E%84SDK%EC%B9%BC%EB%82%A0%EC%9D%98%EC%9A%B8%EB%A6%BC.png"
     },
     {
-      "id": "azur-bn-159352",
+      "id": "azur-bn-230474",
       "game_id": "azur_promilia",
       "title": "이벤트 · 이슬의 선물",
       "category": "event",
@@ -836,7 +814,7 @@
       "banner_url": "https://dszw1qtcnsa5e.cloudfront.net/community/20261210/d326f90b-c2dd-4157-896a-50a37f5f8b26/SDK.png"
     },
     {
-      "id": "azur-bn-193426",
+      "id": "azur-bn-568336",
       "game_id": "azur_promilia",
       "title": "도산소옥 테마 이벤트 · 꽃으로 맺어진 인연",
       "category": "event",
@@ -858,7 +836,7 @@
       "banner_url": "https://dszw1qtcnsa5e.cloudfront.net/community/20261125/77c347c2-a531-43b7-8fbe-84beeda114d0/AP%EA%BD%83%EC%9C%BC%EB%A1%9C%EB%A7%BA%EC%96%B4%EC%A7%84%EC%9D%B8%EC%97%B0.png"
     },
     {
-      "id": "azur-bn-144053",
+      "id": "azur-bn-282910",
       "game_id": "azur_promilia",
       "title": "이벤트 · 성림자 여행기",
       "category": "event",
@@ -880,7 +858,7 @@
       "banner_url": "https://dszw1qtcnsa5e.cloudfront.net/community/20261125/a4263fa8-4c1f-432c-8a8a-8afec58d8772/AP%EC%84%B1%EB%A6%BC%EC%9E%90%EC%97%AC%ED%96%89%EA%B8%B0.png"
     },
     {
-      "id": "azur-bn-989856",
+      "id": "azur-bn-952634",
       "game_id": "azur_promilia",
       "title": "이벤트 · 리리카의 위대한 계획",
       "category": "event",
@@ -902,7 +880,7 @@
       "banner_url": "https://dszw1qtcnsa5e.cloudfront.net/community/20261223/ddebebff-462d-477d-8117-1a3c0f57b15c/%EC%9D%B8%EA%B2%8C%EC%9E%84SDK1230x544.png"
     },
     {
-      "id": "azur-bn-10312",
+      "id": "azur-bn-335805",
       "game_id": "azur_promilia",
       "title": "이벤트 · 심연",
       "category": "event",
@@ -944,6 +922,28 @@
       "prediction_note": "",
       "confidence": "high",
       "banner_url": "https://upload-os-bbs.hoyolab.com/upload/2026/12/23/2ca22f3e9c9fc5a6fce55b0ceb9b065f_7329818786416382913.jpg"
+    },
+    {
+      "id": "zzz-assault-20261225",
+      "game_id": "zzz",
+      "title": "위험한 강습전 시즌 초기화",
+      "category": "endgame",
+      "start_at": "2026-12-25T05:00:00+09:00",
+      "end_at": "2027-01-08T04:59:00+09:00",
+      "source_tier": 0,
+      "source_lang": "recurring",
+      "source_name": "격주 금요일 초기화",
+      "source_url": "https://zenless.hoyoverse.com/ko-kr/news",
+      "subtitle": "",
+      "rewards_hint": "폴리크롬 300+",
+      "summary": "6별만 달성해도 폴리크롬 보상을 전부 수령할 수 있습니다.",
+      "is_recurring": true,
+      "is_estimated_end": false,
+      "is_rerun": false,
+      "is_prediction": false,
+      "prediction_note": "",
+      "confidence": "high",
+      "banner_url": ""
     },
     {
       "id": "sp-thought-20261214",
@@ -1144,7 +1144,7 @@
       "banner_url": ""
     },
     {
-      "id": "nte-pickup-222381",
+      "id": "nte-pickup-156531",
       "game_id": "nte",
       "title": "니샤",
       "category": "pickup",
@@ -1166,7 +1166,7 @@
       "banner_url": ""
     },
     {
-      "id": "nte-pickup-544931",
+      "id": "nte-pickup-574512",
       "game_id": "nte",
       "title": "일로이",
       "category": "pickup",
@@ -1230,28 +1230,6 @@
       "prediction_note": "",
       "confidence": "high",
       "banner_url": "https://upload-os-bbs.hoyolab.com/upload/2026/11/27/0/d46d46b916f6698785b2dc00a8abfb71_1777494843788283548.jpeg"
-    },
-    {
-      "id": "zzz-hl-47620104",
-      "game_id": "zzz",
-      "title": "「잠재력 예행·뇌성의 깃털」 이벤트 설명",
-      "category": "event",
-      "start_at": "2026-12-01T17:40:05+09:00",
-      "end_at": "2027-01-13T06:59:00+09:00",
-      "source_tier": 1,
-      "source_lang": "ko",
-      "source_name": "HoYoLAB API (ko-kr)",
-      "source_url": "https://www.hoyolab.com/article/47620104",
-      "subtitle": "",
-      "rewards_hint": "",
-      "summary": "[이벤트 기간] 3.4 버전 업데이트 후 ~ 2027/01/13 06:59(KST) [이벤트 설명] • 이벤트 기간 동안 로프꾼은 지정된 파티 라인업을 사용해 에이전트 잠재력 발현 전의 체험 스테이지 「적응 연습」 및 잠재력 발현 후의 체험 스테이지 「잠재력 예행」을 중복으로 체험할 수…",
-      "is_recurring": false,
-      "is_estimated_end": false,
-      "is_rerun": false,
-      "is_prediction": false,
-      "prediction_note": "",
-      "confidence": "high",
-      "banner_url": "https://upload-os-bbs.hoyolab.com/upload/2026/12/01/0/aec8c3e889dded78212ac48a098a27d5_1184404539936081587.png"
     },
     {
       "id": "wuwa-kr-6066",
@@ -1474,7 +1452,7 @@
       "banner_url": "https://hw-media-cdn-mingchao.kurogame.com/object/1797782400000/u6rigcnswlmdao0trc-1797850212074.jpg"
     },
     {
-      "id": "nte-kr-1119715",
+      "id": "nte-kr-8377037",
       "game_id": "nte",
       "title": "이환 1.6 버전 창작 작품 공모전 오픈! 참여 시 $1,000 및 환석 6,480개 획득 기회 제공!",
       "category": "event",
@@ -2090,7 +2068,7 @@
       "banner_url": "https://upload-os-bbs.hoyolab.com/upload/2026/11/17/2324a3ae63e7bcff879ae9f71f7786da_136971912317521045.jpg"
     },
     {
-      "id": "azur-bn-102787",
+      "id": "azur-bn-785318",
       "game_id": "azur_promilia",
       "title": "이벤트 · 새싹의 여정",
       "category": "event",
@@ -2112,7 +2090,7 @@
       "banner_url": "https://dszw1qtcnsa5e.cloudfront.net/community/20261125/87e2ebf4-58c7-46fe-a940-7c799946e0eb/AP%EC%83%88%EC%8B%B9%EC%9D%98%EC%97%AC%EC%A0%95.png"
     },
     {
-      "id": "azur-bn-677476",
+      "id": "azur-bn-847940",
       "game_id": "azur_promilia",
       "title": "이벤트 · 별빛의 도약",
       "category": "event",
@@ -2134,7 +2112,7 @@
       "banner_url": "https://dszw1qtcnsa5e.cloudfront.net/community/20261125/6ab0070d-96fa-4aed-8106-e954076babaf/AP%EB%B3%84%EC%9D%98%EB%8F%84%EC%95%BD.png"
     },
     {
-      "id": "azur-bn-252562",
+      "id": "azur-bn-862567",
       "game_id": "azur_promilia",
       "title": "이벤트 · 별의 기록 서막",
       "category": "event",
@@ -2618,7 +2596,7 @@
       "banner_url": "https://web-static.hg-cdn.com/upload/image/20261217/c2e5a9076a5e123f76e81561f42f09d6.png"
     },
     {
-      "id": "azur-bn-969107",
+      "id": "azur-bn-786141",
       "game_id": "azur_promilia",
       "title": "아주르 프로밀리아 카카오톡 이모티콘 프로모션",
       "category": "notice",
@@ -2660,6 +2638,28 @@
       "prediction_note": "",
       "confidence": "low",
       "banner_url": "https://upload-os-bbs.hoyolab.com/upload/2026/12/23/350a6b29e9050e02733534b3922c26f6_112284428392143221.jpg"
+    },
+    {
+      "id": "zzz-hl-47930226",
+      "game_id": "zzz",
+      "title": "다가오는 연말 | 화려한 조명 뒤에서",
+      "category": "event",
+      "start_at": "2026-12-24T19:00:05+09:00",
+      "end_at": null,
+      "source_tier": 1,
+      "source_lang": "ko",
+      "source_name": "HoYoLAB API (ko-kr)",
+      "source_url": "https://www.hoyolab.com/article/47930226",
+      "subtitle": "",
+      "rewards_hint": "",
+      "summary": "오랜만의 휴가인데, 무엇보다 온전한 휴식을 누리는 게 더 중요하지 않을까요? 하지만 오늘은 대스타들도—— 「이브~ 그만하고 얼른 이리 와! 네가 가져온 파이를 먹을 시간도 없었잖아~ 아——」 「으음——알겠어요… 하지만 아가씨, 오늘만큼은 스케줄에 신경 쓰지 마세요…」 「역시 은하에 이름…",
+      "is_recurring": false,
+      "is_estimated_end": false,
+      "is_rerun": false,
+      "is_prediction": false,
+      "prediction_note": "",
+      "confidence": "low",
+      "banner_url": "https://upload-os-bbs.hoyolab.com/upload/2026/12/24/0/445a7bf0702436a1140ad9a3620deb0d_7106925129994548813.jpeg"
     },
     {
       "id": "azur-st-3611442",
