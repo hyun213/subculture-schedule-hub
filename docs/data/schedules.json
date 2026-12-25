@@ -1,6 +1,6 @@
 {
   "schema_version": "1.1",
-  "generated_at": "2026-12-25T05:28:36.610538+09:00",
+  "generated_at": "2026-12-25T18:55:16.513748+09:00",
   "timezone": "Asia/Seoul (UTC+9)",
   "games": [
     {
@@ -176,7 +176,7 @@
       "banner_url": ""
     },
     {
-      "id": "nte-kr-4477955",
+      "id": "nte-kr-3513065",
       "game_id": "nte",
       "title": "1.6 버전 PC 클라이언트 사전 다운로드 오픈!",
       "category": "maintenance",
@@ -198,7 +198,7 @@
       "banner_url": ""
     },
     {
-      "id": "nte-kr-2927826",
+      "id": "nte-kr-2745703",
       "game_id": "nte",
       "title": "1.6 버전 「인형의 아름다운 소원」 업데이트 공지",
       "category": "maintenance",
@@ -218,28 +218,6 @@
       "prediction_note": "",
       "confidence": "high",
       "banner_url": ""
-    },
-    {
-      "id": "ef-ko-kr-5204",
-      "game_id": "endfield",
-      "title": "케르",
-      "category": "pickup",
-      "start_at": "2026-11-24T13:00:00+09:00",
-      "end_at": "2026-12-23T12:59:00+09:00",
-      "source_tier": 1,
-      "source_lang": "ko",
-      "source_name": "Gryphline RSC (ko-kr)",
-      "source_url": "https://endfield.gryphline.com/ko-kr/news/5204",
-      "subtitle": "「모루, 배낭, 그리고 벌꿀」 특별 허가 헤드헌팅",
-      "rewards_hint": "오로베릴/오리지늄",
-      "summary": "안녕하세요, 관리자님!\n「모루, 배낭, 그리고 벌꿀」 특별 허가 헤드헌팅 개방 기간에, 6성 오퍼레이터 [케르]의 획득 확률이 증가합니다!\n또한 「들판의 모험」 기간 한정 출석 체크 이벤트가 함께 개방됩니다. 누적 출석 체크 시 [들판의 모험 헤드헌팅 허가증]×5 등 다양한 보상을 획득…",
-      "is_recurring": false,
-      "is_estimated_end": false,
-      "is_rerun": false,
-      "is_prediction": false,
-      "prediction_note": "",
-      "confidence": "high",
-      "banner_url": "https://web-static.hg-cdn.com/upload/image/20261123/f31cdfc79cb3c9563ca75548a1f920a7.png"
     },
     {
       "id": "azur-st-3607316",
@@ -748,7 +726,7 @@
       "banner_url": "https://upload-os-bbs.hoyolab.com/upload/2026/12/11/905f5d548a17917aa6210de6439bfbd4_1730300950547090732.jpg"
     },
     {
-      "id": "azur-bn-629584",
+      "id": "azur-bn-496558",
       "game_id": "azur_promilia",
       "title": "치요",
       "category": "pickup",
@@ -770,7 +748,7 @@
       "banner_url": "https://dszw1qtcnsa5e.cloudfront.net/community/20261216/bdb8ba56-4eef-4b6c-bc6e-7f564d35710a/%EB%AF%B8%EB%82%98%EB%AA%A8%ED%86%A0%EC%B9%98%EC%9A%94%EA%B4%80%EC%B8%A1SDK.png"
     },
     {
-      "id": "azur-bn-678712",
+      "id": "azur-bn-148899",
       "game_id": "azur_promilia",
       "title": "테마 이벤트 · 칼날의 울림! 사냥의 성전!",
       "category": "event",
@@ -792,7 +770,7 @@
       "banner_url": "https://dszw1qtcnsa5e.cloudfront.net/community/20261217/7564370f-0f13-4599-a8a3-90ec8f38e0a9/%EC%9D%B8%EA%B2%8C%EC%9E%84SDK%EC%B9%BC%EB%82%A0%EC%9D%98%EC%9A%B8%EB%A6%BC.png"
     },
     {
-      "id": "azur-bn-230474",
+      "id": "azur-bn-891522",
       "game_id": "azur_promilia",
       "title": "이벤트 · 이슬의 선물",
       "category": "event",
@@ -814,7 +792,7 @@
       "banner_url": "https://dszw1qtcnsa5e.cloudfront.net/community/20261210/d326f90b-c2dd-4157-896a-50a37f5f8b26/SDK.png"
     },
     {
-      "id": "azur-bn-568336",
+      "id": "azur-bn-495340",
       "game_id": "azur_promilia",
       "title": "도산소옥 테마 이벤트 · 꽃으로 맺어진 인연",
       "category": "event",
@@ -836,7 +814,7 @@
       "banner_url": "https://dszw1qtcnsa5e.cloudfront.net/community/20261125/77c347c2-a531-43b7-8fbe-84beeda114d0/AP%EA%BD%83%EC%9C%BC%EB%A1%9C%EB%A7%BA%EC%96%B4%EC%A7%84%EC%9D%B8%EC%97%B0.png"
     },
     {
-      "id": "azur-bn-282910",
+      "id": "azur-bn-707939",
       "game_id": "azur_promilia",
       "title": "이벤트 · 성림자 여행기",
       "category": "event",
@@ -858,7 +836,7 @@
       "banner_url": "https://dszw1qtcnsa5e.cloudfront.net/community/20261125/a4263fa8-4c1f-432c-8a8a-8afec58d8772/AP%EC%84%B1%EB%A6%BC%EC%9E%90%EC%97%AC%ED%96%89%EA%B8%B0.png"
     },
     {
-      "id": "azur-bn-952634",
+      "id": "azur-bn-927988",
       "game_id": "azur_promilia",
       "title": "이벤트 · 리리카의 위대한 계획",
       "category": "event",
@@ -880,7 +858,7 @@
       "banner_url": "https://dszw1qtcnsa5e.cloudfront.net/community/20261223/ddebebff-462d-477d-8117-1a3c0f57b15c/%EC%9D%B8%EA%B2%8C%EC%9E%84SDK1230x544.png"
     },
     {
-      "id": "azur-bn-335805",
+      "id": "azur-bn-889639",
       "game_id": "azur_promilia",
       "title": "이벤트 · 심연",
       "category": "event",
@@ -1144,7 +1122,7 @@
       "banner_url": ""
     },
     {
-      "id": "nte-pickup-156531",
+      "id": "nte-pickup-840640",
       "game_id": "nte",
       "title": "니샤",
       "category": "pickup",
@@ -1166,7 +1144,7 @@
       "banner_url": ""
     },
     {
-      "id": "nte-pickup-574512",
+      "id": "nte-pickup-290061",
       "game_id": "nte",
       "title": "일로이",
       "category": "pickup",
@@ -1452,7 +1430,7 @@
       "banner_url": "https://hw-media-cdn-mingchao.kurogame.com/object/1797782400000/u6rigcnswlmdao0trc-1797850212074.jpg"
     },
     {
-      "id": "nte-kr-8377037",
+      "id": "nte-kr-741081",
       "game_id": "nte",
       "title": "이환 1.6 버전 창작 작품 공모전 오픈! 참여 시 $1,000 및 환석 6,480개 획득 기회 제공!",
       "category": "event",
@@ -1936,6 +1914,28 @@
       "banner_url": "https://upload-os-bbs.hoyolab.com/upload/2026/12/01/0/01888632203601fe3cba4c6e61e176c6_8478028345330003609.png"
     },
     {
+      "id": "zzz-hl-47938015",
+      "game_id": "zzz",
+      "title": "〈젠레스 존 제로〉 성우진의 새해 인사말 - 세베리안 편",
+      "category": "event",
+      "start_at": "2026-12-25T11:00:01+09:00",
+      "end_at": "2027-03-05T23:59:00+09:00",
+      "source_tier": 1,
+      "source_lang": "ko",
+      "source_name": "HoYoLAB API (ko-kr)",
+      "source_url": "https://www.hoyolab.com/article/47938015",
+      "subtitle": "",
+      "rewards_hint": "폴리크롬",
+      "summary": "세베리안 역 김민주 성우님의 새해 인사말 공개! 3.4 버전 업데이트 후 ~ 3.5 버전 종료 전까지 로그인 시 한정 S급 콜라보 에이전트 「로빈」을 무료로 획득할 수 있습니다! 12월 23일부터 콜라보 출석 이벤트에 참여하면 폴리크롬×240을 받을 수 있습니다. ▼YouTube",
+      "is_recurring": false,
+      "is_estimated_end": false,
+      "is_rerun": false,
+      "is_prediction": false,
+      "prediction_note": "",
+      "confidence": "high",
+      "banner_url": ""
+    },
+    {
       "id": "zzz-hl-47926451",
       "game_id": "zzz",
       "title": "〈젠레스 존 제로〉 성우진의 새해 인사말 - 태양을 가져온 자 편",
@@ -2068,7 +2068,51 @@
       "banner_url": "https://upload-os-bbs.hoyolab.com/upload/2026/11/17/2324a3ae63e7bcff879ae9f71f7786da_136971912317521045.jpg"
     },
     {
-      "id": "azur-bn-785318",
+      "id": "ef-en-us-5204",
+      "game_id": "endfield",
+      "title": "[Anvil, Backpack, Plus A Pot o'Honey] Chartered Headhunting",
+      "category": "pickup",
+      "start_at": "2026-11-24T13:00:00+09:00",
+      "end_at": null,
+      "source_tier": 2,
+      "source_lang": "en",
+      "source_name": "Gryphline RSC (en-us)",
+      "source_url": "https://endfield.gryphline.com/en-us/news/5204",
+      "subtitle": "",
+      "rewards_hint": "Oroberyl",
+      "summary": "Dear Endministrator, \nDuring [Anvil, Backpack, Plus A Pot o'Honey] Chartered Headhunting, the 6★ operator [Kay] is on Rate-UP! \nThe [Roaming Wilderpaw] limited-…",
+      "is_recurring": false,
+      "is_estimated_end": false,
+      "is_rerun": false,
+      "is_prediction": false,
+      "prediction_note": "",
+      "confidence": "medium",
+      "banner_url": "https://web-static.hg-cdn.com/upload/image/20261123/f3e83651348938f439ade52c5f2e5107.png"
+    },
+    {
+      "id": "ef-en-us-8992",
+      "game_id": "endfield",
+      "title": "[To Every Wish Adrift] RE-Factor Headhunting #1 and [Floaty Traveler Issue] RE-Factor Issue #1 Open",
+      "category": "pickup",
+      "start_at": "2026-11-24T14:00:00+09:00",
+      "end_at": null,
+      "source_tier": 2,
+      "source_lang": "en",
+      "source_name": "Gryphline RSC (en-us)",
+      "source_url": "https://endfield.gryphline.com/en-us/news/8992",
+      "subtitle": "",
+      "rewards_hint": "",
+      "summary": "Dear Endministrator, \nDuring [To Every Wish Adrift] RE-Factor Headhunting #1, 6★ operator [Gilberta] is Rate-UP! \nWhile [Floaty Traveler Issue] RE-Factor Issue …",
+      "is_recurring": false,
+      "is_estimated_end": false,
+      "is_rerun": false,
+      "is_prediction": false,
+      "prediction_note": "",
+      "confidence": "medium",
+      "banner_url": "https://web-static.hg-cdn.com/upload/image/20261123/8ace49831c12c9d3675391f8fb99e305.png"
+    },
+    {
+      "id": "azur-bn-745119",
       "game_id": "azur_promilia",
       "title": "이벤트 · 새싹의 여정",
       "category": "event",
@@ -2090,7 +2134,7 @@
       "banner_url": "https://dszw1qtcnsa5e.cloudfront.net/community/20261125/87e2ebf4-58c7-46fe-a940-7c799946e0eb/AP%EC%83%88%EC%8B%B9%EC%9D%98%EC%97%AC%EC%A0%95.png"
     },
     {
-      "id": "azur-bn-847940",
+      "id": "azur-bn-915146",
       "game_id": "azur_promilia",
       "title": "이벤트 · 별빛의 도약",
       "category": "event",
@@ -2112,7 +2156,7 @@
       "banner_url": "https://dszw1qtcnsa5e.cloudfront.net/community/20261125/6ab0070d-96fa-4aed-8106-e954076babaf/AP%EB%B3%84%EC%9D%98%EB%8F%84%EC%95%BD.png"
     },
     {
-      "id": "azur-bn-862567",
+      "id": "azur-bn-753272",
       "game_id": "azur_promilia",
       "title": "이벤트 · 별의 기록 서막",
       "category": "event",
@@ -2220,28 +2264,6 @@
       "prediction_note": "",
       "confidence": "low",
       "banner_url": "https://upload-os-bbs.hoyolab.com/upload/2026/12/01/0/670eca6f59764109dfad2a3b60aaf7b1_965898739463053344.png"
-    },
-    {
-      "id": "zzz-hl-47620815",
-      "game_id": "zzz",
-      "title": "New Eridan Vol.08 I 맑은 밤의 여유",
-      "category": "maintenance",
-      "start_at": "2026-12-01T19:00:09+09:00",
-      "end_at": null,
-      "source_tier": 1,
-      "source_lang": "ko",
-      "source_name": "HoYoLAB API (ko-kr)",
-      "source_url": "https://www.hoyolab.com/article/47620815",
-      "subtitle": "",
-      "rewards_hint": "",
-      "summary": "로프꾼 여러분, 안녕하세요! 이번에 여러분을 위해 가져온 내용은 「태양을 가져온 자」의 신규 여러 형상 코스튬 「맑은 밤의 여유」입니다. 함께 확인해 봐요!",
-      "is_recurring": false,
-      "is_estimated_end": false,
-      "is_rerun": false,
-      "is_prediction": false,
-      "prediction_note": "",
-      "confidence": "low",
-      "banner_url": "https://upload-os-bbs.hoyolab.com/upload/2026/12/01/0/3849d4504ae429859eb91e0dafa8ecf8_6606213799238260851.jpeg"
     },
     {
       "id": "zzz-hl-47627486",
@@ -2486,6 +2508,28 @@
       "banner_url": "https://web-static.hg-cdn.com/upload/image/20261214/0ec5ffaa4db3d0a1b839cf4b61e1a075.png"
     },
     {
+      "id": "ef-en-us-0733",
+      "game_id": "endfield",
+      "title": "[Precious Scarlet] RE-Factor Headhunting #1 and [Scarlet Claws Issue] RE-Factor Issue #1 Available",
+      "category": "pickup",
+      "start_at": "2026-12-15T19:30:00+09:00",
+      "end_at": null,
+      "source_tier": 2,
+      "source_lang": "en",
+      "source_name": "Gryphline RSC (en-us)",
+      "source_url": "https://endfield.gryphline.com/en-us/news/0733",
+      "subtitle": "",
+      "rewards_hint": "",
+      "summary": "Dear Endministrator:\nDuring [Precious Scarlet] RE-Factor Headhunting #1, 6★ operator [Rossi] is on Rate-UP!\nWhile [Scarlet Claws Issue] RE-Factor Issue #1 is av…",
+      "is_recurring": false,
+      "is_estimated_end": false,
+      "is_rerun": false,
+      "is_prediction": false,
+      "prediction_note": "",
+      "confidence": "medium",
+      "banner_url": "https://web-static.hg-cdn.com/upload/image/20261214/83332a1b8f604febf830271a2a6f1069.png"
+    },
+    {
       "id": "sp-ko-kr-342",
       "game_id": "silver_palace",
       "title": "안정제 특별 보급",
@@ -2596,7 +2640,29 @@
       "banner_url": "https://web-static.hg-cdn.com/upload/image/20261217/c2e5a9076a5e123f76e81561f42f09d6.png"
     },
     {
-      "id": "azur-bn-786141",
+      "id": "ef-en-us-1318",
+      "game_id": "endfield",
+      "title": "[Endmin! Let's Sort the Prezzies!] Fun & Games Event Details",
+      "category": "event",
+      "start_at": "2026-12-22T13:00:00+09:00",
+      "end_at": null,
+      "source_tier": 2,
+      "source_lang": "en",
+      "source_name": "Gryphline RSC (en-us)",
+      "source_url": "https://endfield.gryphline.com/en-us/news/1318",
+      "subtitle": "",
+      "rewards_hint": "Oroberyl",
+      "summary": "▼// Event Time \nDec. 23, 2026 at 12:00 (server time) - Before version update and maintenance\n ▼// Event Rewards\n Complete missions during the event to earn rewa…",
+      "is_recurring": false,
+      "is_estimated_end": false,
+      "is_rerun": false,
+      "is_prediction": false,
+      "prediction_note": "",
+      "confidence": "medium",
+      "banner_url": "https://web-static.hg-cdn.com/upload/image/20261217/7cd22c9b3ecbc2fb98f3a4f14792426a.png"
+    },
+    {
+      "id": "azur-bn-75528",
       "game_id": "azur_promilia",
       "title": "아주르 프로밀리아 카카오톡 이모티콘 프로모션",
       "category": "notice",
@@ -2660,6 +2726,28 @@
       "prediction_note": "",
       "confidence": "low",
       "banner_url": "https://upload-os-bbs.hoyolab.com/upload/2026/12/24/0/445a7bf0702436a1140ad9a3620deb0d_7106925129994548813.jpeg"
+    },
+    {
+      "id": "zzz-hl-47938925",
+      "game_id": "zzz",
+      "title": "〈젠레스 존 제로〉 3.5 버전 「우리들의 시대에」 특별 방송 예고",
+      "category": "livestream",
+      "start_at": "2026-12-25T13:00:06+09:00",
+      "end_at": null,
+      "source_tier": 1,
+      "source_lang": "ko",
+      "source_name": "HoYoLAB API (ko-kr)",
+      "source_url": "https://www.hoyolab.com/article/47938925",
+      "subtitle": "",
+      "rewards_hint": "리딤",
+      "summary": "To. 로프꾼 〈젠레스 존 제로〉 3.5 버전 「우리들의 시대에」 특별 방송이 12월 30일 20:30(KST)에 시작됩니다! 로스캘리퍼에 다시 찾아온 여명, 완공 기념일을 맞아 오랫동안 자취를 감췄던 디바가 돌아와 노래를 선사한다! 그런데 성대한 축제가 한창인 가운데, 〈리두 타임즈〉…",
+      "is_recurring": false,
+      "is_estimated_end": false,
+      "is_rerun": false,
+      "is_prediction": false,
+      "prediction_note": "",
+      "confidence": "low",
+      "banner_url": "https://upload-os-bbs.hoyolab.com/upload/2026/12/23/0/b32002f444216d44dadf12b43afea5bf_982639614545718670.png"
     },
     {
       "id": "azur-st-3611442",
@@ -3207,8 +3295,8 @@
           "tier": 1,
           "label": "한국어 구조화 API",
           "status": "success",
-          "items_found": 27,
-          "detail": "27건 탐지 (신규 27건 반영)"
+          "items_found": 28,
+          "detail": "28건 탐지 (신규 28건 반영)"
         },
         {
           "tier": 2,
@@ -3232,8 +3320,8 @@
           "detail": "상위 단계에서 충분한 한국어 일정 수집 완료"
         }
       ],
-      "total_items": 30,
-      "live_items": 27,
+      "total_items": 31,
+      "live_items": 28,
       "recurring_items": 3,
       "error": null
     },
@@ -3323,40 +3411,41 @@
       "game_id": "endfield",
       "game_name": "명일방주: 엔드필드",
       "used_tiers": [
-        1
+        1,
+        2
       ],
       "attempts": [
         {
           "tier": 1,
           "label": "한국어 구조화 API",
-          "status": "success",
-          "items_found": 3,
-          "detail": "3건 탐지 (신규 3건 반영)"
+          "status": "partial",
+          "items_found": 2,
+          "detail": "2건 탐지 (신규 2건 반영)"
         },
         {
           "tier": 2,
           "label": "외국어 구조화 API 보완",
-          "status": "skipped",
-          "items_found": 0,
-          "detail": "상위 단계에서 충분한 한국어 일정 수집 완료"
+          "status": "partial",
+          "items_found": 4,
+          "detail": "4건 탐지 (신규 4건 반영)"
         },
         {
           "tier": 3,
           "label": "공식 공지 API 본문 파싱",
-          "status": "skipped",
+          "status": "empty",
           "items_found": 0,
-          "detail": "상위 단계에서 충분한 한국어 일정 수집 완료"
+          "detail": "유효한 일정 항목 없음"
         },
         {
           "tier": 4,
           "label": "공식 웹페이지 HTML 파싱",
-          "status": "skipped",
+          "status": "empty",
           "items_found": 0,
-          "detail": "상위 단계에서 충분한 한국어 일정 수집 완료"
+          "detail": "유효한 일정 항목 없음"
         }
       ],
-      "total_items": 5,
-      "live_items": 3,
+      "total_items": 8,
+      "live_items": 6,
       "recurring_items": 2,
       "error": null
     },
