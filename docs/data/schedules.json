@@ -1,6 +1,6 @@
 {
   "schema_version": "1.1",
-  "generated_at": "2026-12-26T05:25:46.669955+09:00",
+  "generated_at": "2026-12-26T18:27:58.370218+09:00",
   "timezone": "Asia/Seoul (UTC+9)",
   "games": [
     {
@@ -176,7 +176,7 @@
       "banner_url": ""
     },
     {
-      "id": "nte-kr-7585816",
+      "id": "nte-kr-4748871",
       "game_id": "nte",
       "title": "1.6 버전 PC 클라이언트 사전 다운로드 오픈!",
       "category": "maintenance",
@@ -198,7 +198,7 @@
       "banner_url": ""
     },
     {
-      "id": "nte-kr-712102",
+      "id": "nte-kr-2480259",
       "game_id": "nte",
       "title": "1.6 버전 「인형의 아름다운 소원」 업데이트 공지",
       "category": "maintenance",
@@ -726,7 +726,7 @@
       "banner_url": "https://upload-os-bbs.hoyolab.com/upload/2026/12/11/905f5d548a17917aa6210de6439bfbd4_1730300950547090732.jpg"
     },
     {
-      "id": "azur-bn-864972",
+      "id": "azur-bn-19222",
       "game_id": "azur_promilia",
       "title": "치요",
       "category": "pickup",
@@ -748,7 +748,7 @@
       "banner_url": "https://dszw1qtcnsa5e.cloudfront.net/community/20261216/bdb8ba56-4eef-4b6c-bc6e-7f564d35710a/%EB%AF%B8%EB%82%98%EB%AA%A8%ED%86%A0%EC%B9%98%EC%9A%94%EA%B4%80%EC%B8%A1SDK.png"
     },
     {
-      "id": "azur-bn-889368",
+      "id": "azur-bn-256300",
       "game_id": "azur_promilia",
       "title": "테마 이벤트 · 칼날의 울림! 사냥의 성전!",
       "category": "event",
@@ -770,7 +770,7 @@
       "banner_url": "https://dszw1qtcnsa5e.cloudfront.net/community/20261217/7564370f-0f13-4599-a8a3-90ec8f38e0a9/%EC%9D%B8%EA%B2%8C%EC%9E%84SDK%EC%B9%BC%EB%82%A0%EC%9D%98%EC%9A%B8%EB%A6%BC.png"
     },
     {
-      "id": "azur-bn-664919",
+      "id": "azur-bn-537225",
       "game_id": "azur_promilia",
       "title": "이벤트 · 이슬의 선물",
       "category": "event",
@@ -792,7 +792,7 @@
       "banner_url": "https://dszw1qtcnsa5e.cloudfront.net/community/20261210/d326f90b-c2dd-4157-896a-50a37f5f8b26/SDK.png"
     },
     {
-      "id": "azur-bn-70868",
+      "id": "azur-bn-104417",
       "game_id": "azur_promilia",
       "title": "도산소옥 테마 이벤트 · 꽃으로 맺어진 인연",
       "category": "event",
@@ -814,7 +814,7 @@
       "banner_url": "https://dszw1qtcnsa5e.cloudfront.net/community/20261125/77c347c2-a531-43b7-8fbe-84beeda114d0/AP%EA%BD%83%EC%9C%BC%EB%A1%9C%EB%A7%BA%EC%96%B4%EC%A7%84%EC%9D%B8%EC%97%B0.png"
     },
     {
-      "id": "azur-bn-316419",
+      "id": "azur-bn-214211",
       "game_id": "azur_promilia",
       "title": "이벤트 · 성림자 여행기",
       "category": "event",
@@ -836,7 +836,7 @@
       "banner_url": "https://dszw1qtcnsa5e.cloudfront.net/community/20261125/a4263fa8-4c1f-432c-8a8a-8afec58d8772/AP%EC%84%B1%EB%A6%BC%EC%9E%90%EC%97%AC%ED%96%89%EA%B8%B0.png"
     },
     {
-      "id": "azur-bn-128251",
+      "id": "azur-bn-848236",
       "game_id": "azur_promilia",
       "title": "이벤트 · 리리카의 위대한 계획",
       "category": "event",
@@ -858,7 +858,7 @@
       "banner_url": "https://dszw1qtcnsa5e.cloudfront.net/community/20261223/ddebebff-462d-477d-8117-1a3c0f57b15c/%EC%9D%B8%EA%B2%8C%EC%9E%84SDK1230x544.png"
     },
     {
-      "id": "azur-bn-149016",
+      "id": "azur-bn-608098",
       "game_id": "azur_promilia",
       "title": "이벤트 · 심연",
       "category": "event",
@@ -1122,7 +1122,7 @@
       "banner_url": ""
     },
     {
-      "id": "nte-pickup-423670",
+      "id": "nte-pickup-1719",
       "game_id": "nte",
       "title": "니샤",
       "category": "pickup",
@@ -1144,7 +1144,7 @@
       "banner_url": ""
     },
     {
-      "id": "nte-pickup-59802",
+      "id": "nte-pickup-26107",
       "game_id": "nte",
       "title": "일로이",
       "category": "pickup",
@@ -1430,7 +1430,7 @@
       "banner_url": "https://hw-media-cdn-mingchao.kurogame.com/object/1797782400000/u6rigcnswlmdao0trc-1797850212074.jpg"
     },
     {
-      "id": "nte-kr-6916017",
+      "id": "nte-kr-7764225",
       "game_id": "nte",
       "title": "이환 1.6 버전 창작 작품 공모전 오픈! 참여 시 $1,000 및 환석 6,480개 획득 기회 제공!",
       "category": "event",
@@ -2112,7 +2112,7 @@
       "banner_url": "https://web-static.hg-cdn.com/upload/image/20261123/8ace49831c12c9d3675391f8fb99e305.png"
     },
     {
-      "id": "azur-bn-299878",
+      "id": "azur-bn-327961",
       "game_id": "azur_promilia",
       "title": "이벤트 · 새싹의 여정",
       "category": "event",
@@ -2134,7 +2134,7 @@
       "banner_url": "https://dszw1qtcnsa5e.cloudfront.net/community/20261125/87e2ebf4-58c7-46fe-a940-7c799946e0eb/AP%EC%83%88%EC%8B%B9%EC%9D%98%EC%97%AC%EC%A0%95.png"
     },
     {
-      "id": "azur-bn-567513",
+      "id": "azur-bn-833756",
       "game_id": "azur_promilia",
       "title": "이벤트 · 별빛의 도약",
       "category": "event",
@@ -2156,7 +2156,7 @@
       "banner_url": "https://dszw1qtcnsa5e.cloudfront.net/community/20261125/6ab0070d-96fa-4aed-8106-e954076babaf/AP%EB%B3%84%EC%9D%98%EB%8F%84%EC%95%BD.png"
     },
     {
-      "id": "azur-bn-90386",
+      "id": "azur-bn-536875",
       "game_id": "azur_promilia",
       "title": "이벤트 · 별의 기록 서막",
       "category": "event",
@@ -2662,7 +2662,7 @@
       "banner_url": "https://web-static.hg-cdn.com/upload/image/20261217/7cd22c9b3ecbc2fb98f3a4f14792426a.png"
     },
     {
-      "id": "azur-bn-240026",
+      "id": "azur-bn-759462",
       "game_id": "azur_promilia",
       "title": "아주르 프로밀리아 카카오톡 이모티콘 프로모션",
       "category": "notice",
@@ -2770,6 +2770,28 @@
       "prediction_note": "",
       "confidence": "low",
       "banner_url": "https://upload-os-bbs.hoyolab.com/upload/2026/12/25/1171d079c71eea213f9dfe55b7000221_8665308583761741867.png"
+    },
+    {
+      "id": "zzz-hl-47949351",
+      "game_id": "zzz",
+      "title": "로빈 · 카프카",
+      "category": "pickup",
+      "start_at": "2026-12-26T11:00:02+09:00",
+      "end_at": null,
+      "source_tier": 1,
+      "source_lang": "ko",
+      "source_name": "HoYoLAB API (ko-kr)",
+      "source_url": "https://www.hoyolab.com/article/47949351",
+      "subtitle": "〈젠레스 존 제로〉 성우진의 새해 인사말 - 카프카 편",
+      "rewards_hint": "",
+      "summary": "카프카 역 사문영 성우님의 새해 인사말 공개!〈젠레스 존 제로〉×〈붕괴: 스타레일〉 콜라보 진행 중! 로그인 시 S급 에이전트 「로빈」을 획득할 수 있습니다! 1월 1일부터 S급 에이전트 「카프카」가 한정 채널에 등장하며, 변조 획득 확률이 대폭 증가합니다!▼YouTube",
+      "is_recurring": false,
+      "is_estimated_end": false,
+      "is_rerun": false,
+      "is_prediction": false,
+      "prediction_note": "",
+      "confidence": "low",
+      "banner_url": ""
     },
     {
       "id": "azur-st-3611442",
@@ -3317,8 +3339,8 @@
           "tier": 1,
           "label": "한국어 구조화 API",
           "status": "success",
-          "items_found": 29,
-          "detail": "29건 탐지 (신규 29건 반영)"
+          "items_found": 30,
+          "detail": "30건 탐지 (신규 30건 반영)"
         },
         {
           "tier": 2,
@@ -3342,8 +3364,8 @@
           "detail": "상위 단계에서 충분한 한국어 일정 수집 완료"
         }
       ],
-      "total_items": 32,
-      "live_items": 29,
+      "total_items": 33,
+      "live_items": 30,
       "recurring_items": 3,
       "error": null
     },
