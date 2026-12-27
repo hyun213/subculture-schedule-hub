@@ -1,6 +1,6 @@
 {
   "schema_version": "1.1",
-  "generated_at": "2026-12-27T18:51:04.860057+09:00",
+  "generated_at": "2026-12-28T04:26:49.312972+09:00",
   "timezone": "Asia/Seoul (UTC+9)",
   "games": [
     {
@@ -110,28 +110,6 @@
   ],
   "items": [
     {
-      "id": "stream-past-ef-20",
-      "game_id": "endfield",
-      "title": "엔드필드 2.0 공개 미리보기 방송 (종료)",
-      "category": "livestream",
-      "start_at": "2026-11-21T20:00:00+09:00",
-      "end_at": "2026-11-21T21:00:00+09:00",
-      "source_tier": 0,
-      "source_lang": "ko",
-      "source_name": "공식 방송 이력",
-      "source_url": "https://endfield.gryphline.com/ko-kr/news",
-      "subtitle": "2026.11.21 진행 완료",
-      "rewards_hint": "1월 2.0 예고",
-      "summary": "",
-      "is_recurring": false,
-      "is_estimated_end": false,
-      "is_rerun": false,
-      "is_prediction": false,
-      "prediction_note": "",
-      "confidence": "high",
-      "banner_url": ""
-    },
-    {
       "id": "stream-past-gi-73",
       "game_id": "genshin",
       "title": "원신 7.3 특별 방송 (종료)",
@@ -176,7 +154,7 @@
       "banner_url": ""
     },
     {
-      "id": "nte-kr-6918950",
+      "id": "nte-kr-2663491",
       "game_id": "nte",
       "title": "1.6 버전 PC 클라이언트 사전 다운로드 오픈!",
       "category": "maintenance",
@@ -198,7 +176,7 @@
       "banner_url": ""
     },
     {
-      "id": "nte-kr-4781927",
+      "id": "nte-kr-4892412",
       "game_id": "nte",
       "title": "1.6 버전 「인형의 아름다운 소원」 업데이트 공지",
       "category": "maintenance",
@@ -234,72 +212,6 @@
       "rewards_hint": "",
       "summary": "게임 플레이 경험 설문에 이어 '게임 육성 및 버전 경험'에 대한 설문조사가 진행됩니다. 게임을 육성하며 느끼신 점과 현재 서비스 중인 버전에 대한 의견을 들려주시면, 더 나은 서비스를 제공하는 데 소중히 참고하겠습니다. 설문을 완료해 주신 성림자님께는 선물도 지급될 예정이니 많은 관심…",
       "is_recurring": false,
-      "is_estimated_end": false,
-      "is_rerun": false,
-      "is_prediction": false,
-      "prediction_note": "",
-      "confidence": "high",
-      "banner_url": ""
-    },
-    {
-      "id": "azur-weekly-20261221",
-      "game_id": "azur_promilia",
-      "title": "위기 토벌 키스톤 & 재앙의 잔영 주간 초기화",
-      "category": "weekly",
-      "start_at": "2026-12-21T04:00:00+09:00",
-      "end_at": "2026-12-28T03:59:00+09:00",
-      "source_tier": 0,
-      "source_lang": "recurring",
-      "source_name": "매주 월요일 초기화",
-      "source_url": "https://azurpromilia.nexon.com/news/event",
-      "subtitle": "",
-      "rewards_hint": "주간 재화·상점 교환",
-      "summary": "매주 월요일 리셋 전 위기 토벌 입장권 소진, 재앙의 잔영 및 주간 상점을 챙기세요.",
-      "is_recurring": true,
-      "is_estimated_end": false,
-      "is_rerun": false,
-      "is_prediction": false,
-      "prediction_note": "",
-      "confidence": "high",
-      "banner_url": ""
-    },
-    {
-      "id": "azur-ring-20261130",
-      "game_id": "azur_promilia",
-      "title": "차원의 유적: 변화의 고리 시즌 도전",
-      "category": "endgame",
-      "start_at": "2026-11-30T04:00:00+09:00",
-      "end_at": "2026-12-28T03:59:00+09:00",
-      "source_tier": 0,
-      "source_lang": "recurring",
-      "source_name": "시즌 주기 추정",
-      "source_url": "https://azurpromilia.nexon.com/news/event",
-      "subtitle": "",
-      "rewards_hint": "소환 재화·성장 자원",
-      "summary": "2개 파티로 보스를 공략하는 시즌제 고난도 전투 엔드 콘텐츠. 시즌 종료 전 보상을 수령하세요.",
-      "is_recurring": true,
-      "is_estimated_end": true,
-      "is_rerun": false,
-      "is_prediction": false,
-      "prediction_note": "",
-      "confidence": "medium",
-      "banner_url": ""
-    },
-    {
-      "id": "endfield-weekly-20261221",
-      "game_id": "endfield",
-      "title": "주간 작전 임무 & 웹 출석 보상",
-      "category": "weekly",
-      "start_at": "2026-12-21T04:00:00+09:00",
-      "end_at": "2026-12-28T03:59:00+09:00",
-      "source_tier": 0,
-      "source_lang": "recurring",
-      "source_name": "매주 월 04:00 초기화",
-      "source_url": "https://endfield.gryphline.com/ko-kr/news",
-      "subtitle": "",
-      "rewards_hint": "오로베릴·육성 자원",
-      "summary": "매주 월요일 초기화되는 주간 작전 목표와 웹 출석 체크 보상을 확인하세요.",
-      "is_recurring": true,
       "is_estimated_end": false,
       "is_rerun": false,
       "is_prediction": false,
@@ -528,6 +440,50 @@
       "banner_url": ""
     },
     {
+      "id": "azur-weekly-20261228",
+      "game_id": "azur_promilia",
+      "title": "위기 토벌 키스톤 & 재앙의 잔영 주간 초기화",
+      "category": "weekly",
+      "start_at": "2026-12-28T04:00:00+09:00",
+      "end_at": "2027-01-04T03:59:00+09:00",
+      "source_tier": 0,
+      "source_lang": "recurring",
+      "source_name": "매주 월요일 초기화",
+      "source_url": "https://azurpromilia.nexon.com/news/event",
+      "subtitle": "",
+      "rewards_hint": "주간 재화·상점 교환",
+      "summary": "매주 월요일 리셋 전 위기 토벌 입장권 소진, 재앙의 잔영 및 주간 상점을 챙기세요.",
+      "is_recurring": true,
+      "is_estimated_end": false,
+      "is_rerun": false,
+      "is_prediction": false,
+      "prediction_note": "",
+      "confidence": "high",
+      "banner_url": ""
+    },
+    {
+      "id": "endfield-weekly-20261228",
+      "game_id": "endfield",
+      "title": "주간 작전 임무 & 웹 출석 보상",
+      "category": "weekly",
+      "start_at": "2026-12-28T04:00:00+09:00",
+      "end_at": "2027-01-04T03:59:00+09:00",
+      "source_tier": 0,
+      "source_lang": "recurring",
+      "source_name": "매주 월 04:00 초기화",
+      "source_url": "https://endfield.gryphline.com/ko-kr/news",
+      "subtitle": "",
+      "rewards_hint": "오로베릴·육성 자원",
+      "summary": "매주 월요일 초기화되는 주간 작전 목표와 웹 출석 체크 보상을 확인하세요.",
+      "is_recurring": true,
+      "is_estimated_end": false,
+      "is_rerun": false,
+      "is_prediction": false,
+      "prediction_note": "",
+      "confidence": "high",
+      "banner_url": ""
+    },
+    {
       "id": "endfield-proto-20261207",
       "game_id": "endfield",
       "title": "프로토콜 공간: 위험한 재현 · 리허설 도전",
@@ -726,7 +682,7 @@
       "banner_url": "https://upload-os-bbs.hoyolab.com/upload/2026/12/11/905f5d548a17917aa6210de6439bfbd4_1730300950547090732.jpg"
     },
     {
-      "id": "azur-bn-303267",
+      "id": "azur-bn-711449",
       "game_id": "azur_promilia",
       "title": "치요",
       "category": "pickup",
@@ -748,7 +704,7 @@
       "banner_url": "https://dszw1qtcnsa5e.cloudfront.net/community/20261216/bdb8ba56-4eef-4b6c-bc6e-7f564d35710a/%EB%AF%B8%EB%82%98%EB%AA%A8%ED%86%A0%EC%B9%98%EC%9A%94%EA%B4%80%EC%B8%A1SDK.png"
     },
     {
-      "id": "azur-bn-555485",
+      "id": "azur-bn-999884",
       "game_id": "azur_promilia",
       "title": "테마 이벤트 · 칼날의 울림! 사냥의 성전!",
       "category": "event",
@@ -770,7 +726,7 @@
       "banner_url": "https://dszw1qtcnsa5e.cloudfront.net/community/20261217/7564370f-0f13-4599-a8a3-90ec8f38e0a9/%EC%9D%B8%EA%B2%8C%EC%9E%84SDK%EC%B9%BC%EB%82%A0%EC%9D%98%EC%9A%B8%EB%A6%BC.png"
     },
     {
-      "id": "azur-bn-523596",
+      "id": "azur-bn-733402",
       "game_id": "azur_promilia",
       "title": "이벤트 · 이슬의 선물",
       "category": "event",
@@ -792,7 +748,7 @@
       "banner_url": "https://dszw1qtcnsa5e.cloudfront.net/community/20261210/d326f90b-c2dd-4157-896a-50a37f5f8b26/SDK.png"
     },
     {
-      "id": "azur-bn-566384",
+      "id": "azur-bn-575292",
       "game_id": "azur_promilia",
       "title": "도산소옥 테마 이벤트 · 꽃으로 맺어진 인연",
       "category": "event",
@@ -814,7 +770,7 @@
       "banner_url": "https://dszw1qtcnsa5e.cloudfront.net/community/20261125/77c347c2-a531-43b7-8fbe-84beeda114d0/AP%EA%BD%83%EC%9C%BC%EB%A1%9C%EB%A7%BA%EC%96%B4%EC%A7%84%EC%9D%B8%EC%97%B0.png"
     },
     {
-      "id": "azur-bn-341983",
+      "id": "azur-bn-935481",
       "game_id": "azur_promilia",
       "title": "이벤트 · 성림자 여행기",
       "category": "event",
@@ -836,7 +792,7 @@
       "banner_url": "https://dszw1qtcnsa5e.cloudfront.net/community/20261125/a4263fa8-4c1f-432c-8a8a-8afec58d8772/AP%EC%84%B1%EB%A6%BC%EC%9E%90%EC%97%AC%ED%96%89%EA%B8%B0.png"
     },
     {
-      "id": "azur-bn-662670",
+      "id": "azur-bn-601657",
       "game_id": "azur_promilia",
       "title": "이벤트 · 리리카의 위대한 계획",
       "category": "event",
@@ -858,7 +814,7 @@
       "banner_url": "https://dszw1qtcnsa5e.cloudfront.net/community/20261223/ddebebff-462d-477d-8117-1a3c0f57b15c/%EC%9D%B8%EA%B2%8C%EC%9E%84SDK1230x544.png"
     },
     {
-      "id": "azur-bn-192896",
+      "id": "azur-bn-824304",
       "game_id": "azur_promilia",
       "title": "이벤트 · 심연",
       "category": "event",
@@ -1122,7 +1078,7 @@
       "banner_url": ""
     },
     {
-      "id": "nte-pickup-772382",
+      "id": "nte-pickup-657064",
       "game_id": "nte",
       "title": "니샤",
       "category": "pickup",
@@ -1144,7 +1100,7 @@
       "banner_url": ""
     },
     {
-      "id": "nte-pickup-940391",
+      "id": "nte-pickup-455920",
       "game_id": "nte",
       "title": "일로이",
       "category": "pickup",
@@ -1452,7 +1408,7 @@
       "banner_url": "https://hw-media-cdn-mingchao.kurogame.com/object/1797782400000/u6rigcnswlmdao0trc-1797850212074.jpg"
     },
     {
-      "id": "nte-kr-5893433",
+      "id": "nte-kr-1331214",
       "game_id": "nte",
       "title": "이환 1.6 버전 창작 작품 공모전 오픈! 참여 시 $1,000 및 환석 6,480개 획득 기회 제공!",
       "category": "event",
@@ -1471,6 +1427,28 @@
       "is_prediction": false,
       "prediction_note": "",
       "confidence": "high",
+      "banner_url": ""
+    },
+    {
+      "id": "azur-ring-20261228",
+      "game_id": "azur_promilia",
+      "title": "차원의 유적: 변화의 고리 시즌 도전",
+      "category": "endgame",
+      "start_at": "2026-12-28T04:00:00+09:00",
+      "end_at": "2027-01-25T03:59:00+09:00",
+      "source_tier": 0,
+      "source_lang": "recurring",
+      "source_name": "시즌 주기 추정",
+      "source_url": "https://azurpromilia.nexon.com/news/event",
+      "subtitle": "",
+      "rewards_hint": "소환 재화·성장 자원",
+      "summary": "2개 파티로 보스를 공략하는 시즌제 고난도 전투 엔드 콘텐츠. 시즌 종료 전 보상을 수령하세요.",
+      "is_recurring": true,
+      "is_estimated_end": true,
+      "is_rerun": false,
+      "is_prediction": false,
+      "prediction_note": "",
+      "confidence": "medium",
       "banner_url": ""
     },
     {
@@ -2090,7 +2068,7 @@
       "banner_url": "https://web-static.hg-cdn.com/upload/image/20261123/8ace49831c12c9d3675391f8fb99e305.png"
     },
     {
-      "id": "azur-bn-622024",
+      "id": "azur-bn-173990",
       "game_id": "azur_promilia",
       "title": "이벤트 · 새싹의 여정",
       "category": "event",
@@ -2112,7 +2090,7 @@
       "banner_url": "https://dszw1qtcnsa5e.cloudfront.net/community/20261125/87e2ebf4-58c7-46fe-a940-7c799946e0eb/AP%EC%83%88%EC%8B%B9%EC%9D%98%EC%97%AC%EC%A0%95.png"
     },
     {
-      "id": "azur-bn-720504",
+      "id": "azur-bn-105603",
       "game_id": "azur_promilia",
       "title": "이벤트 · 별빛의 도약",
       "category": "event",
@@ -2134,7 +2112,7 @@
       "banner_url": "https://dszw1qtcnsa5e.cloudfront.net/community/20261125/6ab0070d-96fa-4aed-8106-e954076babaf/AP%EB%B3%84%EC%9D%98%EB%8F%84%EC%95%BD.png"
     },
     {
-      "id": "azur-bn-666623",
+      "id": "azur-bn-803633",
       "game_id": "azur_promilia",
       "title": "이벤트 · 별의 기록 서막",
       "category": "event",
@@ -2640,7 +2618,7 @@
       "banner_url": "https://web-static.hg-cdn.com/upload/image/20261217/7cd22c9b3ecbc2fb98f3a4f14792426a.png"
     },
     {
-      "id": "azur-bn-902883",
+      "id": "azur-bn-125832",
       "game_id": "azur_promilia",
       "title": "아주르 프로밀리아 카카오톡 이모티콘 프로모션",
       "category": "notice",
@@ -3289,9 +3267,9 @@
         {
           "tier": 3,
           "label": "공식 공지 API 본문 파싱",
-          "status": "failed",
+          "status": "empty",
           "items_found": 0,
-          "detail": "Failed to fetch https://media-cdn-mingchao.kurogame.com/akiwebsite/website2.0/json/G152/zh/ArticleMenu.json: <urlopen error _ssl.c:1001: The handshake operation timed out>"
+          "detail": "유효한 일정 항목 없음"
         },
         {
           "tier": 4,
@@ -3399,8 +3377,8 @@
           "tier": 1,
           "label": "한국어 구조화 API",
           "status": "success",
-          "items_found": 18,
-          "detail": "18건 탐지 (신규 17건 반영)"
+          "items_found": 17,
+          "detail": "17건 탐지 (신규 17건 반영)"
         },
         {
           "tier": 2,
