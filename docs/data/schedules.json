@@ -1,6 +1,6 @@
 {
   "schema_version": "1.1",
-  "generated_at": "2026-12-30T06:45:00.494621+09:00",
+  "generated_at": "2026-12-30T19:21:25.051310+09:00",
   "timezone": "Asia/Seoul (UTC+9)",
   "games": [
     {
@@ -594,7 +594,7 @@
       "banner_url": ""
     },
     {
-      "id": "azur-bn-422309",
+      "id": "azur-bn-637015",
       "game_id": "azur_promilia",
       "title": "치요",
       "category": "pickup",
@@ -616,7 +616,7 @@
       "banner_url": "https://dszw1qtcnsa5e.cloudfront.net/community/20261216/bdb8ba56-4eef-4b6c-bc6e-7f564d35710a/%EB%AF%B8%EB%82%98%EB%AA%A8%ED%86%A0%EC%B9%98%EC%9A%94%EA%B4%80%EC%B8%A1SDK.png"
     },
     {
-      "id": "azur-bn-62017",
+      "id": "azur-bn-6477",
       "game_id": "azur_promilia",
       "title": "테마 이벤트 · 칼날의 울림! 사냥의 성전!",
       "category": "event",
@@ -638,7 +638,7 @@
       "banner_url": "https://dszw1qtcnsa5e.cloudfront.net/community/20261217/7564370f-0f13-4599-a8a3-90ec8f38e0a9/%EC%9D%B8%EA%B2%8C%EC%9E%84SDK%EC%B9%BC%EB%82%A0%EC%9D%98%EC%9A%B8%EB%A6%BC.png"
     },
     {
-      "id": "azur-bn-50751",
+      "id": "azur-bn-923605",
       "game_id": "azur_promilia",
       "title": "이벤트 · 이슬의 선물",
       "category": "event",
@@ -660,7 +660,7 @@
       "banner_url": "https://dszw1qtcnsa5e.cloudfront.net/community/20261210/d326f90b-c2dd-4157-896a-50a37f5f8b26/SDK.png"
     },
     {
-      "id": "azur-bn-662862",
+      "id": "azur-bn-660372",
       "game_id": "azur_promilia",
       "title": "도산소옥 테마 이벤트 · 꽃으로 맺어진 인연",
       "category": "event",
@@ -682,7 +682,7 @@
       "banner_url": "https://dszw1qtcnsa5e.cloudfront.net/community/20261125/77c347c2-a531-43b7-8fbe-84beeda114d0/AP%EA%BD%83%EC%9C%BC%EB%A1%9C%EB%A7%BA%EC%96%B4%EC%A7%84%EC%9D%B8%EC%97%B0.png"
     },
     {
-      "id": "azur-bn-123668",
+      "id": "azur-bn-1940",
       "game_id": "azur_promilia",
       "title": "이벤트 · 성림자 여행기",
       "category": "event",
@@ -704,7 +704,7 @@
       "banner_url": "https://dszw1qtcnsa5e.cloudfront.net/community/20261125/a4263fa8-4c1f-432c-8a8a-8afec58d8772/AP%EC%84%B1%EB%A6%BC%EC%9E%90%EC%97%AC%ED%96%89%EA%B8%B0.png"
     },
     {
-      "id": "azur-bn-789513",
+      "id": "azur-bn-561708",
       "game_id": "azur_promilia",
       "title": "이벤트 · 리리카의 위대한 계획",
       "category": "event",
@@ -726,7 +726,7 @@
       "banner_url": "https://dszw1qtcnsa5e.cloudfront.net/community/20261223/ddebebff-462d-477d-8117-1a3c0f57b15c/%EC%9D%B8%EA%B2%8C%EC%9E%84SDK1230x544.png"
     },
     {
-      "id": "azur-bn-145948",
+      "id": "azur-bn-261477",
       "game_id": "azur_promilia",
       "title": "이벤트 · 심연",
       "category": "event",
@@ -834,6 +834,50 @@
       "prediction_note": "",
       "confidence": "medium",
       "banner_url": ""
+    },
+    {
+      "id": "zzz-hl-47989280",
+      "game_id": "zzz",
+      "title": "「찰칵! 핫이슈를 찾아서!」 이벤트 설명",
+      "category": "event",
+      "start_at": "2027-01-01T11:00:00+09:00",
+      "end_at": "2027-01-12T04:59:00+09:00",
+      "source_tier": 1,
+      "source_lang": "ko",
+      "source_name": "HoYoLAB API (ko-kr)",
+      "source_url": "https://www.hoyolab.com/article/47989280",
+      "subtitle": "",
+      "rewards_hint": "폴리크롬, 변조 티켓, 티켓",
+      "summary": "[이벤트 기간] 2027/01/01 11:00(KST) ~ 2027/01/12 04:59(KST) [참여 조건] 로프넷 Lv.≥20 및 메인 스토리 제1장·막간 완료 후 참여 가능 [콘텐츠 설명] • 이벤트 기간 동안 선행 의뢰를 완료하면 6단지에서 실라를 만나 새로운 전투 이벤트에 참…",
+      "is_recurring": false,
+      "is_estimated_end": false,
+      "is_rerun": false,
+      "is_prediction": false,
+      "prediction_note": "",
+      "confidence": "high",
+      "banner_url": "https://upload-os-bbs.hoyolab.com/upload/2026/12/29/0/e2cb8fbc425e06161cc66e801e6cdb9b_7329019031317052464.jpeg"
+    },
+    {
+      "id": "zzz-hl-47989186",
+      "game_id": "zzz",
+      "title": "「서프라이즈 배송 중」 이벤트 설명",
+      "category": "event",
+      "start_at": "2027-01-01T11:00:00+09:00",
+      "end_at": "2027-01-12T04:59:00+09:00",
+      "source_tier": 1,
+      "source_lang": "ko",
+      "source_name": "HoYoLAB API (ko-kr)",
+      "source_url": "https://www.hoyolab.com/article/47989186",
+      "subtitle": "",
+      "rewards_hint": "폴리크롬",
+      "summary": "[이벤트 기간] 2027/01/01 11:00(KST) ~ 2027/01/12 04:59(KST) [참여 조건] 로프넷 Lv.≥5, 메인 스토리 프롤로그 「토끼와 로프」 완료 및 「이벤트」 기능 해제 후 참여 가능 [이벤트 설명] • 이벤트 기간 동안 누적 7일 로그인 시 [폴리크롬]x…",
+      "is_recurring": false,
+      "is_estimated_end": false,
+      "is_rerun": false,
+      "is_prediction": false,
+      "prediction_note": "",
+      "confidence": "high",
+      "banner_url": "https://upload-os-bbs.hoyolab.com/upload/2026/12/29/0/9b3f9a56acdc61c7835d1ed4aa0f6b5f_8342441900831766941.jpeg"
     },
     {
       "id": "zzz-hl-47893246",
@@ -1012,7 +1056,7 @@
       "banner_url": ""
     },
     {
-      "id": "nte-pickup-518920",
+      "id": "nte-pickup-500596",
       "game_id": "nte",
       "title": "니샤",
       "category": "pickup",
@@ -1034,7 +1078,7 @@
       "banner_url": ""
     },
     {
-      "id": "nte-pickup-50701",
+      "id": "nte-pickup-675574",
       "game_id": "nte",
       "title": "일로이",
       "category": "pickup",
@@ -1298,6 +1342,28 @@
       "banner_url": ""
     },
     {
+      "id": "zzz-hl-47989076",
+      "game_id": "zzz",
+      "title": "카프카",
+      "category": "pickup",
+      "start_at": "2027-01-01T13:00:00+09:00",
+      "end_at": "2027-01-21T15:59:00+09:00",
+      "source_tier": 1,
+      "source_lang": "ko",
+      "source_name": "HoYoLAB API (ko-kr)",
+      "source_url": "https://www.hoyolab.com/article/47989076",
+      "subtitle": "3.4 버전 기간 한정 채널(하반기)",
+      "rewards_hint": "",
+      "summary": "To. 로프꾼 이번 에이전트 및 W-엔진 변조 이벤트는 다음과 같은 내용을 포함합니다: 「종막을 향한 야상곡」 변조 이벤트 이벤트 기간: 2027/01/01 13:00(KST) ~ 2027/01/21 15:59(KST) 이벤트 기간 동안 한정 S급 에이전트 [카프카(전기·이상)]의 변조…",
+      "is_recurring": false,
+      "is_estimated_end": false,
+      "is_rerun": false,
+      "is_prediction": false,
+      "prediction_note": "",
+      "confidence": "high",
+      "banner_url": "https://upload-os-bbs.hoyolab.com/upload/2026/12/29/0/709c1824d122053d066ea10afff90350_6808790616039690909.jpeg"
+    },
+    {
       "id": "zzz-hl-47971839",
       "game_id": "zzz",
       "title": "「거미가 남긴 악장」 W-엔진 프리뷰 영상",
@@ -1364,7 +1430,7 @@
       "banner_url": "https://hw-media-cdn-mingchao.kurogame.com/object/1797782400000/u6rigcnswlmdao0trc-1797850212074.jpg"
     },
     {
-      "id": "nte-kr-6172283",
+      "id": "nte-kr-7496460",
       "game_id": "nte",
       "title": "이환 1.6 버전 창작 작품 공모전 오픈! 참여 시 $1,000 및 환석 6,480개 획득 기회 제공!",
       "category": "event",
@@ -1538,28 +1604,6 @@
       "prediction_note": "",
       "confidence": "high",
       "banner_url": "https://upload-os-bbs.hoyolab.com/upload/2026/12/14/cb441201fc86c21155a61fd987c6265f_2471323892816015427.jpg"
-    },
-    {
-      "id": "genshin-hl-47788142",
-      "game_id": "genshin",
-      "title": "「그녀가 사랑한 세상」 기간 내 마신 임무 완료 시 추가로 원석, 캐릭터 돌파 소재 등 보상 획득",
-      "category": "event",
-      "start_at": "2026-12-14T13:00:05+09:00",
-      "end_at": "2027-01-26T15:59:00+09:00",
-      "source_tier": 1,
-      "source_lang": "ko",
-      "source_name": "HoYoLAB API (ko-kr)",
-      "source_url": "https://www.hoyolab.com/article/47788142",
-      "subtitle": "",
-      "rewards_hint": "원석",
-      "summary": "버전 업데이트 후, 신규 마신 임무 제7장 제7막 및 제8막이 영구 개방됩니다. 해당 마신 임무는 선행 조건을 달성하면 해금할 수 있습니다. 지정된 기간 내에 상응하는 마신 임무를 완료하면 원석, 캐릭터 돌파 소재, 캐릭터 육성 소재, 스네즈나야 지역 특산물 등 보상을 획득할 수 있습니…",
-      "is_recurring": false,
-      "is_estimated_end": false,
-      "is_rerun": false,
-      "is_prediction": false,
-      "prediction_note": "",
-      "confidence": "high",
-      "banner_url": "https://upload-os-bbs.hoyolab.com/upload/2026/12/10/180b1c797a5fd42aa9ad7185ba1fc4bd_3931877120877743033.jpg"
     },
     {
       "id": "intel-gi-73-p2-rerun",
@@ -1870,6 +1914,28 @@
       "banner_url": "https://upload-os-bbs.hoyolab.com/upload/2026/12/01/0/01888632203601fe3cba4c6e61e176c6_8478028345330003609.png"
     },
     {
+      "id": "zzz-hl-47988451",
+      "game_id": "zzz",
+      "title": "〈젠레스 존 제로〉 성우진의 새해 인사말 - 리나 편",
+      "category": "event",
+      "start_at": "2026-12-30T11:00:05+09:00",
+      "end_at": "2027-03-05T23:59:00+09:00",
+      "source_tier": 1,
+      "source_lang": "ko",
+      "source_name": "HoYoLAB API (ko-kr)",
+      "source_url": "https://www.hoyolab.com/article/47988451",
+      "subtitle": "",
+      "rewards_hint": "",
+      "summary": "리나 역 이은조 성우님의 새해 인사말 공개! 3.4 버전 업데이트 후 ~ 3.5 버전 종료 전까지 로그인 시 한정 S급 콜라보 에이전트 「로빈」을 무료로 획득할 수 있습니다! ▼YouTube",
+      "is_recurring": false,
+      "is_estimated_end": false,
+      "is_rerun": false,
+      "is_prediction": false,
+      "prediction_note": "",
+      "confidence": "high",
+      "banner_url": ""
+    },
+    {
       "id": "zzz-hl-47978681",
       "game_id": "zzz",
       "title": "〈젠레스 존 제로〉 성우진의 새해 인사말 - 록시 편",
@@ -2002,7 +2068,7 @@
       "banner_url": "https://upload-os-bbs.hoyolab.com/upload/2026/11/17/2324a3ae63e7bcff879ae9f71f7786da_136971912317521045.jpg"
     },
     {
-      "id": "azur-bn-158215",
+      "id": "azur-bn-792005",
       "game_id": "azur_promilia",
       "title": "이벤트 · 새싹의 여정",
       "category": "event",
@@ -2024,7 +2090,7 @@
       "banner_url": "https://dszw1qtcnsa5e.cloudfront.net/community/20261125/87e2ebf4-58c7-46fe-a940-7c799946e0eb/AP%EC%83%88%EC%8B%B9%EC%9D%98%EC%97%AC%EC%A0%95.png"
     },
     {
-      "id": "azur-bn-241515",
+      "id": "azur-bn-300470",
       "game_id": "azur_promilia",
       "title": "이벤트 · 별빛의 도약",
       "category": "event",
@@ -2046,7 +2112,7 @@
       "banner_url": "https://dszw1qtcnsa5e.cloudfront.net/community/20261125/6ab0070d-96fa-4aed-8106-e954076babaf/AP%EB%B3%84%EC%9D%98%EB%8F%84%EC%95%BD.png"
     },
     {
-      "id": "azur-bn-797579",
+      "id": "azur-bn-894279",
       "game_id": "azur_promilia",
       "title": "이벤트 · 별의 기록 서막",
       "category": "event",
@@ -2310,50 +2376,6 @@
       "banner_url": "https://upload-os-bbs.hoyolab.com/upload/2026/12/11/0/4dff248e741b13dfdbd90b7c9b25c0ec_1028219446041839301.jpeg"
     },
     {
-      "id": "genshin-hl-47788141",
-      "game_id": "genshin",
-      "title": "「궁정 하녀의 수양」 월드 임무 안내",
-      "category": "event",
-      "start_at": "2026-12-14T13:00:05+09:00",
-      "end_at": null,
-      "source_tier": 1,
-      "source_lang": "ko",
-      "source_name": "HoYoLAB API (ko-kr)",
-      "source_url": "https://www.hoyolab.com/article/47788141",
-      "subtitle": "",
-      "rewards_hint": "",
-      "summary": "상응하는 모험 등급을 달성하고 선행 조건을 달성하면 월드 임무 「궁정 하녀의 수양」이 자동으로 수락됩니다. 「궁정 하녀의 수양」을 완료하면 특수 임무 보상 「다니카가 받은 작은 선물」과 레시피 「베리슈트루델」을 획득할 수 있습니다. ※ 「다니카가 받은 작은 선물」을 사용하면 다니카의 머…",
-      "is_recurring": false,
-      "is_estimated_end": false,
-      "is_rerun": false,
-      "is_prediction": false,
-      "prediction_note": "",
-      "confidence": "low",
-      "banner_url": "https://upload-os-bbs.hoyolab.com/upload/2026/12/10/d633bfd3a940b376d53e635f30146d8a_2096807431360903432.jpg"
-    },
-    {
-      "id": "genshin-hl-47788213",
-      "game_id": "genshin",
-      "title": "「그녀가 사랑한 세상」 7.3 버전 이벤트 알림 제1회",
-      "category": "event",
-      "start_at": "2026-12-14T13:10:07+09:00",
-      "end_at": null,
-      "source_tier": 1,
-      "source_lang": "ko",
-      "source_name": "HoYoLAB API (ko-kr)",
-      "source_url": "https://www.hoyolab.com/article/47788213",
-      "subtitle": "",
-      "rewards_hint": "",
-      "summary": "여행자, 안녕~ 7.3 버전 「그녀가 사랑한 세상」이 곧 출시될 예정이야. 신규 버전의 혜택과 이벤트 소식을 함께 확인해 보자! * 자세한 내용은 7.3 버전 공지를 참고해 주시기 바랍니다.",
-      "is_recurring": false,
-      "is_estimated_end": false,
-      "is_rerun": false,
-      "is_prediction": false,
-      "prediction_note": "",
-      "confidence": "low",
-      "banner_url": "https://upload-os-bbs.hoyolab.com/upload/2026/12/14/0/f21fd7f12f734331bde0b6dc5a5b11b5_5874056514225698559.jpeg"
-    },
-    {
       "id": "ef-ko-kr-0733",
       "game_id": "endfield",
       "title": "로시",
@@ -2486,7 +2508,7 @@
       "banner_url": "https://web-static.hg-cdn.com/upload/image/20261217/c2e5a9076a5e123f76e81561f42f09d6.png"
     },
     {
-      "id": "azur-bn-721147",
+      "id": "azur-bn-774068",
       "game_id": "azur_promilia",
       "title": "아주르 프로밀리아 카카오톡 이모티콘 프로모션",
       "category": "notice",
@@ -2618,7 +2640,7 @@
       "banner_url": ""
     },
     {
-      "id": "ananta-726583",
+      "id": "ananta-182685",
       "game_id": "ananta",
       "title": "〈무한대〉 공식 웹사이트 | 2027년 1월 15일 글로벌 정식 출시 확정",
       "category": "notice",
@@ -2682,6 +2704,94 @@
       "prediction_note": "",
       "confidence": "low",
       "banner_url": "https://upload-os-bbs.hoyolab.com/upload/2026/12/29/248e3c97a5eab46c32c4d365524e3c5e_1873994118039631989.jpg"
+    },
+    {
+      "id": "zzz-hl-47989475",
+      "game_id": "zzz",
+      "title": "[보상 이벤트] 이벤트에 참여하고 오리지널 마스터 테이프x10 획득하기!",
+      "category": "event",
+      "start_at": "2026-12-30T14:03:59+09:00",
+      "end_at": null,
+      "source_tier": 1,
+      "source_lang": "ko",
+      "source_name": "HoYoLAB API (ko-kr)",
+      "source_url": "https://www.hoyolab.com/article/47989475",
+      "subtitle": "",
+      "rewards_hint": "변조 티켓, 리딤",
+      "summary": "로프꾼님, 〈젠레스 존 제로〉 3.5 버전 특별 방송이 12월 30일 20:30(KST)에 시작됩니다! 이번 특별 방송에서는 신규 버전 게임 콘텐츠와 새로운 내용, 리딤코드 등 보상을 드롭합니다! 시작 시간: 12월 30일 20:30(KST) 라이브 스트리밍 채널: YouTube: ht…",
+      "is_recurring": false,
+      "is_estimated_end": false,
+      "is_rerun": false,
+      "is_prediction": false,
+      "prediction_note": "",
+      "confidence": "low",
+      "banner_url": "https://upload-os-bbs.hoyolab.com/upload/2026/12/29/1c27b0fd925ceb3d322eb77352135e36_935856627596911411.jpg"
+    },
+    {
+      "id": "azur-bn-740867",
+      "game_id": "azur_promilia",
+      "title": "12/30 개발자의 편지",
+      "category": "event",
+      "start_at": "2026-12-30T16:00:00+09:00",
+      "end_at": null,
+      "source_tier": 1,
+      "source_lang": "ko",
+      "source_name": "Nexon Community Banners API",
+      "source_url": "https://azurpromilia.nexon.com/news/notice/3615230",
+      "subtitle": "",
+      "rewards_hint": "",
+      "summary": "",
+      "is_recurring": false,
+      "is_estimated_end": false,
+      "is_rerun": false,
+      "is_prediction": false,
+      "prediction_note": "",
+      "confidence": "medium",
+      "banner_url": "https://dszw1qtcnsa5e.cloudfront.net/community/20261230/2ac6e99a-3cad-4188-85f8-b7f22b86dedb/SDK%EB%B0%B0%EB%84%881230x5442.png"
+    },
+    {
+      "id": "genshin-hl-47991615",
+      "game_id": "genshin",
+      "title": "「바람의 노래와 꽃의 이름」 이벤트 소개——이벤트 참여 시 한정 무기 획득 가능!",
+      "category": "pickup",
+      "start_at": "2026-12-30T19:10:07+09:00",
+      "end_at": null,
+      "source_tier": 1,
+      "source_lang": "ko",
+      "source_name": "HoYoLAB API (ko-kr)",
+      "source_url": "https://www.hoyolab.com/article/47991615",
+      "subtitle": "",
+      "rewards_hint": "원석",
+      "summary": "여행자님, 안녕하세요! 오랜 친구가 나타 축제 초대장을 보내왔습니다. 함께 열어 볼까요?「바람의 노래와 꽃의 이름」 이벤트는 2026/12/31 11:00에 오픈됩니다. 콘텐츠별 도전 목표를 달성하면 이벤트 전용 무기 「양손검·라이언의 열정」을 획득할 수 있고, 원석, 지식의 왕관 등의…",
+      "is_recurring": false,
+      "is_estimated_end": false,
+      "is_rerun": false,
+      "is_prediction": false,
+      "prediction_note": "",
+      "confidence": "low",
+      "banner_url": "https://upload-os-bbs.hoyolab.com/upload/2026/12/29/0613d259b92d89449b874bfd9b6d8296_5243371967519922240.jpg"
+    },
+    {
+      "id": "azur-st-3615230",
+      "game_id": "azur_promilia",
+      "title": "12/30(수) 아주르 프로밀리아 개발팀의 편지",
+      "category": "event",
+      "start_at": null,
+      "end_at": null,
+      "source_tier": 1,
+      "source_lang": "ko",
+      "source_name": "Nexon Sticky News API",
+      "source_url": "https://azurpromilia.nexon.com/news/notice/3615230",
+      "subtitle": "",
+      "rewards_hint": "",
+      "summary": "안녕하세요, 성림자 여러분. 아주르 프로밀리아 출시 이후 응원해 주시고 함께해 주셔서 감사합니다. 지난번 「개발팀의 편지」에서는 출시 이후 보내 주신 피드백과 의견, 그리고 앞으로의 개선 방향을 말씀드렸습니다. 그 후로도 개발팀은 여러분의 플레이 경험을 꾸준히 살피며, 관심을 가져 주신…",
+      "is_recurring": false,
+      "is_estimated_end": false,
+      "is_rerun": false,
+      "is_prediction": false,
+      "prediction_note": "",
+      "confidence": "medium",
+      "banner_url": ""
     },
     {
       "id": "azur-st-3611442",
@@ -3146,8 +3256,8 @@
           "tier": 1,
           "label": "한국어 구조화 API",
           "status": "success",
-          "items_found": 17,
-          "detail": "17건 탐지 (신규 17건 반영)"
+          "items_found": 15,
+          "detail": "15건 탐지 (신규 15건 반영)"
         },
         {
           "tier": 2,
@@ -3171,8 +3281,8 @@
           "detail": "상위 단계에서 충분한 한국어 일정 수집 완료"
         }
       ],
-      "total_items": 20,
-      "live_items": 17,
+      "total_items": 18,
+      "live_items": 15,
       "recurring_items": 3,
       "error": null
     },
@@ -3229,8 +3339,8 @@
           "tier": 1,
           "label": "한국어 구조화 API",
           "status": "success",
-          "items_found": 31,
-          "detail": "31건 탐지 (신규 31건 반영)"
+          "items_found": 36,
+          "detail": "36건 탐지 (신규 36건 반영)"
         },
         {
           "tier": 2,
@@ -3254,8 +3364,8 @@
           "detail": "상위 단계에서 충분한 한국어 일정 수집 완료"
         }
       ],
-      "total_items": 34,
-      "live_items": 31,
+      "total_items": 39,
+      "live_items": 36,
       "recurring_items": 3,
       "error": null
     },
@@ -3311,8 +3421,8 @@
           "tier": 1,
           "label": "한국어 구조화 API",
           "status": "success",
-          "items_found": 16,
-          "detail": "16건 탐지 (신규 16건 반영)"
+          "items_found": 18,
+          "detail": "18건 탐지 (신규 18건 반영)"
         },
         {
           "tier": 2,
@@ -3336,8 +3446,8 @@
           "detail": "상위 단계에서 충분한 한국어 일정 수집 완료"
         }
       ],
-      "total_items": 18,
-      "live_items": 16,
+      "total_items": 20,
+      "live_items": 18,
       "recurring_items": 2,
       "error": null
     },
