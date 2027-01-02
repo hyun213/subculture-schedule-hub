@@ -1,6 +1,6 @@
 {
   "schema_version": "1.1",
-  "generated_at": "2027-01-02T06:35:50.180020+09:00",
+  "generated_at": "2027-01-02T18:55:51.882486+09:00",
   "timezone": "Asia/Seoul (UTC+9)",
   "games": [
     {
@@ -152,28 +152,6 @@
       "prediction_note": "",
       "confidence": "high",
       "banner_url": ""
-    },
-    {
-      "id": "genshin-hl-47832778",
-      "game_id": "genshin",
-      "title": "〈원신〉 7.3 버전 Discord Quest",
-      "category": "event",
-      "start_at": "2026-12-16T13:00:00+09:00",
-      "end_at": "2026-12-31T00:59:00+09:00",
-      "source_tier": 1,
-      "source_lang": "ko",
-      "source_name": "HoYoLAB API (ko-kr)",
-      "source_url": "https://www.hoyolab.com/article/47832778",
-      "subtitle": "",
-      "rewards_hint": "원석",
-      "summary": "To. 여행자 〈원신〉 7.3 버전 「그녀가 사랑한 세상」이 오픈되었습니다. 이에 발맞춰 Discord Quest 이벤트도 시작되었으니, 이벤트에 참여해서 임무를 수행해 보세요! 참여한 분들께는 원석 등 기간 한정 보상을 획득할 수 있는 기회가 주어진답니다~ 이벤트 기간: 2026년 1…",
-      "is_recurring": false,
-      "is_estimated_end": false,
-      "is_rerun": false,
-      "is_prediction": false,
-      "prediction_note": "",
-      "confidence": "high",
-      "banner_url": "https://upload-os-bbs.hoyolab.com/upload/2026/12/16/0/9c6bbf4c07677a670e1e031995812aa3_619428655348111613.jpeg"
     },
     {
       "id": "stream-zzz-35",
@@ -528,7 +506,7 @@
       "banner_url": ""
     },
     {
-      "id": "azur-bn-734136",
+      "id": "azur-bn-736104",
       "game_id": "azur_promilia",
       "title": "치요",
       "category": "pickup",
@@ -550,7 +528,7 @@
       "banner_url": "https://dszw1qtcnsa5e.cloudfront.net/community/20261216/bdb8ba56-4eef-4b6c-bc6e-7f564d35710a/%EB%AF%B8%EB%82%98%EB%AA%A8%ED%86%A0%EC%B9%98%EC%9A%94%EA%B4%80%EC%B8%A1SDK.png"
     },
     {
-      "id": "azur-bn-859864",
+      "id": "azur-bn-385431",
       "game_id": "azur_promilia",
       "title": "테마 이벤트 · 칼날의 울림! 사냥의 성전!",
       "category": "event",
@@ -572,7 +550,7 @@
       "banner_url": "https://dszw1qtcnsa5e.cloudfront.net/community/20261217/7564370f-0f13-4599-a8a3-90ec8f38e0a9/%EC%9D%B8%EA%B2%8C%EC%9E%84SDK%EC%B9%BC%EB%82%A0%EC%9D%98%EC%9A%B8%EB%A6%BC.png"
     },
     {
-      "id": "azur-bn-885227",
+      "id": "azur-bn-575990",
       "game_id": "azur_promilia",
       "title": "도산소옥 테마 이벤트 · 꽃으로 맺어진 인연",
       "category": "event",
@@ -594,7 +572,7 @@
       "banner_url": "https://dszw1qtcnsa5e.cloudfront.net/community/20261125/77c347c2-a531-43b7-8fbe-84beeda114d0/AP%EA%BD%83%EC%9C%BC%EB%A1%9C%EB%A7%BA%EC%96%B4%EC%A7%84%EC%9D%B8%EC%97%B0.png"
     },
     {
-      "id": "azur-bn-59731",
+      "id": "azur-bn-600308",
       "game_id": "azur_promilia",
       "title": "이벤트 · 성림자 여행기",
       "category": "event",
@@ -616,7 +594,7 @@
       "banner_url": "https://dszw1qtcnsa5e.cloudfront.net/community/20261125/a4263fa8-4c1f-432c-8a8a-8afec58d8772/AP%EC%84%B1%EB%A6%BC%EC%9E%90%EC%97%AC%ED%96%89%EA%B8%B0.png"
     },
     {
-      "id": "azur-bn-130948",
+      "id": "azur-bn-174635",
       "game_id": "azur_promilia",
       "title": "이벤트 · 리리카의 위대한 계획",
       "category": "event",
@@ -638,7 +616,7 @@
       "banner_url": "https://dszw1qtcnsa5e.cloudfront.net/community/20261223/ddebebff-462d-477d-8117-1a3c0f57b15c/%EC%9D%B8%EA%B2%8C%EC%9E%84SDK1230x544.png"
     },
     {
-      "id": "azur-bn-378062",
+      "id": "azur-bn-916188",
       "game_id": "azur_promilia",
       "title": "이벤트 · 심연",
       "category": "event",
@@ -968,7 +946,7 @@
       "banner_url": ""
     },
     {
-      "id": "nte-pickup-422646",
+      "id": "nte-pickup-217597",
       "game_id": "nte",
       "title": "니샤",
       "category": "pickup",
@@ -990,7 +968,7 @@
       "banner_url": ""
     },
     {
-      "id": "nte-pickup-762563",
+      "id": "nte-pickup-901511",
       "game_id": "nte",
       "title": "일로이",
       "category": "pickup",
@@ -1386,7 +1364,7 @@
       "banner_url": "https://hw-media-cdn-mingchao.kurogame.com/object/1797782400000/u6rigcnswlmdao0trc-1797850212074.jpg"
     },
     {
-      "id": "nte-kr-3911711",
+      "id": "nte-kr-1672721",
       "game_id": "nte",
       "title": "이환 1.6 버전 창작 작품 공모전 오픈! 참여 시 $1,000 및 환석 6,480개 획득 기회 제공!",
       "category": "event",
@@ -1588,7 +1566,7 @@
       "game_id": "azur_promilia",
       "title": "(추가)(수정) 27/1/5(화) 업데이트 서버 점검 안내 (09:00~15:00)",
       "category": "maintenance",
-      "start_at": "2027-01-02T06:35:50.180020+09:00",
+      "start_at": "2027-01-02T18:55:51.882486+09:00",
       "end_at": "2027-01-26T23:59:00+09:00",
       "source_tier": 1,
       "source_lang": "ko",
@@ -1606,7 +1584,7 @@
       "banner_url": ""
     },
     {
-      "id": "azur-bn-985858",
+      "id": "azur-bn-179724",
       "game_id": "azur_promilia",
       "title": "1.1 버전 업데이트 점검 안내",
       "category": "maintenance",
@@ -1936,6 +1914,28 @@
       "banner_url": "https://upload-os-bbs.hoyolab.com/upload/2026/12/01/0/01888632203601fe3cba4c6e61e176c6_8478028345330003609.png"
     },
     {
+      "id": "zzz-hl-48024999",
+      "game_id": "zzz",
+      "title": "〈젠레스 존 제로〉 성우진의 새해 인사말 - 비비안 편",
+      "category": "event",
+      "start_at": "2027-01-02T11:00:00+09:00",
+      "end_at": "2027-03-05T23:59:00+09:00",
+      "source_tier": 1,
+      "source_lang": "ko",
+      "source_name": "HoYoLAB API (ko-kr)",
+      "source_url": "https://www.hoyolab.com/article/48024999",
+      "subtitle": "",
+      "rewards_hint": "폴리크롬",
+      "summary": "비비안 역 장미 성우님의 새해 인사말 공개! 3.4 버전 업데이트 후 ~ 3.5 버전 종료 전까지 로그인 시 한정 S급 콜라보 에이전트 「로빈」을 무료로 획득할 수 있습니다! 1월 1일부터 출석 이벤트에 참여하면 폴리크롬×1,600을 받을 수 있습니다. ▼YouTube",
+      "is_recurring": false,
+      "is_estimated_end": false,
+      "is_rerun": false,
+      "is_prediction": false,
+      "prediction_note": "",
+      "confidence": "high",
+      "banner_url": ""
+    },
+    {
       "id": "zzz-hl-48011730",
       "game_id": "zzz",
       "title": "〈젠레스 존 제로〉 성우진의 새해 인사말 - 레미엘 편",
@@ -2090,7 +2090,7 @@
       "banner_url": "https://upload-os-bbs.hoyolab.com/upload/2026/11/17/2324a3ae63e7bcff879ae9f71f7786da_136971912317521045.jpg"
     },
     {
-      "id": "azur-bn-681545",
+      "id": "azur-bn-342842",
       "game_id": "azur_promilia",
       "title": "이벤트 · 새싹의 여정",
       "category": "event",
@@ -2112,7 +2112,7 @@
       "banner_url": "https://dszw1qtcnsa5e.cloudfront.net/community/20261125/87e2ebf4-58c7-46fe-a940-7c799946e0eb/AP%EC%83%88%EC%8B%B9%EC%9D%98%EC%97%AC%EC%A0%95.png"
     },
     {
-      "id": "azur-bn-953764",
+      "id": "azur-bn-621473",
       "game_id": "azur_promilia",
       "title": "이벤트 · 별빛의 도약",
       "category": "event",
@@ -2134,7 +2134,7 @@
       "banner_url": "https://dszw1qtcnsa5e.cloudfront.net/community/20261125/6ab0070d-96fa-4aed-8106-e954076babaf/AP%EB%B3%84%EC%9D%98%EB%8F%84%EC%95%BD.png"
     },
     {
-      "id": "azur-bn-785766",
+      "id": "azur-bn-207585",
       "game_id": "azur_promilia",
       "title": "이벤트 · 별의 기록 서막",
       "category": "event",
@@ -2530,7 +2530,7 @@
       "banner_url": "https://web-static.hg-cdn.com/upload/image/20261217/c2e5a9076a5e123f76e81561f42f09d6.png"
     },
     {
-      "id": "azur-bn-721103",
+      "id": "azur-bn-613793",
       "game_id": "azur_promilia",
       "title": "아주르 프로밀리아 카카오톡 이모티콘 프로모션",
       "category": "notice",
@@ -2574,7 +2574,7 @@
       "banner_url": "https://upload-os-bbs.hoyolab.com/upload/2026/12/23/350a6b29e9050e02733534b3922c26f6_112284428392143221.jpg"
     },
     {
-      "id": "ananta-226671",
+      "id": "ananta-206925",
       "game_id": "ananta",
       "title": "〈무한대〉 공식 웹사이트 | 2027년 1월 15일 글로벌 정식 출시 확정",
       "category": "notice",
@@ -2662,7 +2662,7 @@
       "banner_url": "https://upload-os-bbs.hoyolab.com/upload/2026/12/29/1c27b0fd925ceb3d322eb77352135e36_935856627596911411.jpg"
     },
     {
-      "id": "azur-bn-212713",
+      "id": "azur-bn-297599",
       "game_id": "azur_promilia",
       "title": "12/30 개발자의 편지",
       "category": "event",
@@ -2728,7 +2728,7 @@
       "banner_url": "https://upload-os-bbs.hoyolab.com/upload/2026/12/30/0/1b0af58a9682eab4b225b8c3b33f78de_936170030779660027.jpeg"
     },
     {
-      "id": "azur-bn-214372",
+      "id": "azur-bn-706947",
       "game_id": "azur_promilia",
       "title": "도란도란 새해맞이 출석 이벤트",
       "category": "event",
@@ -2860,7 +2860,7 @@
       "banner_url": "https://upload-os-bbs.hoyolab.com/upload/2026/12/31/ed25bc449be525ca244ebebbf3b4b25b_7992958263648071804.jpg"
     },
     {
-      "id": "azur-bn-185187",
+      "id": "azur-bn-24316",
       "game_id": "azur_promilia",
       "title": "1.1 사전 다운로드 안내",
       "category": "maintenance",
@@ -2880,6 +2880,28 @@
       "prediction_note": "",
       "confidence": "medium",
       "banner_url": "https://dszw1qtcnsa5e.cloudfront.net/community/20270101/bb61fa74-0bf8-49d6-a010-692126bbe5b2/SDK.png"
+    },
+    {
+      "id": "genshin-hl-48025897",
+      "game_id": "genshin",
+      "title": "범부의 몸으로 전설이 되리라——바르카·심층 탐구",
+      "category": "pickup",
+      "start_at": "2027-01-02T13:10:05+09:00",
+      "end_at": null,
+      "source_tier": 1,
+      "source_lang": "ko",
+      "source_name": "HoYoLAB API (ko-kr)",
+      "source_url": "https://www.hoyolab.com/article/48025897",
+      "subtitle": "",
+      "rewards_hint": "",
+      "summary": "몬드의 평화를 지키는 것을 사명으로 삼아 온 북풍 기사 바르카. 북방의 눈보라를 헤치고 돌아온 그는 검을 드는 이유에 대해 또 하나의 답을 찾은 듯합니다. 그럼 바르카의 이야기를 함께 살펴볼까요? 2027/01/05 19:00에 이벤트 기원 「북풍의 승전가」 오픈 예정! 「북풍 기사·바…",
+      "is_recurring": false,
+      "is_estimated_end": false,
+      "is_rerun": false,
+      "is_prediction": false,
+      "prediction_note": "",
+      "confidence": "low",
+      "banner_url": "https://upload-os-bbs.hoyolab.com/upload/2026/12/30/0/32c07f25c5531b7b80de4c1dad609088_3777334339475372667.jpeg"
     },
     {
       "id": "azur-st-3616316",
@@ -3427,8 +3449,8 @@
           "tier": 1,
           "label": "한국어 구조화 API",
           "status": "success",
-          "items_found": 35,
-          "detail": "35건 탐지 (신규 35건 반영)"
+          "items_found": 36,
+          "detail": "36건 탐지 (신규 36건 반영)"
         },
         {
           "tier": 2,
@@ -3452,8 +3474,8 @@
           "detail": "상위 단계에서 충분한 한국어 일정 수집 완료"
         }
       ],
-      "total_items": 38,
-      "live_items": 35,
+      "total_items": 39,
+      "live_items": 36,
       "recurring_items": 3,
       "error": null
     },
